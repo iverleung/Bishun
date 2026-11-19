@@ -11,8 +11,15 @@ scope:
   - docs/archive/
   - docs/Web重构计划.md
   - docs/Web下一阶段工作计划.md
+  - docs/Web单字基础信息.md
+  - docs/Web稳定性验证.md
+  - docs/小学教材一年级上下册.md
+  - docs/笔画录音试听清单.md
+  - docs/product/
   - docs/tasks/T-0002-docs-organization.md
   - docs/handoffs/
+  - tools/check-doc-links.mjs
+  - package.json
 ---
 
 ## 目标
@@ -30,8 +37,8 @@ scope:
 ## 验证命令
 
 ```bash
-git diff --check
-# 使用本地只读脚本检查 Markdown 相对链接、移动文件清单及 Git 变更范围。
+npm run docs:check
+# 检查全仓库 Markdown 相对链接及 Git whitespace。
 # JSON 引用路径不变，因此不重复无关应用构建。
 ```
 
@@ -43,3 +50,14 @@ git diff --check
 
 - [协作规范](../COLLABORATION_SPEC.md)
 - [接入记录](../COLLABORATION_ADOPTION.md)
+- [独立评审](../reviews/T-0002-doubao.md)
+
+## 作者回应与跟踪
+
+1. **major／v1 分类错误：已修复。**将 `笔画录音试听清单.md` 移入 `docs/archive/audio-v1/`，同步更新根 README、稳定性记录和索引，明确旧确认不得继承到 v2。
+2. **minor／scope 漏项：已修复。**承认原 scope 漏列三处实际改动；现已补全，并纳入本次复核新增的链接检查脚本和 package.json。原改动均属于 AC#3 的入站链接修复或 AC#1 的批准边界说明。
+3. **minor／索引漏项：已修复。**补入一年级上下册、读音缺口与婆饼修复、拼音音节合成清单，并标明旧覆盖记录以当前 v2 快照为准。
+4. **minor／验证不可复跑：已修复。**新增 `tools/check-doc-links.mjs` 和 `npm run docs:check`，统一检查全仓库 Markdown 及 whitespace。
+5. **nit／计数口径：已修复。**交接改为全仓库 70 份 Markdown，不再把 docs 子集计数表述为全库结果。
+
+当前继续保持 `in-review`，由 Reviewer 决定是否改为 `done`。
