@@ -17,6 +17,7 @@ export function readSharedQuery(url) {
 }
 
 export function updateSharedQuery(query, { push = false } = {}) {
+    if (!['http:', 'https:'].includes(new URL(location.href).protocol)) return;
     let url;
     if (query) {
         url = new URL(createShareUrl(location.href, query));

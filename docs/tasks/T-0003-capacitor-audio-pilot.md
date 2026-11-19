@@ -31,9 +31,9 @@ scope:
 
 ## 验收标准（可被机器或人客观判断）
 
-- [ ] Capacitor 壳加载现有查询与字形，不包含 record/ 或麦克风权限。
+- [x] Capacitor 壳加载现有查询与字形，不包含 record/ 或麦克风权限。
 - [x] Pilot 加密资源不能作为 MP3 直接解码，密钥不进入 JS／清单／仓库。
-- [ ] 原生播放不提供明文 URL／字节，支持取消与失败，禁止明文回退。
+- [x] 原生播放不提供明文 URL／字节，支持取消与失败，禁止明文回退。
 - [x] 根路径和 /bishun/ Web 回归保持通过。
 - [x] 完成可执行的自动化检查和可用的原生构建验证，未执行的真机项明确列出。
 - [x] 独立安全评审完成后提交。
@@ -44,7 +44,10 @@ scope:
 npm test
 npm run build
 node tools/app-audio/check-package.mjs
-# iOS／Android 可用时执行对应原生编译或模拟器检查。
+xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+  -sdk iphonesimulator -destination 'platform=iOS Simulator,name=Bishun XCUITest' \
+  CODE_SIGNING_ALLOWED=NO test
+# Android 可用时执行 assembleDebug 及设备安装检查。
 ```
 
 ## 环境与批准

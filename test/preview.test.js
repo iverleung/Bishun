@@ -178,6 +178,10 @@ test('query URL updates use distinct history entries and preserve empty-state na
         updateSharedQuery('', { push: true });
         assert.equal(readSharedQuery(location.href).status, 'none');
         assert.deepEqual(calls, ['push', 'push']);
+        globalThis.location = new URL('capacitor://localhost/#q=%E6%9C%A8');
+        updateSharedQuery('人', { push: true });
+        assert.equal(location.hash, '#q=%E6%9C%A8');
+        assert.deepEqual(calls, ['push', 'push']);
     } finally {
         if (locationDescriptor) Object.defineProperty(globalThis, 'location', locationDescriptor); else delete globalThis.location;
         if (windowDescriptor) Object.defineProperty(globalThis, 'window', windowDescriptor); else delete globalThis.window;
