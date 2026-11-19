@@ -1,7 +1,7 @@
 ---
 id: T-0002
 title: 分类整理 docs 并归档明确的历史资料
-status: claimed
+status: in-review
 owner: "Claude Code/ark-code-latest"
 reviewer: ""
 depends: [T-0000]
@@ -21,11 +21,11 @@ scope:
 
 ## 验收标准（可被机器或人客观判断）
 
-- [ ] docs/README.md 区分当前规范、待批准方案、实现记录、数据证据和历史档案。
-- [ ] 仅移动明确的历史 Markdown；运行时和测试 JSON 路径不变。
-- [ ] 更新全部受影响入站链接，自动检查无失效本地链接。
-- [ ] 混合型计划标明当前与历史边界，不把旧方案标为 approved。
-- [ ] 文档检查通过并记录提交与交接。
+- [x] docs/README.md 区分当前规范、待批准方案、实现记录、数据证据和历史档案。
+- [x] 仅移动明确的历史 Markdown；运行时和测试 JSON 路径不变。
+- [x] 更新全部受影响入站链接，自动检查无失效本地链接。
+- [x] 混合型计划标明当前与历史边界，不把旧方案标为 approved。
+- [x] 文档检查通过并记录提交与交接。
 
 ## 验证命令
 
