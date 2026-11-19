@@ -3,7 +3,7 @@ id: T-0002
 title: 分类整理 docs 并归档明确的历史资料
 status: in-review
 owner: "Claude Code/ark-code-latest"
-reviewer: ""
+reviewer: "Doubao/doubao"
 depends: [T-0000]
 scope:
   - README.md
