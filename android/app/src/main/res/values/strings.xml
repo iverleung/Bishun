@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">笔顺</string>
+    <string name="title_activity_main">笔顺</string>
+    <string name="package_name">net.icomes.bishun</string>
+    <string name="custom_url_scheme">net.icomes.bishun</string>
+</resources>

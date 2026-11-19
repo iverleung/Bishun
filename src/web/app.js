@@ -3,7 +3,7 @@ import { PlaybackController } from '../playback/controller.js';
 import { HanziAnimation } from '../playback/hanzi-animation.js';
 import { ReadingPlayer } from '../playback/reading-player.js';
 import { readingRecording } from '../data/reading-audio.js';
-import { StrokeAudio } from '../playback/stroke-audio.js';
+import { createAudioChannel } from '../platform/audio/create-audio-channel.js';
 import { QueryHistory } from './history.js';
 import { defaultPreferences, loadPreferences, savePreferences } from './preferences.js';
 import { SavedQueries } from './saved-queries.js';
@@ -37,7 +37,7 @@ const history = new QueryHistory(historyStorage);
 const savedQueries = new SavedQueries(historyStorage);
 
 const store = new CharacterStore();
-const audio = new StrokeAudio();
+const audio = createAudioChannel();
 const animation = new HanziAnimation(dom.animationLayer);
 let readingPlayer = null;
 const player = new PlaybackController({ store, audio, animation, onChange: render, onInterrupt: () => readingPlayer?.cancel() });

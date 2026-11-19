@@ -9,6 +9,7 @@ __pycache__/
 
 # 构建产物
 dist/
+dist-app/
 dist-ssr/
 *.local
 
@@ -37,3 +38,21 @@ tts/
 
 # 本地 PDF 参考资料，不纳入 Git
 *.pdf
+
+# Native generated dependencies and build output
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+ios/App/App/public/
+ios/App/App/capacitor.config.json
+android/.gradle/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+
+# Generated native audio ciphertext and local key material
+ios/App/App/SecureAudio/
+ios/App/App/NativeAudioKey.swift
+android/app/src/main/assets/secure-audio/
+android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java

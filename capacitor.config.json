@@ -1,0 +1,9 @@
+{
+  "appId": "net.icomes.bishun",
+  "appName": "笔顺",
+  "webDir": "dist-app",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  }
+}

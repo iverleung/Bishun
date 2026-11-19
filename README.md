@@ -72,6 +72,18 @@ npm run preview
 
 新版运行时只请求同源字形与录音，不依赖浏览器语音合成或公共数据 CDN。教材范围外仍存在缺字／名称缺口，未知名称显示“暂缺”并提示无法播报，继续后面可用笔画；当前 31 段自录笔画 v2 均待试听，v1 的历史试听记录见 [试听清单与生成命令](docs/archive/audio-v1/笔画录音试听清单.md)。离线字单已按用户要求移除，停止注册离线 Service Worker；保留旧缓存和个人数据，不承诺断网刷新。读音来源入口不再显示，资源许可及署名文件仍随站点分发。开发验证、行为约定与待验收项见 [W3 播放重构记录](docs/Web播放重构.md)；原型阶段记录见 [W1 交付记录](docs/archive/prototypes/Web交互原型.md)。
 
+## Capacitor App Pilot
+
+已批准的范围见 [App 产品范围](docs/product/capacitor-app.md) 与 [ADR-0001](docs/adr/ADR-0001-capacitor-native-audio.md)。当前仅建立原生壳和两段音频（mù／横）的加密播放 Pilot，**不是全量 App 或可发布版本**。App 不包含录音页或麦克风权限。
+
+```bash
+npm run app:build         # 构建 dist-app，生成 AES-GCM 密文和本机原生密钥源
+npm run app:audio:check   # 检查无明文音频、无录音页、密文不可直接解码
+npx cap sync
+```
+
+`dist-app/`、同步后的 native public、密文和 `NativeAudioKey.*` 均不提交。密钥不进入 JavaScript、JSON 或 Git；完全离线方案只能提高提取门槛，不能抵御专业内存逆向。Web 的明文音频与录音功能保持独立，原生 Pilot 不提供 Web Audio 明文回退。
+
 ## Ark 拼音候选音频
 
 `tools/generate-ark-reading-audio.py` 使用 Ark `seed-tts-2.0` 的 HTTP 单向接口，从 [拼音音节合成列表](docs/拼音音节合成列表.json) 生成待试听的 MP3；默认只取前 10 项，输出到 `tts/ark/`，不修改网站现有录音。密钥从进程环境的 `ARK_API_KEY` 或项目 `.env` 读取，工具不会打印密钥。已有文件默认拒绝覆盖，`--overwrite` 需显式指定。

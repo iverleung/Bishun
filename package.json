@@ -10,8 +10,13 @@
   "scripts": {
     "dev": "vite",
     "build": "node tools/build.mjs",
+    "app:build": "npm run prebuild && node tools/build.mjs --app && node tools/app-audio/prepare.mjs",
+    "app:audio:check": "node tools/app-audio/check-package.mjs",
+    "app:sync": "npm run app:build && cap sync",
+    "app:ios": "cap open ios",
+    "app:android": "cap open android",
     "preview": "vite preview",
-    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js",
+    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/native-audio.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js",
     "test:preview": "node --test test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js",
     "docs:check": "node tools/check-doc-links.mjs && git diff --check",
     "predev": "npm run resources:prepare && npm run textbooks:check && npm run audio:strokes:check",
@@ -40,6 +45,10 @@
     "vite": "^6.4.1"
   },
   "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2",
     "cnchar": "^3.2.6",
     "cnchar-order": "^3.2.6",
     "cnchar-radical": "3.2.6",
