@@ -4,7 +4,7 @@ android {
     namespace = "net.icomes.bishun"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "net.icomes.bishun"
+        applicationId "com.forceorigin.bishun"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
