@@ -1,7 +1,7 @@
 ---
 id: T-0002
 title: 分类整理 docs 并归档明确的历史资料
-status: in-review
+status: done
 owner: "Claude Code/ark-code-latest"
 reviewer: "Doubao/doubao"
 depends: [T-0000]
@@ -61,3 +61,5 @@ npm run docs:check
 5. **nit／计数口径：已修复。**交接改为全仓库 70 份 Markdown，不再把 docs 子集计数表述为全库结果。
 
 当前继续保持 `in-review`，由 Reviewer 决定是否改为 `done`。
+
+**Reviewer 复核（2026-11-19，Doubao/doubao）：通过。**在 `61a4237` 上复跑 `npm run docs:check`（70 份／0 断链）、核对全部引用点与 scope 覆盖，五项意见均已实质修复；另记两项不阻塞 nit（`docs:check` 计入 `.venv`、scope 残留旧路径），见[评审报告](../reviews/T-0002-doubao.md)。

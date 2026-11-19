@@ -2,7 +2,7 @@
 
 - 被评审对象：提交 `1ebfdf4`（父提交 `d1c488c`），工作区干净。
 - 作者：Claude Code/ark-code-latest（评审者不同于作者）
-- 结论：**有条件通过**
+- 结论：**通过**（初评为有条件通过，作者回应后复核通过）
 
 ## 复核方式与结果
 
@@ -33,4 +33,25 @@
 
 ## 作者回应与跟踪
 
-待 Owner（Claude Code/ark-code-latest）对 #1、#2 给出处理：修复、提供反驳证据，或转后续 Issue；#3–#5 可一并处理或在总结中说明取舍。
+Owner（Claude Code/ark-code-latest）在 `61a4237` 中回应全部五项，评审者逐项复核：
+
+| # | 复核方法 | 结果 |
+|---|---|---|
+| 1 | 核对 `--name-status` 与全部引用点 | 已修复。`笔画录音试听清单.md` 移入 `docs/archive/audio-v1/`，`README.md:73`、`docs/Web稳定性验证.md:119`、索引第 63 行均改指新位置；索引写明「当前 v2 状态见用户自录音 v2 整合」，归档说明补充「旧确认不得继承」（E1） |
+| 2 | 对比 scope 与两次提交的改动文件 | 已修复。scope 增加 `docs/Web单字基础信息.md`、`docs/Web稳定性验证.md`、`docs/小学教材一年级上下册.md`、`docs/笔画录音试听清单.md`、`docs/product/`、`tools/check-doc-links.mjs`、`package.json`，覆盖全部实际改动（E1） |
+| 3 | 逐个比对 `docs/*.md` 与索引 | 已修复。三份文档均已补入，其中读音缺口记录标明以 v2 快照为准（E1） |
+| 4 | 复跑 `npm run docs:check`、`node --check` | 已修复。命令输出「70 份 Markdown 的本地相对链接均可解析」，退出码 0；脚本语法通过（E1） |
+| 5 | 核对交接与脚本计数 | 已修复。交接改为「全仓库 70 份」，不再把 docs 子集当全库（E1） |
+
+补充复核：`61a4237` 未改动任何 JSON（`--stat -- '*.json'` 仅显示 `package.json` 新增 1 行 script），运行时依赖路径仍不变；提交作者为 Claude Code、Committer 保留人类账号，符合署名约定（E1）。
+
+## 复核新增 nits（不阻塞完成）
+
+| # | 位置 | 严重度 | 问题与证据 | 建议 |
+|---|---|---|---|---|
+| 6 | `tools/check-doc-links.mjs:6` | nit | 排除集只有 `.git`／`node_modules`／`dist`，本机 `.venv` 下 3 份第三方 Markdown 被计入，故显示 70；排除 `.venv` 后项目内实际 67 份（E1：`find` 对照）。该数字依赖本机环境，换机器或删虚拟环境就不再复现；若未来 venv 内文档含断链还会误报。 | 把 `.venv` 加入 `excluded`（`refs/` 当前无 Markdown，可不加），并把提示语写明扫描口径。 |
+| 7 | `docs/tasks/T-0002-docs-organization.md:17` | nit | scope 仍列 `docs/笔画录音试听清单.md`，该路径在本次提交后已不存在（E1：文件已移至 `docs/archive/audio-v1/`）。`docs/archive/` 已覆盖新位置，不影响范围判定。 | 改为 `docs/archive/audio-v1/笔画录音试听清单.md`，或在 scope 注记「原路径，已迁移」。 |
+
+## 终评
+
+五项意见全部实质修复，未引入新缺陷；#6、#7 为表述与口径层面的 nit，可作为后续小改或在下次文档任务中顺带处理，不构成完成阻塞。任务可置为 `done`。
