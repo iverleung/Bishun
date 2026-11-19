@@ -21,7 +21,7 @@ a { color: inherit; text-decoration: none; }
 [hidden] { display: none; }
 h1, h2, p { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-.site-header { width: 100%; max-width: 1280px; margin: 0 auto; padding: 28px 24px; display: flex; align-items: center; justify-content: space-between; }
+.site-header { width: 100%; max-width: 1280px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 24px 28px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: flex; align-items: center; gap: 10px; font-size: 21px; letter-spacing: 2px; font-weight: 600; }
 .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent); color: #fff; font: 27px "Kaiti SC", KaiTi, serif; }
 .menu-button { width: 44px; padding: 10px; display: grid; place-items: center; color: var(--muted); }
@@ -100,7 +100,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; }
 .scenario-buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; }
 .scenario-buttons button { font-size: 11px; padding: 8px; }
 @media (max-width: 540px) {
-    .site-header { padding: 20px 20px; }
+    .site-header { padding: max(20px, env(safe-area-inset-top)) 20px 20px; }
     .workspace { padding: 0 16px; }
     .search-field input { font-size: 20px; padding: 12px 6px; }
     .search-field .primary span { display: none; }

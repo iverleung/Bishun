@@ -127,6 +127,10 @@ export class PlaybackController {
         this.notify();
     }
 
+    stopAudio() {
+        this.audio.cancel();
+    }
+
     pause() {
         if (!this.isRunning && this.status !== 'playing') return;
         this.cancel();

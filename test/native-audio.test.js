@@ -17,6 +17,19 @@ test('native pilot exposes only resource IDs and rejects unmapped audio', async 
     await assert.rejects(audio.prepare('竖'), /暂未收录/);
 });
 
+test('native state events are normalized without exposing audio content', () => {
+    let listener;
+    const audio = new NativeAudio({ bridge: { addListener: (name, callback) => { listener = callback; return { remove() {} }; } } });
+    const events = [];
+    audio.onState = state => events.push(state);
+    listener({ id: 'mu', phase: 'started' });
+    listener({ data: { id: 'heng', phase: 'cancelled' } });
+    listener({ id: 'mu', phase: 'unsupported' });
+    listener(null);
+    assert.deepEqual(events, [{ id: 'mu', phase: 'started' }, { id: 'heng', phase: 'cancelled' }]);
+    assert.deepEqual(audio.lastState, { id: 'heng', phase: 'cancelled' });
+});
+
 test('native cancellation stops the active native playback without a plaintext fallback', async () => {
     let cancelled = 0;
     let finish;
@@ -28,7 +41,9 @@ test('native cancellation stops the active native playback without a plaintext f
     const pending = audio.start({ nativeId: 'mu' }, { signal: controller.signal });
     controller.abort();
     await pending;
-    assert.equal(cancelled, 1);
-    audio.cancel();
+    // Abort cancels immediately; the guard after play() cancels a request that
+    // still reached the native plugin, and the explicit call adds one more.
     assert.equal(cancelled, 2);
+    audio.cancel();
+    assert.equal(cancelled, 3);
 });

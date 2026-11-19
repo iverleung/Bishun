@@ -14,9 +14,36 @@ public class NativeAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelega
 
     private var player: AVAudioPlayer?
     private var activeCall: CAPPluginCall?
+    private var activeId: String?
+    private var backgroundObserver: NSObjectProtocol?
+
+    override public func load() {
+        super.load()
+        backgroundObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willResignActiveNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.stopActive()
+        }
+    }
+
+    deinit {
+        if let backgroundObserver { NotificationCenter.default.removeObserver(backgroundObserver) }
+    }
+
+    private func emit(_ phase: String, id: String?) {
+        guard let id, !id.isEmpty else { return }
+        notifyListeners("state", data: ["id": id, "phase": phase])
+    }
+
     private func stopActive() {
-        player?.stop()
-        player = nil
+        if player != nil {
+            player?.stop()
+            player = nil
+            emit("cancelled", id: activeId)
+            activeId = nil
+        }
         activeCall?.resolve()
         activeCall = nil
     }
@@ -25,6 +52,7 @@ public class NativeAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelega
         stopActive()
         guard let id = call.getString("id"), ["mu", "heng"].contains(id),
               let url = Bundle.main.url(forResource: id, withExtension: "bin", subdirectory: "SecureAudio") else {
+            emit("failed", id: call.getString("id"))
             call.reject("Audio resource is unavailable in the native pilot")
             return
         }
@@ -38,17 +66,30 @@ public class NativeAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelega
             let plaintext = try AES.GCM.open(box, using: SymmetricKey(data: NativeAudioKey.value))
             let nextPlayer = try AVAudioPlayer(data: plaintext)
             nextPlayer.delegate = self
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-BishunSlowNativeAudio") {
+                nextPlayer.enableRate = true
+                nextPlayer.rate = 0.2
+            }
+            #endif
             nextPlayer.prepareToPlay()
             activeCall = call
             player = nextPlayer
+            activeId = id
             if !nextPlayer.play() {
                 player = nil
                 activeCall = nil
+                activeId = nil
+                emit("failed", id: id)
                 call.reject("Native audio playback failed")
+            } else {
+                emit("started", id: id)
             }
         } catch {
             activeCall = nil
             player = nil
+            activeId = nil
+            emit("failed", id: id)
             call.reject("Native audio decryption or playback failed")
         }
     }
@@ -60,16 +101,20 @@ public class NativeAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelega
 
     public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
         guard player === self.player else { return }
+        emit("ended", id: activeId)
         activeCall?.resolve()
         activeCall = nil
         self.player = nil
+        activeId = nil
     }
 
     public func audioPlayerDecodeErrorDidOccur(_ player: AVAudioPlayer, error: Error?) {
         guard player === self.player else { return }
+        emit("failed", id: activeId)
         activeCall?.reject("Native audio decoding failed")
         activeCall = nil
         self.player = nil
+        activeId = nil
     }
 }
 

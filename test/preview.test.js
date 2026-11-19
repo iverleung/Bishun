@@ -8,7 +8,7 @@ import { characterReadings, characterRadical } from '../src/web/character-info.j
 import radicalDictionary from 'cnchar-radical';
 import { readWorksheetTitle } from '../src/web/print-context.js';
 import { worksheetLayout, paginateCharacters } from '../src/web/print-layout.js';
-import { createShareUrl, readSharedQuery, updateSharedQuery } from '../src/web/share.js';
+import { createShareUrl, readSharedQuery, updateSharedQuery, setupSharing } from '../src/web/share.js';
 
 test('saved queries preserve order and duplicates within a query, survive reload and stay separate from history', () => {
     const values = new Map();
@@ -159,6 +159,12 @@ test('share links contain only validated query content and preserve Unicode, ord
     }
     assert.equal(readSharedQuery('https://example.com/?candidate=1#query').status, 'none');
     assert.throws(() => createShareUrl('file:///tmp/index.html', '木'));
+});
+
+test('native app hides the Web share entry instead of failing on capacitor URLs', () => {
+    const dom = { shareBtn: { hidden: false, disabled: false } };
+    setupSharing({ dom, getSelection: () => ({ character: '木', group: '木' }), native: true });
+    assert.equal(dom.shareBtn.hidden, true);
 });
 
 test('query URL updates use distinct history entries and preserve empty-state navigation', () => {

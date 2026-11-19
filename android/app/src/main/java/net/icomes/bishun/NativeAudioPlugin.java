@@ -2,6 +2,7 @@ package net.icomes.bishun;
 
 import android.media.MediaDataSource;
 import android.media.MediaPlayer;
+import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -17,12 +18,27 @@ import javax.crypto.spec.SecretKeySpec;
 public class NativeAudioPlugin extends Plugin {
     private MediaPlayer player;
     private PluginCall activeCall;
+    private String activeId;
+
+    private void emit(String phase, String id) {
+        if (id == null || id.isEmpty()) return;
+        JSObject data = new JSObject();
+        data.put("id", id);
+        data.put("phase", phase);
+        notifyListeners("state", data);
+    }
 
     private void stopActive() {
         if (player != null) {
-            player.stop();
+            try {
+                player.stop();
+            } catch (IllegalStateException ignored) {
+                // Playback had not started yet; releasing below is still required.
+            }
             player.release();
             player = null;
+            emit("cancelled", activeId);
+            activeId = null;
         }
         if (activeCall != null) {
             activeCall.resolve();
@@ -66,8 +82,10 @@ public class NativeAudioPlugin extends Plugin {
                     current.release();
                     return;
                 }
+                emit("ended", activeId);
                 if (activeCall != null) activeCall.resolve();
                 activeCall = null;
+                activeId = null;
                 current.release();
                 player = null;
             });
@@ -76,8 +94,10 @@ public class NativeAudioPlugin extends Plugin {
                     current.release();
                     return true;
                 }
+                emit("failed", activeId);
                 if (activeCall != null) activeCall.reject("Native audio decoding failed");
                 activeCall = null;
+                activeId = null;
                 current.release();
                 player = null;
                 return true;
@@ -85,11 +105,15 @@ public class NativeAudioPlugin extends Plugin {
             nextPlayer.prepare();
             activeCall = call;
             player = nextPlayer;
+            activeId = id;
             nextPlayer.start();
+            emit("started", id);
         } catch (Exception error) {
             if (nextPlayer != null) nextPlayer.release();
             if (player == nextPlayer) player = null;
             activeCall = null;
+            activeId = null;
+            emit("failed", id);
             call.reject("Native audio decryption or playback failed");
         }
     }
@@ -98,6 +122,11 @@ public class NativeAudioPlugin extends Plugin {
     public void cancel(PluginCall call) {
         stopActive();
         call.resolve();
+    }
+
+    @Override
+    protected void handleOnPause() {
+        stopActive();
     }
 
     private static class MemoryDataSource extends MediaDataSource {

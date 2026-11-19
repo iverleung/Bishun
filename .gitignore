@@ -56,3 +56,6 @@ ios/App/App/SecureAudio/
 ios/App/App/NativeAudioKey.swift
 android/app/src/main/assets/secure-audio/
 android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java
+
+# Local verification artifacts (logs, xcresult, scripts)
+tmp/

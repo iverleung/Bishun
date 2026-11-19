@@ -32,7 +32,11 @@ export function updateSharedQuery(query, { push = false } = {}) {
     window.history[push ? 'pushState' : 'replaceState'](window.history.state, '', url);
 }
 
-export function setupSharing({ dom, getSelection }) {
+export function setupSharing({ dom, getSelection, native = false }) {
+    if (native) {
+        if (dom.shareBtn) dom.shareBtn.hidden = true;
+        return;
+    }
     let selection;
     function updateLink() {
         const value = dom.shareGroup.checked ? selection.group : selection.character;

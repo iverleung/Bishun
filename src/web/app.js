@@ -1,4 +1,5 @@
 import { CharacterStore } from '../data/character-store.js';
+import { Capacitor } from '@capacitor/core';
 import { PlaybackController } from '../playback/controller.js';
 import { HanziAnimation } from '../playback/hanzi-animation.js';
 import { ReadingPlayer } from '../playback/reading-player.js';
@@ -41,6 +42,7 @@ const audio = createAudioChannel();
 const animation = new HanziAnimation(dom.animationLayer);
 let readingPlayer = null;
 const player = new PlaybackController({ store, audio, animation, onChange: render, onInterrupt: () => readingPlayer?.cancel() });
+audio.onState = renderNativeAudioState;
 readingPlayer = new ReadingPlayer({ audio, lookup: readingRecording, onChange: renderReadingPlayback });
 const practiceAdapter = new HanziPractice(dom.practiceLayer);
 const practice = new PracticeController({ adapter: practiceAdapter, onChange: () => {
@@ -65,6 +67,7 @@ const search = createDrawer({
         composing = false;
         canvasSwipe.reset();
         player.pause();
+        player.stopAudio();
         readingPlayer.cancel();
         pausePractice();
         dom.query.value = player.entries.join('');
@@ -342,6 +345,18 @@ function renderPractice() {
     dom.practiceHintBtn.textContent = practice.status === 'paused' ? '继续练习' : '提示下一笔';
     dom.practiceHintBtn.disabled = !['active', 'paused'].includes(practice.status);
     dom.characterCanvas.setAttribute('aria-label', `正在练习${practice.record.character}，已写 ${practice.completed} 笔`);
+}
+
+const nativeAudioPhaseLabels = { ended: '已结束', cancelled: '已取消', failed: '播放失败' };
+
+function renderNativeAudioState(state) {
+    if (!state?.id) return;
+    if (state.phase === 'started') {
+        dom.nativeAudioStarted.textContent = `原生音频已开始 ${state.id}`;
+    } else if (nativeAudioPhaseLabels[state.phase]) {
+        dom.nativeAudioStopped.textContent = `原生音频${nativeAudioPhaseLabels[state.phase]} ${state.id}`;
+        if (state.phase === 'cancelled' && player.isRunning) player.pause();
+    }
 }
 
 function renderReadingPlayback() {
@@ -650,7 +665,7 @@ textbooks = createTextbookPicker({ dom, storage:historyStorage,
     }
 });
 void retireOfflineWorker(navigator.serviceWorker,location.origin);
-setupSharing({ dom, getSelection: () => ({ character: player.entry, group: player.entries.join('') }) });
+setupSharing({ dom, getSelection: () => ({ character: player.entry, group: player.entries.join('') }), native: Capacitor.isNativePlatform() });
 function restoreSharedQuery() {
     const shared = readSharedQuery(location.href);
     dom.query.value = shared.status === 'valid' ? shared.query : '';

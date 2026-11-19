@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; }
 [hidden] { display: none; }
-.print-controls { max-width: 760px; padding: 24px; margin: auto; font-size: 14px; }
+.print-controls { max-width: 760px; padding: max(24px, env(safe-area-inset-top)) 24px 24px; margin: auto; font-size: 14px; }
 .print-controls a { color: #24715b; }
 h1 { font-size: 24px; }
 #printOptions { display: flex; flex-wrap: wrap; gap: 16px; }

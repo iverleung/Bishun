@@ -2,8 +2,8 @@
 id: T-0003
 title: 建立 Capacitor 壳并验证原生加密音频播放
 status: in-review
-owner: "Claude Code/ark-code-latest"
-reviewer: "Claude Code independent review/ark-code-latest"
+owner: "Doubao/doubao"
+reviewer: "待独立 Reviewer（不得为 Doubao）"
 depends: [T-0000]
 scope:
   - package.json
@@ -33,22 +33,37 @@ scope:
 
 - [x] Capacitor 壳加载现有查询与字形，不包含 record/ 或麦克风权限。
 - [x] Pilot 加密资源不能作为 MP3 直接解码，密钥不进入 JS／清单／仓库。
-- [x] 原生播放不提供明文 URL／字节，支持取消与失败，禁止明文回退。
+- [x] 原生播放不提供明文 URL／字节；`state` 事件只暴露 `{id, phase}`。取消与失败有实测断言：mù 开始／结束、横开始／后台取消、快速切换取消、未收录失败。
 - [x] 根路径和 /bishun/ Web 回归保持通过。
-- [x] 完成可执行的自动化检查和可用的原生构建验证，未执行的真机项明确列出。
-- [x] 独立安全评审完成后提交。
+- [x] 完成可执行的自动化检查和可用的原生构建验证；未执行的真机／Android 设备项明确标注 E4。
+- [x] 独立安全评审完成后提交；本轮修复仍需新的独立复审后才能置为 `done`。
 
 ## 验证命令
 
 ```bash
 npm test
 npm run build
+npm run docs:check
+npm run app:sync
+PATH=/opt/homebrew/bin:$PATH npm run app:audio:check
 node tools/app-audio/check-package.mjs
-xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
-  -sdk iphonesimulator -destination 'platform=iOS Simulator,name=Bishun XCUITest' \
-  CODE_SIGNING_ALLOWED=NO test
-# Android 可用时执行 assembleDebug 及设备安装检查。
+
+# XCUITest 需要 iOS 17+ 测试运行时；在 GUI Terminal 会话执行，避免本机
+# DTServiceHubClient 无法 bless service hub。必须核对 Executed N tests。
+xcodebuild test -project ios/App/App.xcodeproj -scheme App \
+  -destination 'platform=iOS Simulator,id=<UDID>' \
+  -resultBundlePath tmp/T0003-xcresult-$(date +%Y%m%d-%H%M%S).xcresult
+
+# Android 可用时执行
+cd android && ./gradlew assembleDebug
 ```
+
+## 已知约束
+
+- `npm run app:audio:check` 依赖 `ffprobe`；工具缺失时 fail-closed 是预期行为。
+- UITest 部署目标 17.0，App 部署目标 15.0；不为对齐引入 XCTest 链接警告。
+- 后台用例断言“取消 + 不再是播放中”，1.5 秒动画可能自然完成后显示“重播”；`已取消 heng` 用于区分自然结束。该口径待独立 Reviewer 判定。
+- Release 构建不包含 `-BishunSlowNativeAudio` 调试减速分支。
 
 ## 环境与批准
 
@@ -60,3 +75,5 @@ xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
 - [ADR-0001](../adr/ADR-0001-capacitor-native-audio.md)
 - [App 封装方案](../App封装方案.md)
 - [独立安全评审](../reviews/T-0003-independent-audio-review.md)
+- [本轮 Owner 处理记录](../reviews/T-0003-owner-response-20261120.md)
+- [交接](../handoffs/20261120-doubao-T-0003.md)
