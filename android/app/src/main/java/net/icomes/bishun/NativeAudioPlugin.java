@@ -61,6 +61,7 @@ public class NativeAudioPlugin extends Plugin {
         stopActive();
         String id = call.getString("id");
         if (!"mu".equals(id) && !"heng".equals(id)) {
+            emit("failed", id);
             call.reject("Audio resource is unavailable in the native pilot");
             return;
         }

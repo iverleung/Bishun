@@ -41,9 +41,31 @@ test('native cancellation stops the active native playback without a plaintext f
     const pending = audio.start({ nativeId: 'mu' }, { signal: controller.signal });
     controller.abort();
     await pending;
-    // Abort cancels immediately; the guard after play() cancels a request that
-    // still reached the native plugin, and the explicit call adds one more.
-    assert.equal(cancelled, 2);
+    // Abort cancels once; a late play() resolution must not cancel again.
+    assert.equal(cancelled, 1);
     audio.cancel();
-    assert.equal(cancelled, 3);
+    assert.equal(cancelled, 2);
+});
+
+test('late resolution from an aborted session does not cancel the next session', async () => {
+    const calls = [];
+    let finishMu;
+    let finishHeng;
+    const audio = new NativeAudio({ bridge: {
+        play: ({ id }) => {
+            calls.push(`play:${id}`);
+            return new Promise(resolve => { if (id === 'mu') finishMu = resolve; else finishHeng = resolve; });
+        },
+        cancel: async () => { calls.push('cancel'); },
+    } });
+    const first = new AbortController();
+    const stale = audio.start({ nativeId: 'mu' }, { signal: first.signal });
+    first.abort();
+    const second = new AbortController();
+    const current = audio.start({ nativeId: 'heng' }, { signal: second.signal });
+    finishMu();
+    await stale;
+    finishHeng();
+    await current;
+    assert.deepEqual(calls, ['play:mu', 'cancel', 'play:heng']);
 });

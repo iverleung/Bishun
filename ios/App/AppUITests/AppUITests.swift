@@ -82,6 +82,7 @@ final class AppUITests: XCTestCase {
 
         XCTAssertTrue(waitForNativeStatus("原生音频已取消 heng", timeout: 10))
         XCTAssertFalse(anyElement("播放").exists)
+        // activate() 后 WebView 可能回到首页（实测），因此不对“继续／重播”做强制断言。
         XCTAssertFalse(app.staticTexts["声音未能启用，可静音继续"].exists)
     }
 

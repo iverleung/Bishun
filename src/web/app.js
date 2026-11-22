@@ -355,7 +355,6 @@ function renderNativeAudioState(state) {
         dom.nativeAudioStarted.textContent = `原生音频已开始 ${state.id}`;
     } else if (nativeAudioPhaseLabels[state.phase]) {
         dom.nativeAudioStopped.textContent = `原生音频${nativeAudioPhaseLabels[state.phase]} ${state.id}`;
-        if (state.phase === 'cancelled' && player.isRunning) player.pause();
     }
 }
 

@@ -63,7 +63,6 @@ export class NativeAudio {
         signal.addEventListener('abort', cancel, { once: true });
         try {
             if (!controller.signal.aborted) await this.bridge.play({ id: recording.nativeId });
-            if (controller.signal.aborted) await this.bridge.cancel();
         } finally {
             signal.removeEventListener('abort', cancel);
         }

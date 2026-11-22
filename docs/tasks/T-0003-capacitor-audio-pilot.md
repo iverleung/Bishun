@@ -62,8 +62,9 @@ cd android && ./gradlew assembleDebug
 
 - `npm run app:audio:check` 依赖 `ffprobe`；工具缺失时 fail-closed 是预期行为。
 - UITest 部署目标 17.0，App 部署目标 15.0；不为对齐引入 XCTest 链接警告。
-- 后台用例断言“取消 + 不再是播放中”，1.5 秒动画可能自然完成后显示“重播”；`已取消 heng` 用于区分自然结束。该口径待独立 Reviewer 判定。
-- Release 构建不包含 `-BishunSlowNativeAudio` 调试减速分支。
+- 后台用例断言“取消 + 不再是播放中”；实测 `activate()` 后 WebView 可能回到首页，因此不强制断言“继续／重播”。`已取消 heng` 用于区分自然结束。
+- Release 构建不包含 `-BishunSlowNativeAudio` 调试减速分支；取消类 UI 测试验证的是状态机与取消路径，生产速率（1.5 秒）下的时间窗口为 E4。
+- iOS 在 `willResignActive`、Android 在 `handleOnPause` 取消；来电、控制中心、通知中心等短暂失活也会中断播放，Pilot 接受该范围。
 
 ## 环境与批准
 
@@ -75,5 +76,7 @@ cd android && ./gradlew assembleDebug
 - [ADR-0001](../adr/ADR-0001-capacitor-native-audio.md)
 - [App 封装方案](../App封装方案.md)
 - [独立安全评审](../reviews/T-0003-independent-audio-review.md)
-- [本轮 Owner 处理记录](../reviews/T-0003-owner-response-20261120.md)
-- [交接](../handoffs/20261120-doubao-T-0003.md)
+- [第一轮 Owner 处理记录](../reviews/T-0003-owner-response-20261120.md)
+- [独立复审](../reviews/T-0003-independent-rereview-20261120.md)
+- [第二轮 Owner 处理记录](../reviews/T-0003-owner-response-20261123.md)
+- [最新交接](../handoffs/20261123-doubao-T-0003.md)
