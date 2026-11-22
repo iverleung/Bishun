@@ -1,9 +1,9 @@
 ---
 id: T-0001
 title: 验证 Bishun 构建、测试与资源基线
-status: claimed
+status: in-review
 owner: "Doubao/doubao"
-reviewer: ""
+reviewer: "待独立 Reviewer（不得为 Doubao）"
 depends: [T-0000]
 scope:
   - docs/tasks/T-0001-setup-and-verify.md
@@ -17,10 +17,10 @@ scope:
 
 ## 验收标准（可被机器或人客观判断）
 
-- [ ] `npm test` 完整通过并记录实际项数。
-- [ ] `npm run resources:check` 通过。
-- [ ] `npm run build` 通过并记录警告及产物范围。
-- [ ] 交接记录包含命令、结果、未提交文件和遗留进程。
+- [x] `npm test` 完整通过：128 / 128，0 失败。
+- [x] `npm run resources:check` 通过：9574 字，原始 32,244,361 bytes。
+- [x] `npm run build` 通过（9.41s），记录 >500 kB 分块警告与 68 MB 产物范围。
+- [x] 交接记录包含命令、结果、未提交文件和遗留进程。
 
 ## 验证命令
 
@@ -38,8 +38,9 @@ git diff --check
 ## 相关决策 / 文档
 
 - [T-0000 接入任务](T-0000-agent-collaboration.md)
+- [本轮交接](../handoffs/20261123-doubao-T-0001.md)
 - [项目规则](../../AGENTS.md)
 
 ## 备注
 
-本卡是后续 Pilot；Doubao 于 2026-11-23 认领后执行基线验证。
+本卡是后续 Pilot；Doubao 于 2026-11-23 认领并完成基线验证，等待独立 Reviewer 复核。
