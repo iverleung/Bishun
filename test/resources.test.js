@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CharacterStore } from '../src/data/character-store.js';
 import { validateCharacterData } from '../src/data/character-data.js';
+import { manifestMismatches } from '../tools/resource-manifest.mjs';
 
 const data = JSON.parse(fs.readFileSync(new URL('./data/木.json', import.meta.url)));
 const manifest = { schemaVersion: 1, version: '2.0.1', count: 2, characters: '木水', strokeCounts: [4, 4] };
@@ -97,4 +98,19 @@ test('transport and malformed JSON failures have recoverable Chinese messages', 
 test('offline missing glyphs explain the missing download instead of showing an HTTP code', async () => {
     const store = new CharacterStore({ fetchImpl: async url => url.endsWith('manifest.json') ? json(manifest) : new Response('missing', { status:503, headers:{'X-Bishun-Offline':'missing'} }) });
     await assert.rejects(store.load('木'), error => error.code === 'OFFLINE_MISSING' && /未离线保存/.test(error.message));
+});
+
+const manifestShape = {
+    schemaVersion: 1, version: '2.0.1', source: 'hanzi-writer-data@2.0.1', count: 2,
+    characters: '木水', strokeCounts: [4, 4], rawBytes: 100, gzipBytes: 40,
+    resourceSetSha256: 'abc', contentReview: 'not-fully-reviewed', license: 'ARPHICPL.TXT'
+};
+
+test('resource manifest ignores gzip size drift across zlib versions', () => {
+    assert.deepEqual(manifestMismatches({ ...manifestShape, gzipBytes: 41 }, manifestShape), []);
+});
+
+test('resource manifest reports content-affecting mismatches', () => {
+    assert.deepEqual(manifestMismatches({ ...manifestShape, count: 3 }, manifestShape), ['count']);
+    assert.deepEqual(manifestMismatches({ ...manifestShape, resourceSetSha256: 'def' }, manifestShape), ['resourceSetSha256']);
 });

@@ -1,9 +1,9 @@
 ---
 id: T-0004
 title: 修复字符资源清单的跨 Node/zlib 版本校验
-status: claimed
+status: in-review
 owner: "Doubao/doubao"
-reviewer: ""
+reviewer: "待独立 Reviewer（不得为 Doubao）"
 depends: []
 scope:
   - tools/prepare-character-data.mjs
@@ -21,11 +21,11 @@ scope:
 
 ## 验收标准（可被机器或人客观判断）
 
-- [ ] `gzipBytes` 不参与清单一致性判定；其他字段仍严格比较。
-- [ ] 新增单测覆盖“仅 gzipBytes 不同通过”和“内容字段不同失败”。
-- [ ] 当前 Node 下 `npm run resources:check` 通过；把本地清单 `gzipBytes` 改为另一版本实测值后仍通过。
-- [ ] `npm test`、`npm run build`、`docs:check` 无回归。
-- [ ] 交接记录命令、结果、未提交文件与遗留进程。
+- [x] `gzipBytes` 不参与清单一致性判定；其他字段仍严格比较。
+- [x] 新增单测覆盖“仅 gzipBytes 不同通过”和“内容字段不同失败”。
+- [x] 当前 Node 下 `npm run resources:check` 通过；改为 Node 25 实测值 14,421,146 后仍通过。
+- [x] `npm test` 130/130、`npm run build`、`docs:check` 88 份均通过。
+- [x] 交接记录命令、结果、未提交文件与遗留进程。
 
 ## 验证命令
 

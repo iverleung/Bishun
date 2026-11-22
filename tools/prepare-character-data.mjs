@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { characterVersion, validateCharacterData } from '../src/data/character-data.js';
+import { manifestMismatches } from './resource-manifest.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const source = path.join(root, 'node_modules/hanzi-writer-data');
@@ -45,8 +46,11 @@ const outputs = {
     'SOURCE.txt': `Unmodified single-character JSON from hanzi-writer-data@${characterVersion}.\nDerived from Make Me a Hanzi and Arphic fonts; see ARPHICPL.TXT.\nhttps://github.com/chanind/hanzi-writer-data\nResource set SHA-256: ${resourceSetSha256}\n`
 };
 for (const [file, text] of Object.entries(outputs)) {
-    if (checkOnly) {
-        if (await fs.readFile(path.join(target, file), 'utf8') !== text) throw new Error(`清单或许可不匹配：${file}`);
-    } else await fs.writeFile(path.join(target, file), text);
+    if (!checkOnly) { await fs.writeFile(path.join(target, file), text); continue; }
+    const existing = await fs.readFile(path.join(target, file), 'utf8');
+    if (file === 'manifest.json') {
+        const mismatches = manifestMismatches(JSON.parse(existing), manifest);
+        if (mismatches.length) throw new Error(`清单字段不匹配：${mismatches.join(', ')}`);
+    } else if (existing !== text) throw new Error(`清单或许可不匹配：${file}`);
 }
 console.log(`✅ ${checkOnly ? '校验' : '准备'} ${files.length} 字，原始 ${rawBytes} bytes，逐字 gzip ${gzipBytes} bytes；按字加载。`);

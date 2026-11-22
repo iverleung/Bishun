@@ -1,7 +1,7 @@
 ---
 id: ISS-0001
 title: 字符资源清单的 gzipBytes 随 Node/zlib 版本漂移，导致 resources:check 跨环境失败
-status: open
+status: fixed
 severity: major
 affected:
   - tools/prepare-character-data.mjs
