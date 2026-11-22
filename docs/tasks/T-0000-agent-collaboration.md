@@ -1,9 +1,9 @@
 ---
 id: T-0000
 title: 接入 AgentTemplate 并保留 Bishun 既有规则
-status: in-review
+status: done
 owner: "Claude Code/ark-code-latest"
-reviewer: ""
+reviewer: "Doubao/doubao"
 depends: []
 scope:
   - AGENTS.md
@@ -23,7 +23,7 @@ scope:
 - [x] Claude／Gemini／Copilot 入口统一指向 AGENTS。
 - [x] 标准规范、五类模板及工作目录存在，不把旧规划标为 approved。
 - [x] 无应用代码、依赖或秘密文件变更，无提交。
-- [ ] 由不同 Harness 或独立会话完成接入 diff 评审。
+- [x] 由不同 Harness 或独立会话完成接入 diff 评审（[Doubao 评审](../reviews/T-0000-doubao-20261123.md)，结论通过）。
 
 ## 验证命令
 
