@@ -1,8 +1,8 @@
 ---
 id: T-0001
 title: 验证 Bishun 构建、测试与资源基线
-status: todo
-owner: ""
+status: claimed
+owner: "Doubao/doubao"
 reviewer: ""
 depends: [T-0000]
 scope:
@@ -42,4 +42,4 @@ git diff --check
 
 ## 备注
 
-本卡是后续 Pilot，当前仅为 todo，未认领、未执行，也未创建认领提交。
+本卡是后续 Pilot；Doubao 于 2026-11-23 认领后执行基线验证。
