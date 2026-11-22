@@ -7,7 +7,7 @@ affected:
   - tools/prepare-character-data.mjs
   - public/characters/2.0.1/manifest.json（本地生成、已忽略）
 introduced_in: ""
-resolved_in: ""
+resolved_in: "2be8778"
 regression_test: test/resources.test.js
 ---
 
