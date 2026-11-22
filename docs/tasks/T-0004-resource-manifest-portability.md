@@ -1,9 +1,9 @@
 ---
 id: T-0004
 title: 修复字符资源清单的跨 Node/zlib 版本校验
-status: in-review
+status: done
 owner: "Doubao/doubao"
-reviewer: "待独立 Reviewer（不得为 Doubao）"
+reviewer: "Claude Code/ark-code-latest"
 depends: []
 scope:
   - tools/prepare-character-data.mjs

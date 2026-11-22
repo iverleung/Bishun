@@ -34,3 +34,9 @@ regression_test: test/resources.test.js
 - 在 `test/resources.test.js` 增加比较器单测：仅 `gzipBytes` 不同应通过；`count`／`resourceSetSha256` 不同应报出字段。
 - 复验：当前 Node 22 下 `resources:check` 通过；手工把本地清单 `gzipBytes` 改为 Node 25 的 `14421146` 后仍通过（模拟跨版本漂移）。
 - 修复后由 T-0001 复核链重新确认基线。
+
+## 关闭复核
+
+- Reviewer：Claude Code/ark-code-latest，2026-11-23。
+- 结论：通过；`resource-manifest.mjs` 仅忽略 `gzipBytes`，内容字段与逐字哈希校验保留；Node 25.5.0 下 `resources:check` 通过。
+- 已归档，`resolved_in: 2be8778`。
