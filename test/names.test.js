@@ -30,6 +30,13 @@ test('游 resolves the reviewed 子 first stroke while retaining all twelve stro
     assert.equal(v3.getStrokeName([], '戋', 2), '暂缺');
 });
 
+test('traditional 膽 fills all seventeen stroke names from the reviewed fallback', () => {
+    assert.deepEqual(v3.getStrokeNames('膽'), [
+        '撇', '横折钩', '横', '横', '撇', '横撇', '横', '撇', '撇', '点', '点', '横', '横', '横', '竖', '横折', '横',
+    ]);
+    assert.equal(v3.getStrokeName([], '膽', 16), '横');
+});
+
 test('grade-one reviewed corrections remain bound to original alternatives and exact textbook snapshots', async () => {
     assert.equal(grade1Review.schemaVersion,1);
     assert.equal(grade1Review.characters.length,156);

@@ -1,18 +1,32 @@
 import cnchar from 'cnchar';
+import fallbackReadings from './character-readings-fallback.json' with { type: 'json' };
 
 const isSingleHan = value => typeof value === 'string' && Array.from(value).length === 1 && /^\p{Script=Han}$/u.test(value);
 
 // Dictionary candidates, not contextual pronunciation or a claim of normative review.
-export function characterReadings(character, dictionary = cnchar) {
+export function characterReadingCandidates(character, dictionary = cnchar) {
     if (!isSingleHan(character)) return [];
     try {
         const result = dictionary.spell(character, 'poly', 'tone', 'low', 'array');
-        if (!Array.isArray(result) || result.length !== 1 || typeof result[0] !== 'string') return [];
-        const value = result[0];
-        const readings = value.startsWith('(') && value.endsWith(')') ? value.slice(1, -1).split('|') : [value];
-        if (!readings.length || readings.some(reading => !/^[\p{Script=Latin}\p{M}]+$/u.test(reading))) return [];
-        return [...new Set(readings)];
-    } catch { return []; }
+        if (Array.isArray(result) && result.length === 1 && typeof result[0] === 'string') {
+            const value = result[0];
+            const readings = value.startsWith('(') && value.endsWith(')') ? value.slice(1, -1).split('|') : [value];
+            if (readings.length && readings.every(reading => /^[\p{Script=Latin}\p{M}]+$/u.test(reading))) {
+                return [...new Set(readings)].map(reading => ({ value: reading, source: 'cnchar' }));
+            }
+        }
+    } catch { /* Fall through to the canonical fallback. */ }
+    // cnchar does not cover some traditional glyphs. Use the recorder's canonical
+    // word list only when it maps the character to exactly one reading; ambiguous
+    // characters stay unresolved rather than picking a contextual pronunciation.
+    if (dictionary === cnchar && Object.hasOwn(fallbackReadings, character)) {
+        return [{ value: fallbackReadings[character], source: 'canonical-example' }];
+    }
+    return [];
+}
+
+export function characterReadings(character, dictionary = cnchar) {
+    return characterReadingCandidates(character, dictionary).map(candidate => candidate.value);
 }
 
 let radicalDictionary;

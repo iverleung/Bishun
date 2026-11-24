@@ -9,6 +9,13 @@ const data = JSON.parse(fs.readFileSync(new URL('./data/木.json', import.meta.u
 const manifest = { schemaVersion: 1, version: '2.0.1', count: 2, characters: '木水', strokeCounts: [4, 4] };
 const json = value => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
 const names = () => ['横', '竖', '撇', '捺'];
+const overlayFor = glyphSha256 => ({
+    glyphSha256,
+    strokeCount: 4,
+    strokeNames: ['撇', '竖', '撇', '捺'],
+    strokeNameStatus: 'complete',
+    strokeNameMeta: [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }],
+});
 
 test('default fetch preserves the browser global receiver', async () => {
     const original = globalThis.fetch;
@@ -29,6 +36,9 @@ test('same-origin requests are deduplicated and successful records cached', asyn
     assert.equal(calls.length, 2);
     assert.ok(calls.every(url => url.startsWith('/characters/2.0.1/')));
     assert.equal(one.contentReviewed, false);
+    assert.equal(one.capability.strokeAvailability, 'complete');
+    assert.equal(one.capability.strokeDetails.length, 4);
+    assert.ok(one.capability.readingDetails.length >= 1);
 });
 
 test('unsupported characters do not attempt an external fallback', async () => {
@@ -83,6 +93,204 @@ test('missing names remain null and never become dots', async () => {
     const record = await store.load('木');
     assert.deepEqual(record.strokeNames, [null, null, null, null]);
     assert.equal(record.nameStatus, 'partial');
+    assert.equal(record.capability.strokeAvailability, 'unresolved');
+    assert.equal(record.capability.strokeDetails[0].review, 'pending');
+});
+
+test('overlay requires the current glyph hash and rejects stale accepted reviews', async () => {
+    const currentHash = 'a'.repeat(64);
+    const overlay = {
+        glyphSha256: 'b'.repeat(64),
+        strokeCount: 4,
+        strokeNames: ['撇', '竖', '撇', '捺'],
+        strokeNameStatus: 'complete',
+        strokeNameMeta: [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }],
+    };
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) return json({ '木.json': currentHash });
+            return json(data);
+        },
+    });
+    await assert.rejects(store.load('木'), error => error.code === 'GLYPH_HASH');
+});
+
+test('overlay with matching glyph hash keeps accepted review', async () => {
+    const currentHash = 'a'.repeat(64);
+    const overlay = {
+        glyphSha256: currentHash,
+        strokeCount: 4,
+        strokeNames: ['撇', '竖', '撇', '捺'],
+        strokeNameStatus: 'complete',
+        strokeNameMeta: [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }],
+    };
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) return json({ '木.json': currentHash });
+            return json(data);
+        },
+    });
+    const record = await store.load('木');
+    assert.equal(record.capability.strokeDetails[0].review, 'verified');
+});
+
+test('cached overlay revalidates when its glyph hash becomes stale', async () => {
+    const currentHash = 'a'.repeat(64);
+    let overlay = {
+        glyphSha256: currentHash,
+        strokeCount: 4,
+        strokeNames: ['撇', '竖', '撇', '捺'],
+        strokeNameStatus: 'complete',
+        strokeNameMeta: [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }],
+    };
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) return json({ '木.json': currentHash });
+            return json(data);
+        },
+    });
+    assert.equal((await store.load('木')).capability.strokeDetails[0].review, 'verified');
+    overlay = { ...overlay, glyphSha256: 'b'.repeat(64) };
+    await assert.rejects(store.load('木'), error => error.code === 'GLYPH_HASH');
+});
+
+test('removing an overlay clears a previously cached verified review', async () => {
+    const currentHash = 'a'.repeat(64);
+    let overlay = {
+        glyphSha256: currentHash,
+        strokeCount: 4,
+        strokeNames: ['撇', '竖', '撇', '捺'],
+        strokeNameStatus: 'complete',
+        strokeNameMeta: [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }],
+    };
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) return json({ '木.json': currentHash });
+            return json(data);
+        },
+    });
+    assert.equal((await store.load('木')).capability.strokeDetails[0].review, 'verified');
+    overlay = null;
+    const record = await store.load('木');
+    assert.notEqual(record.capability.strokeDetails[0].review, 'verified');
+    assert.equal(record.capability.glyphSha256, null);
+    assert.equal(record.overlaySignature, null);
+});
+
+test('checksums are refetched for every overlay validation', async () => {
+    const hashA = 'a'.repeat(64);
+    let currentHash = hashA;
+    let checksumCalls = 0;
+    const overlay = overlayFor(hashA);
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) {
+                checksumCalls += 1;
+                return json({ '木.json': currentHash });
+            }
+            return json(data);
+        },
+    });
+    assert.equal((await store.load('木')).capability.strokeDetails[0].review, 'verified');
+    assert.equal(checksumCalls, 1);
+    currentHash = 'b'.repeat(64);
+    await assert.rejects(store.load('木'), error => error.code === 'GLYPH_HASH');
+    assert.equal(checksumCalls, 2);
+});
+
+test('overlay inherited fields and toJSON cannot authorize a cached verified review', async () => {
+    const hashA = 'a'.repeat(64);
+    const proto = { glyphSha256: hashA };
+    const inheritedOverlay = Object.assign(Object.create(proto), {
+        strokeCount: 4,
+        strokeNames: ['撇', '竖', '撇', '捺'],
+        strokeNameStatus: 'complete',
+        strokeNameMeta: [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }],
+    });
+    const storeFor = getOverlay => new CharacterStore({
+        getNames: names,
+        getOverlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) return json({ '木.json': hashA });
+            return json(data);
+        },
+    });
+    await assert.rejects(storeFor(() => inheritedOverlay).load('木'), error => error.code === 'OVERLAY_FORMAT');
+
+    const overlay = overlayFor(hashA);
+    overlay.toJSON = () => ({ ...overlay, glyphSha256: hashA });
+    const store = storeFor(() => overlay);
+    assert.equal((await store.load('木')).capability.strokeDetails[0].review, 'verified');
+    overlay.glyphSha256 = 'b'.repeat(64);
+    await assert.rejects(store.load('木'), error => error.code === 'GLYPH_HASH');
+});
+
+test('overlay meta cannot forge accepted records through a custom map method', async () => {
+    const hashA = 'a'.repeat(64);
+    const overlay = overlayFor(hashA);
+    const actual = { index: 0, raw: '撇', normalized: null, decision: 'pending', source: 'moe-v1', review: null };
+    const meta = [actual];
+    meta.map = () => [{ index: 0, raw: '撇', normalized: '撇', decision: 'accepted', source: 'moe-v1', review: 'R-001' }];
+    overlay.strokeNameMeta = meta;
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) return json({ '木.json': hashA });
+            return json(data);
+        },
+    });
+    await assert.rejects(store.load('木'), error => error.code === 'OVERLAY_META');
+});
+
+test('removing an overlay while a cached hash check is pending never returns verified', async () => {
+    const hashA = 'a'.repeat(64);
+    let overlay = overlayFor(hashA);
+    let checksumCalls = 0;
+    let release;
+    const store = new CharacterStore({
+        getNames: names,
+        getOverlay: () => overlay,
+        fetchImpl: async url => {
+            if (url.endsWith('manifest.json')) return json(manifest);
+            if (url.endsWith('checksums.json')) {
+                checksumCalls += 1;
+                if (checksumCalls === 1) return json({ '木.json': hashA });
+                return new Promise(resolve => {
+                    release = () => resolve(json({ '木.json': hashA }));
+                });
+            }
+            return json(data);
+        },
+    });
+    assert.equal((await store.load('木')).capability.strokeDetails[0].review, 'verified');
+    const pending = store.load('木');
+    for (let attempt = 0; attempt < 20 && !release; attempt += 1) {
+        await new Promise(resolve => setTimeout(resolve, 1));
+    }
+    assert.equal(typeof release, 'function');
+    overlay = null;
+    release();
+    const record = await pending;
+    assert.notEqual(record.capability.strokeDetails[0].review, 'verified');
+    assert.equal(record.capability.glyphSha256, null);
 });
 
 test('transport and malformed JSON failures have recoverable Chinese messages', async () => {

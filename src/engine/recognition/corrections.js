@@ -15,6 +15,14 @@ export const corrections = {
     '心': { 1: '卧钩' },
     '家': { 2: '横钩' },
     '游': { 9: '横撇' },
+    // 膽 is absent from cnchar's stroke-name table. The 17-stroke sequence follows
+    // 51hanyu/漢典 (U+81BD); stroke 6 is normalized from 横撇/横钩 to 横撇.
+    // Pending classroom review; paths and counts still come from the verified glyph data.
+    '膽': {
+        0: '撇', 1: '横折钩', 2: '横', 3: '横', 4: '撇', 5: '横撇', 6: '横',
+        7: '撇', 8: '撇', 9: '点', 10: '点', 11: '横', 12: '横', 13: '横',
+        14: '竖', 15: '横折', 16: '横',
+    },
     // Reviewed exact positions: docs/婆饼笔画播报修复.md.
     '婆': { 3: '横钩', 6: '横撇' },
     '饼': { 1: '横钩' },

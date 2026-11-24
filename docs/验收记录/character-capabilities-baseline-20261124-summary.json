@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "glyph": {
+    "version": "2.0.1",
+    "count": 9574,
+    "resourceSetSha256": "e6e8b67a4937133e114c72a658e20a12a132739e6ebfcc124a5e8e9d3adad041",
+    "manifestSha256": "f9eb2951872014053300ecbbb7471dffaf97390946f87467de9ec25900062c9d"
+  },
+  "sourceVersions": {
+    "cnchar": "3.2.6",
+    "readingAudio": "v2",
+    "strokeAudio": "v1"
+  },
+  "summary": {
+    "characters": 9574,
+    "nameCountMismatch": 4,
+    "strokeNames": {
+      "complete": 5565,
+      "partial": 1247,
+      "unresolved": 2762
+    },
+    "readings": {
+      "resolved": 7508,
+      "unresolved": 2066,
+      "single": 6589,
+      "multiple": 919,
+      "none": 2066
+    },
+    "audio": {
+      "readingCharactersWithAudio": 7438,
+      "strokeCharactersWithAudio": 6812
+    },
+    "details": {
+      "strokeSlots": 112617,
+      "knownStrokeSlots": 71125,
+      "readingCandidates": 8584
+    }
+  },
+  "nameCountMismatch": [
+    "棻",
+    "濛",
+    "皙",
+    "脩"
+  ]
+}

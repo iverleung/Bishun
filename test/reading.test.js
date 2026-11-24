@@ -115,6 +115,14 @@ test('textbook 禾 has its own he2 recording without borrowing heng or another t
     assert.equal(readingRecording('tián').token,'tian2');
 });
 
+test('traditional 膽 resolves to dǎn and reuses the existing dǎn recording', async () => {
+    const { characterReadings } = await import('../src/web/character-info.js');
+    assert.deepEqual(characterReadings('膽'),['dǎn']);
+    const item=readingRecording('dǎn');
+    assert.equal(item.id,'reading-f66f26d3267c');
+    assert.equal(item.url,'/audio/readings/v2/reading-f66f26d3267c.mp3');
+});
+
 test('tián uses a content-bound user recording and requires new listening', async () => {
     const {createHash}=await import('node:crypto');
     const {default:catalog}=await import('../resources/reading-audio-catalog.json',{with:{type:'json'}});
