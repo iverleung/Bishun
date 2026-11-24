@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "glyph": {
     "version": "2.0.1",
     "manifestSha256": "f9eb2951872014053300ecbbb7471dffaf97390946f87467de9ec25900062c9d"
@@ -12,6 +12,20 @@
       "status": "provisional",
       "license": "project-internal",
       "source": "src/engine/recognition/corrections.js"
+    },
+    {
+      "id": "cnchar-trad-order",
+      "version": "3.2.6",
+      "status": "provisional",
+      "license": "MIT",
+      "source": "npm:cnchar-trad@3.2.6 + cnchar-order@3.2.6；逐位候选，索引 12/13 的横撇/横钩按字形择定横钩"
+    },
+    {
+      "id": "tw-moe-23stroke-derived",
+      "version": "T-0008-tw-moe-2021",
+      "status": "provisional",
+      "license": "project-internal",
+      "source": "教育部《重編國語辭典修訂本》2021（體：23 畫、tǐ）+ 骨 10 畫與豊 13 畫標準部件名稱，逐位對齊字形 medians"
     }
   ],
   "characters": {
@@ -20,6 +34,18 @@
       "strokeCount": 17,
       "glyphSha256": "0aaca059cd3b2ec0010d3f45fecbab2364162144ffd125513a5a928063e9228e",
       "dataset": "legacy-correction"
+    },
+    "學": {
+      "file": "characters/5b78.json",
+      "strokeCount": 16,
+      "glyphSha256": "ab2653b570880be03085a81bb599d9ee47b34d75821474c900bb93f7f5afd60a",
+      "dataset": "cnchar-trad-order"
+    },
+    "體": {
+      "file": "characters/9ad4.json",
+      "strokeCount": 23,
+      "glyphSha256": "46a486c2d922bf9f417573b5d9b5b8a54f8fc85005b925e313851d416395ecb1",
+      "dataset": "tw-moe-23stroke-derived"
     }
   }
 }

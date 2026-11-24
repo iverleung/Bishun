@@ -11,10 +11,53 @@ const root = new URL('../', import.meta.url);
 const json = value => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
 const readJson = relative => JSON.parse(fs.readFileSync(new URL(relative, root), 'utf8'));
 
+test('target overlays bind the current glyph hash and stay provisional', () => {
+    const { manifest, characters } = validateOverlayPackage();
+    assert.equal(manifest.version, '1.1.0');
+    assert.equal(characters.length, 3);
+
+    const xue = loadOverlay('學');
+    assert.equal(xue.strokeCount, 16);
+    assert.equal(xue.strokeNameStatus, 'complete');
+    assert.deepEqual(xue.strokeNames, [
+        '撇', '竖', '横', '横', '撇', '点', '撇', '点',
+        '横折', '横', '横', '点', '横钩', '横钩', '竖钩', '横',
+    ]);
+    assert.ok(xue.strokeNameMeta.every(meta => meta.decision === 'provisional' && meta.source === 'cnchar-trad-order'));
+
+    const ti = loadOverlay('體');
+    assert.equal(ti.strokeCount, 23);
+    assert.equal(ti.strokeNameStatus, 'complete');
+    assert.deepEqual(ti.strokeNames, [
+        '竖', '横折', '竖', '横', '点', '横折', '竖', '横折钩', '横', '横',
+        '竖', '横折', '横', '竖', '竖', '横', '横', '竖', '横折', '横', '点', '撇', '横',
+    ]);
+    assert.ok(ti.strokeNameMeta.every(meta => meta.decision === 'provisional' && meta.source === 'tw-moe-23stroke-derived'));
+
+    for (const [character, strokeCount] of [['學', 16], ['體', 23]]) {
+        const overlay = loadOverlay(character);
+        const capability = buildCharacterCapability({
+            character,
+            strokeCount,
+            dictionaryNames: v3.getStrokeNames(character),
+            readings: characterReadingCandidates(character),
+            overlay,
+            glyphSha256: overlay.glyphSha256,
+        });
+        assert.equal(capability.strokeAvailability, 'complete');
+        assert.deepEqual(capability.strokeNames, overlay.strokeNames);
+        assert.equal(capability.strokeDetails.length, strokeCount);
+        assert.ok(capability.strokeDetails.every(detail => detail.review === 'provisional'));
+        assert.equal(capability.readingState, 'resolved');
+        assert.equal(capability.ambiguity, 'single');
+        assert.equal(capability.readingDetails.length, 1);
+    }
+});
+
 test('膽 overlay binds the current glyph hash and stays provisional', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.0.0');
-    assert.equal(characters.length, 1);
+    assert.equal(manifest.version, '1.1.0');
+    assert.equal(characters.length, 3);
     const overlay = loadOverlay('膽');
     assert.equal(overlay.strokeCount, 17);
     assert.equal(overlay.strokeNameStatus, 'complete');

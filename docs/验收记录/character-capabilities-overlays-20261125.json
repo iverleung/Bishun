@@ -3,7 +3,7 @@
   "generatedAt": "2026-11-25",
   "task": "T-0008",
   "overlay": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "path": "public/character-capabilities/v1",
     "manifest": "public/character-capabilities/v1/manifest.json"
   },
@@ -13,11 +13,21 @@
   },
   "baseline": {
     "path": "docs/验收记录/character-capabilities-baseline-20261124.json.gz",
-    "digest": "3f06b8a1c2188da570f687ecebc5a68c3744d5676a70b2e2ef8557ba8435f7c3",
+    "digest": "1c7313cc5f52f9d84f6064e352b873d55f223e3923da522d5b2268b144cb1f4a",
     "summary": {
       "characters": 9574,
-      "strokeNames": { "complete": 5565, "partial": 1247, "unresolved": 2762 },
-      "readings": { "resolved": 7508, "unresolved": 2066, "single": 6589, "multiple": 919, "none": 2066 }
+      "strokeNames": {
+        "complete": 5567,
+        "partial": 1247,
+        "unresolved": 2760
+      },
+      "readings": {
+        "resolved": 7510,
+        "unresolved": 2064,
+        "single": 6591,
+        "multiple": 919,
+        "none": 2064
+      }
     }
   },
   "characters": {
@@ -34,29 +44,86 @@
         "readingStatus": "provisional",
         "strokeAudioReview": "pending-listening"
       }
+    },
+    "學": {
+      "file": "characters/5b78.json",
+      "dataset": "cnchar-trad-order",
+      "strokeCount": 16,
+      "glyphSha256": "ab2653b570880be03085a81bb599d9ee47b34d75821474c900bb93f7f5afd60a",
+      "strokeNameStatus": "complete",
+      "review": "provisional",
+      "ambiguousSlots": {
+        "12": "横撇|横钩→横钩",
+        "13": "横撇|横钩→横钩"
+      },
+      "audio": {
+        "reading": "xué",
+        "readingStatus": "provisional",
+        "readingAudio": "reading-0973fcbf2774",
+        "strokeAudio": "16/16",
+        "strokeAudioReview": "pending-listening"
+      }
+    },
+    "體": {
+      "file": "characters/9ad4.json",
+      "dataset": "tw-moe-23stroke-derived",
+      "strokeCount": 23,
+      "glyphSha256": "46a486c2d922bf9f417573b5d9b5b8a54f8fc85005b925e313851d416395ecb1",
+      "strokeNameStatus": "complete",
+      "review": "provisional",
+      "audio": {
+        "reading": "tǐ",
+        "readingStatus": "provisional",
+        "readingAudio": "reading-b2dd2faad816",
+        "strokeAudio": "23/23",
+        "strokeAudioReview": "pending-listening"
+      }
     }
   },
   "readingsFallback": {
     "path": "src/web/character-readings-fallback.json",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "source": "canonical-example",
     "review": "provisional",
-    "entries": 695,
+    "entries": 697,
     "valuesChanged": 0,
     "missing": 0,
-    "extra": 0
+    "extra": 0,
+    "addedMoeEntries": [
+      "學:xué",
+      "體:tǐ"
+    ]
   },
   "targets": {
-    "學": { "status": "blocked", "reason": "16 笔名称缺少可引用、可授权、可版本化的数据集" },
-    "體": { "status": "blocked", "reason": "23 笔名称缺少可引用、可授权、可版本化的数据集" },
-    "亟": { "status": "fixture", "strokeNameStatus": "partial", "knownSlots": 6, "nullSlots": 2 }
+    "學": {
+      "status": "complete",
+      "strokeNames": "16/16",
+      "reading": "xué",
+      "audio": "reading + 16/16",
+      "review": "provisional"
+    },
+    "體": {
+      "status": "complete",
+      "strokeNames": "23/23",
+      "reading": "tǐ",
+      "audio": "reading + 23/23",
+      "review": "provisional",
+      "note": "臺灣標準 23 畫，與 cnchar-trad 22 畫大陸標準不同；名稱按 10 畫骨 + 13 畫豊逐位對齊 medians"
+    },
+    "亟": {
+      "status": "fixture",
+      "strokeNameStatus": "partial",
+      "knownSlots": 6,
+      "nullSlots": 2
+    }
   },
   "verification": {
-    "npmTest": "171/171",
+    "npmTest": "172/172",
     "capabilitiesCheck": "0 变更，0 回退",
-    "overlayCheck": "1 字，1 数据集",
-    "readingsCheck": "695 条，provisional",
+    "overlayCheck": "3 字，3 数据集",
+    "readingsCheck": "697 条，provisional",
     "build": "通过",
-    "docsCheck": "106 份 Markdown 通过"
+    "docsCheck": "108 份 Markdown 通过",
+    "review": "Claude Code 独立只读评审：0 Blocker / 0 Major / 0 Minor"
   }
 }

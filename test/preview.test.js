@@ -212,8 +212,12 @@ test('character information keeps polyphonic candidates, rejects missing diction
     assert.deepEqual(characterReadings('木'), ['mù']);
     assert.deepEqual(characterReadings('长'), ['cháng', 'zhǎng']);
     assert.deepEqual(characterReadings('绿'), ['lǜ', 'lù']);
+    assert.deepEqual(characterReadings('膽'), ['dǎn']);
+    assert.deepEqual(characterReadings('骯'), []);
+    assert.deepEqual(characterReadings('膽', { spell: () => ['膽'] }), []);
     assert.deepEqual(characterReadings('𠮷'), []);
-    assert.deepEqual(characterReadings('學'), []);
+    assert.deepEqual(characterReadings('學'), ['xué']);
+    assert.deepEqual(characterReadings('體'), ['tǐ']);
     assert.deepEqual(characterReadings('木水'), []);
     assert.deepEqual(characterReadings('木', { spell: () => ['<script>'] }), []);
     assert.deepEqual(characterReadings('木', { spell() { throw new Error(); } }), []);

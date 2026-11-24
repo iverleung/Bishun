@@ -20,7 +20,8 @@ export function characterReadingCandidates(character, dictionary = cnchar) {
     // word list only when it maps the character to exactly one reading; ambiguous
     // characters stay unresolved rather than picking a contextual pronunciation.
     if (dictionary === cnchar && Object.hasOwn(fallbackReadings.entries, character)) {
-        return [{ value: fallbackReadings.entries[character], source: fallbackReadings.source }];
+        const source = fallbackReadings.entrySources?.[character] ?? fallbackReadings.source;
+        return [{ value: fallbackReadings.entries[character], source }];
     }
     return [];
 }

@@ -1,0 +1,216 @@
+{
+  "glyphSha256": "46a486c2d922bf9f417573b5d9b5b8a54f8fc85005b925e313851d416395ecb1",
+  "strokeCount": 23,
+  "strokeNames": [
+    "竖",
+    "横折",
+    "竖",
+    "横",
+    "点",
+    "横折",
+    "竖",
+    "横折钩",
+    "横",
+    "横",
+    "竖",
+    "横折",
+    "横",
+    "竖",
+    "竖",
+    "横",
+    "横",
+    "竖",
+    "横折",
+    "横",
+    "点",
+    "撇",
+    "横"
+  ],
+  "strokeNameStatus": "complete",
+  "strokeNameMeta": [
+    {
+      "index": 0,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 1,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 2,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 3,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 4,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 5,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 6,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 7,
+      "raw": "横折钩",
+      "normalized": "横折钩",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 8,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 9,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 10,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 11,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 12,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 13,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 14,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 15,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 16,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 17,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 18,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 19,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 20,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 21,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    },
+    {
+      "index": 22,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-23stroke-derived",
+      "review": "T-0008-tw-moe-23stroke-review"
+    }
+  ]
+}

@@ -20,6 +20,13 @@ export function validateReadingCatalog(catalog = JSON.parse(fs.readFileSync(READ
     if (catalog.review !== 'provisional') throw fail('READING_CATALOG', 'review 必须是 provisional');
     if (typeof catalog.license !== 'string' || !catalog.license.trim()) throw fail('READING_CATALOG', '缺少 license');
     if (!catalog.entries || typeof catalog.entries !== 'object' || Array.isArray(catalog.entries)) throw fail('READING_CATALOG', 'entries 必须是对象');
+    if (catalog.entrySources != null) {
+        if (typeof catalog.entrySources !== 'object' || Array.isArray(catalog.entrySources)) throw fail('READING_CATALOG', 'entrySources 必须是对象');
+        for (const [character, source] of Object.entries(catalog.entrySources)) {
+            if (!Object.hasOwn(catalog.entries, character)) throw fail('READING_CATALOG', `${character} 的 entrySources 不在 entries 中`);
+            if (typeof source !== 'string' || !source.trim()) throw fail('READING_CATALOG', `${character} 的 entrySources 来源无效`);
+        }
+    }
 
     const count = Object.keys(catalog.entries).length;
     for (const [character, reading] of Object.entries(catalog.entries)) {
