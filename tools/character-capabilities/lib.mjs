@@ -12,6 +12,7 @@ import { v3 } from '../../src/engine/recognition/v3.js';
 import { corrections } from '../../src/engine/recognition/corrections.js';
 import { characterReadingCandidates } from '../../src/web/character-info.js';
 import { buildCharacterCapability, readingState, strokeAvailability } from '../../src/data/character-capability.js';
+import { validateOverlayPackage } from './check-overlays.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const BASELINE_PATH = path.join(root, 'docs/验收记录/character-capabilities-baseline-20261124.json.gz');
@@ -43,6 +44,8 @@ function readingAudioFields(value) {
  */
 export function buildBaseline() {
     const characters = {};
+    const { characters: overlayCharacters } = validateOverlayPackage();
+    const overlays = new Map(overlayCharacters.map(({ character, overlay }) => [character, overlay]));
     const summary = {
         characters: 0,
         nameCountMismatch: 0,
@@ -64,17 +67,19 @@ export function buildBaseline() {
         const dictionaryNames = nameCountMismatch
             ? Array.from({ length: strokeCount }, (_, index) => names[index] ?? null)
             : names;
+        const overlay = overlays.get(char);
         const capability = buildCharacterCapability({
             character: char,
             strokeCount,
             dictionaryNames,
             readings: characterReadingCandidates(char),
+            overlay,
             glyphSha256: checksums[`${char}.json`] ?? null,
         });
 
-        // 逐笔来源：现有 correction 是历史合并层，未完成人工复核，一律 provisional。
+        // 逐笔来源：覆盖层记录保留自身复核来源；历史 correction 是未完成人工复核的合并层。
         for (const detail of capability.strokeDetails) {
-            detail.source = corrections[char]?.[detail.index] ? 'legacy-correction' : detail.name ? 'cnchar' : 'none';
+            if (!detail.reviewId) detail.source = corrections[char]?.[detail.index] ? 'legacy-correction' : detail.name ? 'cnchar' : 'none';
             Object.assign(detail, audioFields(detail.name));
         }
         for (const detail of capability.readingDetails) {

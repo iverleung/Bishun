@@ -1,0 +1,43 @@
+{
+  "glyphSha256": "0aaca059cd3b2ec0010d3f45fecbab2364162144ffd125513a5a928063e9228e",
+  "strokeCount": 17,
+  "strokeNames": [
+    "撇",
+    "横折钩",
+    "横",
+    "横",
+    "撇",
+    "横撇",
+    "横",
+    "撇",
+    "撇",
+    "点",
+    "点",
+    "横",
+    "横",
+    "横",
+    "竖",
+    "横折",
+    "横"
+  ],
+  "strokeNameStatus": "complete",
+  "strokeNameMeta": [
+    { "index": 0, "raw": "撇", "normalized": "撇", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 1, "raw": "横折钩", "normalized": "横折钩", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 2, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 3, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 4, "raw": "撇", "normalized": "撇", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 5, "raw": "横撇/横钩", "normalized": "横撇", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 6, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 7, "raw": "撇", "normalized": "撇", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 8, "raw": "撇", "normalized": "撇", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 9, "raw": "点", "normalized": "点", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 10, "raw": "点", "normalized": "点", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 11, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 12, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 13, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 14, "raw": "竖", "normalized": "竖", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 15, "raw": "横折", "normalized": "横折", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" },
+    { "index": 16, "raw": "横", "normalized": "横", "decision": "provisional", "source": "legacy-correction", "review": "T-0007-baseline" }
+  ]
+}

@@ -19,8 +19,8 @@ export function characterReadingCandidates(character, dictionary = cnchar) {
     // cnchar does not cover some traditional glyphs. Use the recorder's canonical
     // word list only when it maps the character to exactly one reading; ambiguous
     // characters stay unresolved rather than picking a contextual pronunciation.
-    if (dictionary === cnchar && Object.hasOwn(fallbackReadings, character)) {
-        return [{ value: fallbackReadings[character], source: 'canonical-example' }];
+    if (dictionary === cnchar && Object.hasOwn(fallbackReadings.entries, character)) {
+        return [{ value: fallbackReadings.entries[character], source: fallbackReadings.source }];
     }
     return [];
 }

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "glyph": {
+    "version": "2.0.1",
+    "manifestSha256": "f9eb2951872014053300ecbbb7471dffaf97390946f87467de9ec25900062c9d"
+  },
+  "datasets": [
+    {
+      "id": "legacy-correction",
+      "version": "T-0007-baseline",
+      "status": "provisional",
+      "license": "project-internal",
+      "source": "src/engine/recognition/corrections.js"
+    }
+  ],
+  "characters": {
+    "膽": {
+      "file": "characters/81bd.json",
+      "strokeCount": 17,
+      "glyphSha256": "0aaca059cd3b2ec0010d3f45fecbab2364162144ffd125513a5a928063e9228e",
+      "dataset": "legacy-correction"
+    }
+  }
+}

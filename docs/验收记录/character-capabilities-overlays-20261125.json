@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-11-25",
+  "task": "T-0008",
+  "overlay": {
+    "version": "1.0.0",
+    "path": "public/character-capabilities/v1",
+    "manifest": "public/character-capabilities/v1/manifest.json"
+  },
+  "glyph": {
+    "version": "2.0.1",
+    "manifestSha256": "f9eb2951872014053300ecbbb7471dffaf97390946f87467de9ec25900062c9d"
+  },
+  "baseline": {
+    "path": "docs/验收记录/character-capabilities-baseline-20261124.json.gz",
+    "digest": "3f06b8a1c2188da570f687ecebc5a68c3744d5676a70b2e2ef8557ba8435f7c3",
+    "summary": {
+      "characters": 9574,
+      "strokeNames": { "complete": 5565, "partial": 1247, "unresolved": 2762 },
+      "readings": { "resolved": 7508, "unresolved": 2066, "single": 6589, "multiple": 919, "none": 2066 }
+    }
+  },
+  "characters": {
+    "膽": {
+      "file": "characters/81bd.json",
+      "dataset": "legacy-correction",
+      "strokeCount": 17,
+      "glyphSha256": "0aaca059cd3b2ec0010d3f45fecbab2364162144ffd125513a5a928063e9228e",
+      "strokeNameStatus": "complete",
+      "review": "provisional",
+      "index5": "横撇",
+      "audio": {
+        "reading": "dǎn",
+        "readingStatus": "provisional",
+        "strokeAudioReview": "pending-listening"
+      }
+    }
+  },
+  "readingsFallback": {
+    "path": "src/web/character-readings-fallback.json",
+    "version": "1.0.0",
+    "source": "canonical-example",
+    "review": "provisional",
+    "entries": 695,
+    "valuesChanged": 0,
+    "missing": 0,
+    "extra": 0
+  },
+  "targets": {
+    "學": { "status": "blocked", "reason": "16 笔名称缺少可引用、可授权、可版本化的数据集" },
+    "體": { "status": "blocked", "reason": "23 笔名称缺少可引用、可授权、可版本化的数据集" },
+    "亟": { "status": "fixture", "strokeNameStatus": "partial", "knownSlots": 6, "nullSlots": 2 }
+  },
+  "verification": {
+    "npmTest": "171/171",
+    "capabilitiesCheck": "0 变更，0 回退",
+    "overlayCheck": "1 字，1 数据集",
+    "readingsCheck": "695 条，provisional",
+    "build": "通过",
+    "docsCheck": "106 份 Markdown 通过"
+  }
+}
