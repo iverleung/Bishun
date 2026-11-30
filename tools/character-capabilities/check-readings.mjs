@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { READING_SOURCES } from '../../src/web/character-info.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const READING_CATALOG_PATH = path.join(root, 'src/web/character-readings-fallback.json');
@@ -24,16 +25,29 @@ export function validateReadingCatalog(catalog = JSON.parse(fs.readFileSync(READ
         if (typeof catalog.entrySources !== 'object' || Array.isArray(catalog.entrySources)) throw fail('READING_CATALOG', 'entrySources 必须是对象');
         for (const [character, source] of Object.entries(catalog.entrySources)) {
             if (!Object.hasOwn(catalog.entries, character)) throw fail('READING_CATALOG', `${character} 的 entrySources 不在 entries 中`);
-            if (typeof source !== 'string' || !source.trim()) throw fail('READING_CATALOG', `${character} 的 entrySources 来源无效`);
+            const readings = Array.isArray(catalog.entries[character]) ? catalog.entries[character] : [catalog.entries[character]];
+            const sources = Array.isArray(source) ? source : [source];
+            if (Array.isArray(source) && sources.length !== readings.length) {
+                throw fail('READING_CATALOG', `${character} 的 entrySources 必须与读音候选等长`);
+            }
+            if (sources.some(value => typeof value !== 'string' || !READING_SOURCES.has(value))) {
+                throw fail('READING_CATALOG', `${character} 的 entrySources 来源无效或不在白名单中`);
+            }
         }
     }
 
     const count = Object.keys(catalog.entries).length;
-    for (const [character, reading] of Object.entries(catalog.entries)) {
+    for (const [character, entry] of Object.entries(catalog.entries)) {
         if (!/^\p{Script=Han}$/u.test(character) || Array.from(character).length !== 1) {
             throw fail('READING_CATALOG', `${character} 不是单个汉字`);
         }
-        if (typeof reading !== 'string' || !READING_VALUE.test(reading)) throw fail('READING_CATALOG', `${character} 的读音无效：${reading}`);
+        const readings = Array.isArray(entry) ? entry : [entry];
+        if (!readings.length || readings.some(reading => typeof reading !== 'string' || !READING_VALUE.test(reading))) {
+            throw fail('READING_CATALOG', `${character} 的读音必须是非空合法拼音字符串或数组`);
+        }
+        if (!Object.hasOwn(catalog.entrySources ?? {}, character) && !READING_SOURCES.has(catalog.source)) {
+            throw fail('READING_CATALOG', `${character} 的默认来源不在白名单中`);
+        }
     }
     return { catalog, count };
 }

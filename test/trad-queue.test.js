@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { buildTradQueue, COMMON_TRADITIONAL } from '../tools/character-capabilities/build-trad-queue.mjs';
+import { readBaseline } from '../tools/character-capabilities/lib.mjs';
+
+test('traditional queue follows its fixed priority list and reports exact missing stroke slots', () => {
+    const character = COMMON_TRADITIONAL[0];
+    const other = COMMON_TRADITIONAL[1];
+    const baseline = { characters: {
+        [character]: {
+            strokeCount: 3,
+            strokeAvailability: 'partial',
+            readingState: 'resolved',
+            strokeDetails: [{ index: 0, name: '撇' }, { index: 1, name: null }, { index: 2, name: null }],
+        },
+        [other]: {
+            strokeCount: 2,
+            strokeAvailability: 'unresolved',
+            readingState: 'unresolved',
+            strokeDetails: [{ index: 0, name: null }, { index: 1, name: null }],
+        },
+    } };
+    const result = buildTradQueue(baseline, '2026-12-01');
+    assert.equal(new Set(COMMON_TRADITIONAL).size, COMMON_TRADITIONAL.length);
+    assert.deepEqual(result.queue, [
+        {
+            character,
+            unicode: `U+${character.codePointAt(0).toString(16).toUpperCase()}`,
+            priority: 1,
+            strokeCount: 3,
+            strokeAvailability: 'partial',
+            readingAvailability: 'resolved',
+            missingStrokeIndices: [1, 2],
+            review: 'pending',
+            reviewScope: ['manual-stroke-source', 'glyph-medians-index-alignment'],
+        },
+        {
+            character: other,
+            unicode: `U+${other.codePointAt(0).toString(16).toUpperCase()}`,
+            priority: 2,
+            strokeCount: 2,
+            strokeAvailability: 'unresolved',
+            readingAvailability: 'unresolved',
+            missingStrokeIndices: [0, 1],
+            review: 'pending',
+            reviewScope: ['manual-stroke-source', 'glyph-medians-index-alignment'],
+        },
+    ]);
+    assert.equal(result.generatedAt, '2026-12-01');
+    assert.equal(result.summary.queued, 2);
+    assert.equal(result.summary.missingStrokeSlots, 4);
+    assert.equal(result.summary.readingResolved, 1);
+    assert.equal(result.summary.readingUnresolved, 1);
+});
+
+test('traditional queue excludes complete names and rejects a missing baseline matrix', () => {
+    const complete = { characters: Object.fromEntries(COMMON_TRADITIONAL.map(character => [character, {
+        strokeCount: 1,
+        strokeAvailability: 'complete',
+        readingState: 'resolved',
+        strokeDetails: [{ index: 0, name: '横' }],
+    }])) };
+    const result = buildTradQueue(complete);
+    assert.equal(result.summary.queued, 0);
+    assert.deepEqual(result.queue, []);
+    assert.throws(() => buildTradQueue({}), /characters/);
+});
+
+test('generated queue removes all T-0012 Top 20 characters with complete baseline names', () => {
+    const baseline = readBaseline();
+    const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
+    const queued = new Set(queue.queue.map(item => item.character));
+    for (const character of Array.from('愛語書門馬魚車東飛雲電龍龜鬱簡筆鳥長風國')) {
+        assert.equal(baseline.characters[character].strokeAvailability, 'complete', character);
+        assert.ok(baseline.characters[character].strokeDetails.every(detail => detail.name && detail.review === 'provisional'), character);
+        assert.equal(queued.has(character), false, `${character} 不应继续入队`);
+    }
+});

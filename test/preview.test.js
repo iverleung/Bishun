@@ -9,6 +9,7 @@ import radicalDictionary from 'cnchar-radical';
 import { readWorksheetTitle } from '../src/web/print-context.js';
 import { worksheetLayout, paginateCharacters } from '../src/web/print-layout.js';
 import { createShareUrl, readSharedQuery, updateSharedQuery, setupSharing } from '../src/web/share.js';
+import { strokeNameView } from '../src/data/capability-overlays.js';
 
 test('saved queries preserve order and duplicates within a query, survive reload and stay separate from history', () => {
     const values = new Map();
@@ -218,6 +219,11 @@ test('character information keeps polyphonic candidates, rejects missing diction
     assert.deepEqual(characterReadings('𠮷'), []);
     assert.deepEqual(characterReadings('學'), ['xué']);
     assert.deepEqual(characterReadings('體'), ['tǐ']);
+    assert.deepEqual(characterReadings('鳥'), ['niǎo', 'diǎo']);
+    assert.deepEqual(characterReadings('長'), ['cháng', 'zhǎng']);
+    assert.deepEqual(characterReadings('風'), ['fēng', 'fěng', 'fèng']);
+    assert.deepEqual(characterReadings('愛'), ['ài']);
+    assert.deepEqual(characterReadings('書'), ['shū']);
     assert.deepEqual(characterReadings('木水'), []);
     assert.deepEqual(characterReadings('木', { spell: () => ['<script>'] }), []);
     assert.deepEqual(characterReadings('木', { spell() { throw new Error(); } }), []);
@@ -376,4 +382,29 @@ test('new and reset preferences enable sound and continuous playback while expli
     assert.deepEqual(loadPreferences(storage),{speed:2,speechEnabled:false,group:false});
     savePreferences(storage,defaultPreferences);
     assert.deepEqual(loadPreferences(storage),{speed:3,speechEnabled:true,group:true});
+});
+
+test('stroke name display keeps availability and review status orthogonal', () => {
+    // complete + provisional 是正常可播名称，绝不能显示成“部分暂缺”。
+    const complete = {
+        strokeAvailability: 'complete',
+        strokeNames: ['撇', '竖'],
+        strokeDetails: [{ review: 'provisional' }, { review: 'provisional' }],
+    };
+    assert.deepEqual(strokeNameView(complete, 0), { text: '撇', availability: 'complete', pending: false });
+    assert.notEqual(strokeNameView(complete, 0).text, '部分暂缺');
+
+    const verified = { strokeAvailability: 'complete', strokeNames: ['横'], strokeDetails: [{ review: 'verified' }] };
+    assert.equal(strokeNameView(verified, 0).text, '横');
+
+    const partial = { strokeAvailability: 'partial', strokeNames: ['竖钩', null] };
+    assert.deepEqual(strokeNameView(partial, 0), { text: '竖钩', availability: 'partial', pending: false });
+    assert.deepEqual(strokeNameView(partial, 1), { text: '名称待核验', availability: 'partial', pending: true });
+
+    const unresolved = { strokeAvailability: 'unresolved', strokeNames: [null, null] };
+    assert.deepEqual(strokeNameView(unresolved, 0), { text: '名称待核验', availability: 'unresolved', pending: true });
+
+    // 空位与不存在的记录不得渲染 null/undefined 文案。
+    assert.equal(strokeNameView(unresolved, -1).text, '');
+    assert.equal(strokeNameView(null, 0).text, '名称待核验');
 });

@@ -10,7 +10,7 @@ import strokeCatalog from '../../resources/stroke-audio-catalog.json' with { typ
 import cncharPackage from '../../node_modules/cnchar/package.json' with { type: 'json' };
 import { v3 } from '../../src/engine/recognition/v3.js';
 import { corrections } from '../../src/engine/recognition/corrections.js';
-import { characterReadingCandidates } from '../../src/web/character-info.js';
+import { characterReadingCandidates, READING_SOURCES } from '../../src/web/character-info.js';
 import { buildCharacterCapability, readingState, strokeAvailability } from '../../src/data/character-capability.js';
 import { validateOverlayPackage } from './check-overlays.mjs';
 
@@ -236,7 +236,9 @@ function validateReadingDetail(detail, label) {
     if (!detail || typeof detail !== 'object' || Array.isArray(detail)) throw approvalFail('SCHEMA_READING', `${label} 必须是对象`);
     if (typeof detail.value !== 'string' || !/^[\p{Script=Latin}\p{M}]+$/u.test(detail.value)) throw approvalFail('SCHEMA_READING', `${label} 的 value 必须是合法拼音`);
     if (detail.review !== 'verified' && detail.review !== 'provisional') throw approvalFail('SCHEMA_READING', `${label} 的 review 必须是 verified/provisional`);
-    if (typeof detail.source !== 'string' || !detail.source.trim()) throw approvalFail('SCHEMA_READING', `${label} 缺少 source`);
+    if (typeof detail.source !== 'string' || !READING_SOURCES.has(detail.source)) {
+        throw approvalFail('SCHEMA_READING', `${label} 的 source 不在读音来源白名单中`);
+    }
     validateAudioPair(detail, label);
 }
 

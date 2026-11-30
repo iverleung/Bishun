@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isValidGlyphSha256, validateStrokeOverlay } from '../../src/data/character-capability.js';
 
@@ -10,7 +9,6 @@ export const OVERLAY_VERSION = '1.0.0';
 export const OVERLAY_DIR = path.join(root, 'public/character-capabilities/v1');
 export const MANIFEST_PATH = path.join(OVERLAY_DIR, 'manifest.json');
 const GLYPH_DIR = path.join(root, 'public/characters/2.0.1');
-const sha256 = value => createHash('sha256').update(value).digest('hex');
 const fail = (code, message) => {
     const error = new Error(message);
     error.code = code;
@@ -46,8 +44,10 @@ export function validateOverlayPackage({
     if (!manifest.glyph || manifest.glyph.version !== glyphManifest.version) {
         throw fail('OVERLAY_MANIFEST', '覆盖层清单 glyph.version 与当前字形版本不一致');
     }
-    if (manifest.glyph.manifestSha256 !== sha256(JSON.stringify(glyphManifest))) {
-        throw fail('OVERLAY_MANIFEST', '覆盖层清单 glyph.manifestSha256 与当前字形清单不一致');
+    // resourceSetSha256 绑定逐字 checksums，不包含随 zlib 实现漂移的 gzipBytes。
+    if (!isValidGlyphSha256(manifest.glyph.resourceSetSha256)
+        || manifest.glyph.resourceSetSha256 !== glyphManifest.resourceSetSha256) {
+        throw fail('OVERLAY_MANIFEST', '覆盖层清单 glyph.resourceSetSha256 与当前字形内容集不一致');
     }
     if (!Array.isArray(manifest.datasets) || manifest.datasets.length === 0) {
         throw fail('OVERLAY_MANIFEST', '覆盖层清单 datasets 必须是非空数组');
