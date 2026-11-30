@@ -1,0 +1,8193 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01",
+  "source": {
+    "baseline": "docs/验收记录/character-capabilities-baseline-20261124.json.gz",
+    "priorityList": "built-in-common-traditional-v1",
+    "classification": "explicit-built-in-traditional-list"
+  },
+  "summary": {
+    "priorityCharacters": 310,
+    "queued": 280,
+    "unresolved": 278,
+    "partial": 2,
+    "missingStrokeSlots": 3971,
+    "readingResolved": 74,
+    "readingUnresolved": 206,
+    "notInGlyphBaseline": 0
+  },
+  "notInGlyphBaseline": [],
+  "queue": [
+    {
+      "character": "說",
+      "unicode": "U+8AAA",
+      "priority": 24,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "時",
+      "unicode": "U+6642",
+      "priority": 25,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "來",
+      "unicode": "U+4F86",
+      "priority": 26,
+      "strokeCount": 8,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "會",
+      "unicode": "U+6703",
+      "priority": 27,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "對",
+      "unicode": "U+5C0D",
+      "priority": 28,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "這",
+      "unicode": "U+9019",
+      "priority": 29,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "們",
+      "unicode": "U+5011",
+      "priority": 30,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "為",
+      "unicode": "U+70BA",
+      "priority": 31,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "過",
+      "unicode": "U+904E",
+      "priority": 32,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "發",
+      "unicode": "U+767C",
+      "priority": 33,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "後",
+      "unicode": "U+5F8C",
+      "priority": 34,
+      "strokeCount": 9,
+      "strokeAvailability": "partial",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        7
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "裡",
+      "unicode": "U+88E1",
+      "priority": 35,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "麼",
+      "unicode": "U+9EBC",
+      "priority": 36,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "沒",
+      "unicode": "U+6C92",
+      "priority": 37,
+      "strokeCount": 7,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "動",
+      "unicode": "U+52D5",
+      "priority": 38,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "開",
+      "unicode": "U+958B",
+      "priority": 39,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "現",
+      "unicode": "U+73FE",
+      "priority": 40,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "當",
+      "unicode": "U+7576",
+      "priority": 41,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "進",
+      "unicode": "U+9032",
+      "priority": 42,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "點",
+      "unicode": "U+9EDE",
+      "priority": 43,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "業",
+      "unicode": "U+696D",
+      "priority": 44,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "將",
+      "unicode": "U+5C07",
+      "priority": 45,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "間",
+      "unicode": "U+9593",
+      "priority": 46,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "問",
+      "unicode": "U+554F",
+      "priority": 47,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "從",
+      "unicode": "U+5F9E",
+      "priority": 48,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "實",
+      "unicode": "U+5BE6",
+      "priority": 49,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "軍",
+      "unicode": "U+8ECD",
+      "priority": 50,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "無",
+      "unicode": "U+7121",
+      "priority": 51,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "與",
+      "unicode": "U+8207",
+      "priority": 52,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "機",
+      "unicode": "U+6A5F",
+      "priority": 53,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "應",
+      "unicode": "U+61C9",
+      "priority": 54,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "戰",
+      "unicode": "U+6230",
+      "priority": 55,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "頭",
+      "unicode": "U+982D",
+      "priority": 56,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "見",
+      "unicode": "U+898B",
+      "priority": 57,
+      "strokeCount": 7,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "給",
+      "unicode": "U+7D66",
+      "priority": 60,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "兒",
+      "unicode": "U+5152",
+      "priority": 61,
+      "strokeCount": 8,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "聲",
+      "unicode": "U+8072",
+      "priority": 63,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "員",
+      "unicode": "U+54E1",
+      "priority": 64,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "論",
+      "unicode": "U+8AD6",
+      "priority": 65,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "義",
+      "unicode": "U+7FA9",
+      "priority": 66,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "幾",
+      "unicode": "U+5E7E",
+      "priority": 67,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "認",
+      "unicode": "U+8A8D",
+      "priority": 68,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "變",
+      "unicode": "U+8B8A",
+      "priority": 69,
+      "strokeCount": 23,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "總",
+      "unicode": "U+7E3D",
+      "priority": 70,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "結",
+      "unicode": "U+7D50",
+      "priority": 71,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "務",
+      "unicode": "U+52D9",
+      "priority": 72,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "場",
+      "unicode": "U+5834",
+      "priority": 73,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "計",
+      "unicode": "U+8A08",
+      "priority": 74,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "資",
+      "unicode": "U+8CC7",
+      "priority": 75,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "區",
+      "unicode": "U+5340",
+      "priority": 76,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "隊",
+      "unicode": "U+968A",
+      "priority": 77,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "聽",
+      "unicode": "U+807D",
+      "priority": 78,
+      "strokeCount": 22,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "達",
+      "unicode": "U+9054",
+      "priority": 79,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "強",
+      "unicode": "U+5F37",
+      "priority": 80,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "難",
+      "unicode": "U+96E3",
+      "priority": 81,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "權",
+      "unicode": "U+6B0A",
+      "priority": 82,
+      "strokeCount": 22,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "設",
+      "unicode": "U+8A2D",
+      "priority": 83,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "記",
+      "unicode": "U+8A18",
+      "priority": 84,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "類",
+      "unicode": "U+985E",
+      "priority": 85,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "據",
+      "unicode": "U+64DA",
+      "priority": 86,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "邊",
+      "unicode": "U+908A",
+      "priority": 87,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "規",
+      "unicode": "U+898F",
+      "priority": 88,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "萬",
+      "unicode": "U+842C",
+      "priority": 89,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "覺",
+      "unicode": "U+89BA",
+      "priority": 90,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "術",
+      "unicode": "U+8853",
+      "priority": 91,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "領",
+      "unicode": "U+9818",
+      "priority": 92,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "傳",
+      "unicode": "U+50B3",
+      "priority": 93,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "師",
+      "unicode": "U+5E2B",
+      "priority": 94,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "觀",
+      "unicode": "U+89C0",
+      "priority": 95,
+      "strokeCount": 25,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "讓",
+      "unicode": "U+8B93",
+      "priority": 96,
+      "strokeCount": 24,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "識",
+      "unicode": "U+8B58",
+      "priority": 97,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "導",
+      "unicode": "U+5C0E",
+      "priority": 98,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "爭",
+      "unicode": "U+722D",
+      "priority": 99,
+      "strokeCount": 8,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "運",
+      "unicode": "U+904B",
+      "priority": 100,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "聯",
+      "unicode": "U+806F",
+      "priority": 101,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "濟",
+      "unicode": "U+6FDF",
+      "priority": 102,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "親",
+      "unicode": "U+89AA",
+      "priority": 103,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "議",
+      "unicode": "U+8B70",
+      "priority": 104,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "證",
+      "unicode": "U+8B49",
+      "priority": 105,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "轉",
+      "unicode": "U+8F49",
+      "priority": 106,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "準",
+      "unicode": "U+6E96",
+      "priority": 107,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "遠",
+      "unicode": "U+9060",
+      "priority": 108,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "臺",
+      "unicode": "U+81FA",
+      "priority": 109,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "單",
+      "unicode": "U+55AE",
+      "priority": 110,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "羅",
+      "unicode": "U+7F85",
+      "priority": 111,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "擊",
+      "unicode": "U+64CA",
+      "priority": 112,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "連",
+      "unicode": "U+9023",
+      "priority": 113,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "調",
+      "unicode": "U+8ABF",
+      "priority": 114,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "團",
+      "unicode": "U+5718",
+      "priority": 115,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "價",
+      "unicode": "U+50F9",
+      "priority": 116,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "黨",
+      "unicode": "U+9EE8",
+      "priority": 117,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "華",
+      "unicode": "U+83EF",
+      "priority": 118,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "級",
+      "unicode": "U+7D1A",
+      "priority": 119,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "離",
+      "unicode": "U+96E2",
+      "priority": 120,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "請",
+      "unicode": "U+8ACB",
+      "priority": 121,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "際",
+      "unicode": "U+969B",
+      "priority": 122,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "復",
+      "unicode": "U+5FA9",
+      "priority": 123,
+      "strokeCount": 12,
+      "strokeAvailability": "partial",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "線",
+      "unicode": "U+7DDA",
+      "priority": 124,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "滿",
+      "unicode": "U+6EFF",
+      "priority": 125,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "視",
+      "unicode": "U+8996",
+      "priority": 126,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "須",
+      "unicode": "U+9808",
+      "priority": 127,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "寫",
+      "unicode": "U+5BEB",
+      "priority": 128,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "稱",
+      "unicode": "U+7A31",
+      "priority": 129,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "歷",
+      "unicode": "U+6B77",
+      "priority": 130,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "醫",
+      "unicode": "U+91AB",
+      "priority": 131,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "專",
+      "unicode": "U+5C08",
+      "priority": 132,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "費",
+      "unicode": "U+8CBB",
+      "priority": 133,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "盡",
+      "unicode": "U+76E1",
+      "priority": 134,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "較",
+      "unicode": "U+8F03",
+      "priority": 135,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "僅",
+      "unicode": "U+50C5",
+      "priority": 136,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "選",
+      "unicode": "U+9078",
+      "priority": 137,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "紅",
+      "unicode": "U+7D05",
+      "priority": 138,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "響",
+      "unicode": "U+97FF",
+      "priority": 139,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "雖",
+      "unicode": "U+96D6",
+      "priority": 140,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "參",
+      "unicode": "U+53C3",
+      "priority": 141,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "眾",
+      "unicode": "U+773E",
+      "priority": 142,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "構",
+      "unicode": "U+69CB",
+      "priority": 143,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "節",
+      "unicode": "U+7BC0",
+      "priority": 144,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "維",
+      "unicode": "U+7DAD",
+      "priority": 145,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "劃",
+      "unicode": "U+5283",
+      "priority": 146,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "敵",
+      "unicode": "U+6575",
+      "priority": 147,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "陳",
+      "unicode": "U+9673",
+      "priority": 148,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "態",
+      "unicode": "U+614B",
+      "priority": 149,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "護",
+      "unicode": "U+8B77",
+      "priority": 150,
+      "strokeCount": 21,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "興",
+      "unicode": "U+8208",
+      "priority": 151,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "驗",
+      "unicode": "U+9A57",
+      "priority": 152,
+      "strokeCount": 23,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "責",
+      "unicode": "U+8CAC",
+      "priority": 153,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "營",
+      "unicode": "U+71DF",
+      "priority": 154,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "夠",
+      "unicode": "U+5920",
+      "priority": 155,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "續",
+      "unicode": "U+7E8C",
+      "priority": 156,
+      "strokeCount": 21,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "講",
+      "unicode": "U+8B1B",
+      "priority": 157,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "緊",
+      "unicode": "U+7DCA",
+      "priority": 158,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "黃",
+      "unicode": "U+9EC3",
+      "priority": 159,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "絕",
+      "unicode": "U+7D55",
+      "priority": 160,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "項",
+      "unicode": "U+9805",
+      "priority": 163,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "紀",
+      "unicode": "U+7D00",
+      "priority": 164,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "舉",
+      "unicode": "U+8209",
+      "priority": 166,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "殺",
+      "unicode": "U+6BBA",
+      "priority": 167,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "蘇",
+      "unicode": "U+8607",
+      "priority": 168,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "訴",
+      "unicode": "U+8A34",
+      "priority": 169,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "細",
+      "unicode": "U+7D30",
+      "priority": 170,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "願",
+      "unicode": "U+9858",
+      "priority": 171,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "錢",
+      "unicode": "U+9322",
+      "priority": 172,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "網",
+      "unicode": "U+7DB2",
+      "priority": 173,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "熱",
+      "unicode": "U+71B1",
+      "priority": 174,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "屬",
+      "unicode": "U+5C6C",
+      "priority": 175,
+      "strokeCount": 21,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "職",
+      "unicode": "U+8077",
+      "priority": 176,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "樂",
+      "unicode": "U+6A02",
+      "priority": 177,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "剛",
+      "unicode": "U+525B",
+      "priority": 178,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "獨",
+      "unicode": "U+7368",
+      "priority": 179,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "彈",
+      "unicode": "U+5F48",
+      "priority": 180,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "錯",
+      "unicode": "U+932F",
+      "priority": 181,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "蘭",
+      "unicode": "U+862D",
+      "priority": 182,
+      "strokeCount": 21,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "試",
+      "unicode": "U+8A66",
+      "priority": 183,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "腦",
+      "unicode": "U+8166",
+      "priority": 184,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "預",
+      "unicode": "U+9810",
+      "priority": 185,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "陽",
+      "unicode": "U+967D",
+      "priority": 186,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "繼",
+      "unicode": "U+7E7C",
+      "priority": 187,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "驚",
+      "unicode": "U+9A5A",
+      "priority": 188,
+      "strokeCount": 23,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "傷",
+      "unicode": "U+50B7",
+      "priority": 189,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "藥",
+      "unicode": "U+85E5",
+      "priority": 190,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "險",
+      "unicode": "U+96AA",
+      "priority": 191,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "陸",
+      "unicode": "U+9678",
+      "priority": 192,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "習",
+      "unicode": "U+7FD2",
+      "priority": 193,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "勞",
+      "unicode": "U+52DE",
+      "priority": 194,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "環",
+      "unicode": "U+74B0",
+      "priority": 195,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "歡",
+      "unicode": "U+6B61",
+      "priority": 196,
+      "strokeCount": 22,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "獲",
+      "unicode": "U+7372",
+      "priority": 197,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "負",
+      "unicode": "U+8CA0",
+      "priority": 198,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "樹",
+      "unicode": "U+6A39",
+      "priority": 199,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "層",
+      "unicode": "U+5C64",
+      "priority": 200,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "漢",
+      "unicode": "U+6F22",
+      "priority": 201,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "靜",
+      "unicode": "U+975C",
+      "priority": 202,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "靈",
+      "unicode": "U+9748",
+      "priority": 203,
+      "strokeCount": 24,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "協",
+      "unicode": "U+5354",
+      "priority": 204,
+      "strokeCount": 8,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "勝",
+      "unicode": "U+52DD",
+      "priority": 206,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "階",
+      "unicode": "U+968E",
+      "priority": 207,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "審",
+      "unicode": "U+5BE9",
+      "priority": 208,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "堅",
+      "unicode": "U+5805",
+      "priority": 209,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "媽",
+      "unicode": "U+5ABD",
+      "priority": 210,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "劉",
+      "unicode": "U+5289",
+      "priority": 211,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "讀",
+      "unicode": "U+8B80",
+      "priority": 212,
+      "strokeCount": 22,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "壓",
+      "unicode": "U+58D3",
+      "priority": 213,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "銀",
+      "unicode": "U+9280",
+      "priority": 214,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "買",
+      "unicode": "U+8CB7",
+      "priority": 215,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "養",
+      "unicode": "U+990A",
+      "priority": 216,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "懷",
+      "unicode": "U+61F7",
+      "priority": 217,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "執",
+      "unicode": "U+57F7",
+      "priority": 218,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "亂",
+      "unicode": "U+4E82",
+      "priority": 219,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "幫",
+      "unicode": "U+5E6B",
+      "priority": 220,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "歲",
+      "unicode": "U+6B72",
+      "priority": 221,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "優",
+      "unicode": "U+512A",
+      "priority": 222,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "鐵",
+      "unicode": "U+9435",
+      "priority": 223,
+      "strokeCount": 21,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "稅",
+      "unicode": "U+7A05",
+      "priority": 224,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "藝",
+      "unicode": "U+85DD",
+      "priority": 225,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "陣",
+      "unicode": "U+9663",
+      "priority": 226,
+      "strokeCount": 9,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "腳",
+      "unicode": "U+8173",
+      "priority": 227,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "塊",
+      "unicode": "U+584A",
+      "priority": 228,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "頓",
+      "unicode": "U+9813",
+      "priority": 229,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "島",
+      "unicode": "U+5CF6",
+      "priority": 230,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "戶",
+      "unicode": "U+6236",
+      "priority": 231,
+      "strokeCount": 4,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "評",
+      "unicode": "U+8A55",
+      "priority": 232,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "寶",
+      "unicode": "U+5BF6",
+      "priority": 233,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "釋",
+      "unicode": "U+91CB",
+      "priority": 234,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "顧",
+      "unicode": "U+9867",
+      "priority": 235,
+      "strokeCount": 21,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "貨",
+      "unicode": "U+8CA8",
+      "priority": 236,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "歐",
+      "unicode": "U+6B50",
+      "priority": 237,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "聞",
+      "unicode": "U+805E",
+      "priority": 238,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "壞",
+      "unicode": "U+58DE",
+      "priority": 239,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "討",
+      "unicode": "U+8A0E",
+      "priority": 240,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "麗",
+      "unicode": "U+9E97",
+      "priority": 241,
+      "strokeCount": 19,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "監",
+      "unicode": "U+76E3",
+      "priority": 242,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "臨",
+      "unicode": "U+81E8",
+      "priority": 243,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "艦",
+      "unicode": "U+8266",
+      "priority": 244,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "雜",
+      "unicode": "U+96DC",
+      "priority": 245,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "灣",
+      "unicode": "U+7063",
+      "priority": 246,
+      "strokeCount": 25,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "減",
+      "unicode": "U+6E1B",
+      "priority": 247,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "測",
+      "unicode": "U+6E2C",
+      "priority": 248,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "敗",
+      "unicode": "U+6557",
+      "priority": 249,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "夢",
+      "unicode": "U+5922",
+      "priority": 250,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "劍",
+      "unicode": "U+528D",
+      "priority": 251,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "漸",
+      "unicode": "U+6F38",
+      "priority": 252,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "貴",
+      "unicode": "U+8CB4",
+      "priority": 253,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "槍",
+      "unicode": "U+69CD",
+      "priority": 254,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "樓",
+      "unicode": "U+6A13",
+      "priority": 255,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "縣",
+      "unicode": "U+7E23",
+      "priority": 256,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "畫",
+      "unicode": "U+756B",
+      "priority": 257,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "遺",
+      "unicode": "U+907A",
+      "priority": 258,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "謝",
+      "unicode": "U+8B1D",
+      "priority": 259,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "魯",
+      "unicode": "U+9B6F",
+      "priority": 260,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "慮",
+      "unicode": "U+616E",
+      "priority": 261,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "銷",
+      "unicode": "U+92B7",
+      "priority": 262,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "鐘",
+      "unicode": "U+9418",
+      "priority": 263,
+      "strokeCount": 20,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "詩",
+      "unicode": "U+8A69",
+      "priority": 264,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "趕",
+      "unicode": "U+8D95",
+      "priority": 265,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "劇",
+      "unicode": "U+5287",
+      "priority": 266,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "損",
+      "unicode": "U+640D",
+      "priority": 267,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "舊",
+      "unicode": "U+820A",
+      "priority": 268,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "錄",
+      "unicode": "U+9304",
+      "priority": 269,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "葉",
+      "unicode": "U+8449",
+      "priority": 270,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "鄉",
+      "unicode": "U+9109",
+      "priority": 271,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "歸",
+      "unicode": "U+6B78",
+      "priority": 272,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "飯",
+      "unicode": "U+98EF",
+      "priority": 273,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "額",
+      "unicode": "U+984D",
+      "priority": 274,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "順",
+      "unicode": "U+9806",
+      "priority": 275,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "輸",
+      "unicode": "U+8F38",
+      "priority": 276,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "搖",
+      "unicode": "U+6416",
+      "priority": 277,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "脫",
+      "unicode": "U+812B",
+      "priority": 278,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "補",
+      "unicode": "U+88DC",
+      "priority": 279,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "謂",
+      "unicode": "U+8B02",
+      "priority": 280,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "療",
+      "unicode": "U+7642",
+      "priority": 281,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "澤",
+      "unicode": "U+6FA4",
+      "priority": 282,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "滅",
+      "unicode": "U+6EC5",
+      "priority": 283,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "鮮",
+      "unicode": "U+9BAE",
+      "priority": 284,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "詞",
+      "unicode": "U+8A5E",
+      "priority": 285,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "聖",
+      "unicode": "U+8056",
+      "priority": 286,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "擇",
+      "unicode": "U+64C7",
+      "priority": 287,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "尋",
+      "unicode": "U+5C0B",
+      "priority": 288,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "廠",
+      "unicode": "U+5EE0",
+      "priority": 289,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "諾",
+      "unicode": "U+8AFE",
+      "priority": 290,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "奧",
+      "unicode": "U+5967",
+      "priority": 291,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "載",
+      "unicode": "U+8F09",
+      "priority": 292,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "宮",
+      "unicode": "U+5BAE",
+      "priority": 293,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "陰",
+      "unicode": "U+9670",
+      "priority": 294,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "園",
+      "unicode": "U+5712",
+      "priority": 295,
+      "strokeCount": 13,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "謀",
+      "unicode": "U+8B00",
+      "priority": 296,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "孫",
+      "unicode": "U+5B6B",
+      "priority": 297,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "頂",
+      "unicode": "U+9802",
+      "priority": 298,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "鎮",
+      "unicode": "U+93AE",
+      "priority": 299,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "練",
+      "unicode": "U+7DF4",
+      "priority": 300,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "爺",
+      "unicode": "U+723A",
+      "priority": 301,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "館",
+      "unicode": "U+9928",
+      "priority": 302,
+      "strokeCount": 16,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "礎",
+      "unicode": "U+790E",
+      "priority": 303,
+      "strokeCount": 18,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "寧",
+      "unicode": "U+5BE7",
+      "priority": 304,
+      "strokeCount": 14,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "resolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "紙",
+      "unicode": "U+7D19",
+      "priority": 305,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "諸",
+      "unicode": "U+8AF8",
+      "priority": 306,
+      "strokeCount": 15,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "訓",
+      "unicode": "U+8A13",
+      "priority": 307,
+      "strokeCount": 10,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "莊",
+      "unicode": "U+838A",
+      "priority": 308,
+      "strokeCount": 11,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "絲",
+      "unicode": "U+7D72",
+      "priority": 309,
+      "strokeCount": 12,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    },
+    {
+      "character": "戲",
+      "unicode": "U+6232",
+      "priority": 310,
+      "strokeCount": 17,
+      "strokeAvailability": "unresolved",
+      "readingAvailability": "unresolved",
+      "missingStrokeIndices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "review": "pending",
+      "reviewScope": [
+        "manual-stroke-source",
+        "glyph-medians-index-alignment"
+      ]
+    }
+  ]
+}

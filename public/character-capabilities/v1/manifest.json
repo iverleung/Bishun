@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "1.1.0",
+  "version": "1.2.0",
   "glyph": {
     "version": "2.0.1",
-    "manifestSha256": "f9eb2951872014053300ecbbb7471dffaf97390946f87467de9ec25900062c9d"
+    "resourceSetSha256": "e6e8b67a4937133e114c72a658e20a12a132739e6ebfcc124a5e8e9d3adad041"
   },
   "datasets": [
     {
@@ -26,6 +26,13 @@
       "status": "provisional",
       "license": "project-internal",
       "source": "教育部《重編國語辭典修訂本》2021（體：23 畫、tǐ）+ 骨 10 畫與豊 13 畫標準部件名稱，逐位對齊字形 medians"
+    },
+    {
+      "id": "tw-moe-18stroke-derived",
+      "version": "T-0012-tw-moe-2021",
+      "status": "provisional",
+      "license": "project-internal",
+      "source": "台湾标准 18 画龟部字形；按 public/characters/2.0.1/龜.json 的 18 个 medians 逐位派生，未直接采用 cnchar-trad 的 16 画候选"
     }
   ],
   "characters": {
@@ -46,6 +53,126 @@
       "strokeCount": 23,
       "glyphSha256": "46a486c2d922bf9f417573b5d9b5b8a54f8fc85005b925e313851d416395ecb1",
       "dataset": "tw-moe-23stroke-derived"
+    },
+    "愛": {
+      "file": "characters/611b.json",
+      "strokeCount": 13,
+      "glyphSha256": "b6ae23942172e2072b7b5816be848c0448a84768d15c0195c8c9410864a0cdb9",
+      "dataset": "cnchar-trad-order"
+    },
+    "語": {
+      "file": "characters/8a9e.json",
+      "strokeCount": 14,
+      "glyphSha256": "bd8abd36e3117d939c3d6a59f92a066300a2ab55ac27bc17b55f2680052c50fb",
+      "dataset": "cnchar-trad-order"
+    },
+    "書": {
+      "file": "characters/66f8.json",
+      "strokeCount": 10,
+      "glyphSha256": "fd2cd069be927655d223dc69eaeda5b52645d7067306682dfcd5c46539e20150",
+      "dataset": "cnchar-trad-order"
+    },
+    "門": {
+      "file": "characters/9580.json",
+      "strokeCount": 8,
+      "glyphSha256": "b1b789a1de253af6f770bdbec2e821dd44ddc347919c7b7b6ad7d0a08bc6f7a9",
+      "dataset": "cnchar-trad-order"
+    },
+    "馬": {
+      "file": "characters/99ac.json",
+      "strokeCount": 10,
+      "glyphSha256": "d9b234ce1800107c5fff562dc865783cc53877c18dcefbf888e9cbb0ae638d59",
+      "dataset": "cnchar-trad-order"
+    },
+    "魚": {
+      "file": "characters/9b5a.json",
+      "strokeCount": 11,
+      "glyphSha256": "b3870ee0eb4892ff3d98a16571e8bfef8fd29152305725d73bf40cab7dad7b42",
+      "dataset": "cnchar-trad-order"
+    },
+    "車": {
+      "file": "characters/8eca.json",
+      "strokeCount": 7,
+      "glyphSha256": "4aac763ff988798714781a80b8a624c7fd9d206a82707d2d93e8188983df5f83",
+      "dataset": "cnchar-trad-order"
+    },
+    "東": {
+      "file": "characters/6771.json",
+      "strokeCount": 8,
+      "glyphSha256": "6b4a6df91565b85c70eef5dca7263d240fe1285ac64492954a441a1bcef15795",
+      "dataset": "cnchar-trad-order"
+    },
+    "飛": {
+      "file": "characters/98db.json",
+      "strokeCount": 9,
+      "glyphSha256": "0825265230ab085471745af98630dd179276d1253dd738fff410b4ef6a421f04",
+      "dataset": "cnchar-trad-order"
+    },
+    "雲": {
+      "file": "characters/96f2.json",
+      "strokeCount": 12,
+      "glyphSha256": "8389fc7cef0d0952ecfbd4606e4040bf24c9b0f4a38c5e3898cfa8e0d1d3789f",
+      "dataset": "cnchar-trad-order"
+    },
+    "電": {
+      "file": "characters/96fb.json",
+      "strokeCount": 13,
+      "glyphSha256": "54d46e18a2f13ae3fbfb071f8e4588cfaae3d4d6b0db7677fe98915324430954",
+      "dataset": "cnchar-trad-order"
+    },
+    "龍": {
+      "file": "characters/9f8d.json",
+      "strokeCount": 16,
+      "glyphSha256": "be9f287493f4c785f54d9fb6fe059fd89d27a3951d1d6832b078a5b4fbfbe5ec",
+      "dataset": "cnchar-trad-order"
+    },
+    "龜": {
+      "file": "characters/9f9c.json",
+      "strokeCount": 18,
+      "glyphSha256": "d67dae716acd42246e421492b20105cf8e2f735b25a9ac621c6fa0bf909bcebc",
+      "dataset": "tw-moe-18stroke-derived"
+    },
+    "鬱": {
+      "file": "characters/9b31.json",
+      "strokeCount": 29,
+      "glyphSha256": "a009410b681f93eedd2414923b261c8c0b3e5cd96095f4324c25e43cabb1101c",
+      "dataset": "cnchar-trad-order"
+    },
+    "簡": {
+      "file": "characters/7c21.json",
+      "strokeCount": 18,
+      "glyphSha256": "4ac391c5bd75840a0cd35eab8c66035cd7225571d60079a57971099830784437",
+      "dataset": "cnchar-trad-order"
+    },
+    "筆": {
+      "file": "characters/7b46.json",
+      "strokeCount": 12,
+      "glyphSha256": "c0905019a103e6c9bbb280e753a75449c300044d7fae4a6b75c96d277d0afcd9",
+      "dataset": "cnchar-trad-order"
+    },
+    "鳥": {
+      "file": "characters/9ce5.json",
+      "strokeCount": 11,
+      "glyphSha256": "84f827b425119551e946a2a7de58db9a0efe3a11d22e0a4b454a3f1174f6b5fa",
+      "dataset": "cnchar-trad-order"
+    },
+    "長": {
+      "file": "characters/9577.json",
+      "strokeCount": 8,
+      "glyphSha256": "dbf64387d05f2038c747cafc76cb2edd6296c89662e8bbb70d4397dee8ce5de4",
+      "dataset": "cnchar-trad-order"
+    },
+    "風": {
+      "file": "characters/98a8.json",
+      "strokeCount": 9,
+      "glyphSha256": "007e7c0f4769a409732ef6a9882dafd01ee5ce59a34616431f3bd2a37cfe6375",
+      "dataset": "cnchar-trad-order"
+    },
+    "國": {
+      "file": "characters/570b.json",
+      "strokeCount": 11,
+      "glyphSha256": "44bda532edf156094aaa540354d907826cdcf32a5011c42b6a665816e14b7dde",
+      "dataset": "cnchar-trad-order"
     }
   }
 }

@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { CharacterStore } from '../src/data/character-store.js';
+import { CapabilityOverlays } from '../src/data/capability-overlays.js';
+import { PlaybackController } from '../src/playback/controller.js';
 import { buildCharacterCapability } from '../src/data/character-capability.js';
 import { v3 } from '../src/engine/recognition/v3.js';
 import { characterReadingCandidates } from '../src/web/character-info.js';
@@ -10,11 +12,30 @@ import { loadOverlay, validateOverlayPackage } from '../tools/character-capabili
 const root = new URL('../', import.meta.url);
 const json = value => new Response(JSON.stringify(value), { headers: { 'content-type': 'application/json' } });
 const readJson = relative => JSON.parse(fs.readFileSync(new URL(relative, root), 'utf8'));
+const flush = () => new Promise(resolve => setImmediate(resolve));
+const deferred = () => { let resolve; const promise = new Promise(done => { resolve = done; }); return { promise, resolve }; };
+
+/** 直接读仓库内真实资源，端到端覆盖“运行时按 resourceUrl 请求”的路径。 */
+async function diskFetch(url) {
+    const path = `public${decodeURIComponent(new URL(url, 'http://bishun.test').pathname)}`;
+    const body = fs.readFileSync(new URL(path, root), 'utf8');
+    return json(JSON.parse(body));
+}
+
+function playbackHarness({ fetchImpl = diskFetch, overlays } = {}) {
+    const source = overlays ?? new CapabilityOverlays({ fetchImpl });
+    const store = new CharacterStore({ fetchImpl, overlays: source });
+    const prepared = [];
+    const audio = { cancel() {}, async prepare(name) { prepared.push(name); return {}; }, async start() {} };
+    const animation = { cancel() {}, async animate() {} };
+    const player = new PlaybackController({ store, audio, animation, onChange() {}, wait: async () => {} });
+    return { player, prepared, store, overlays: source };
+}
 
 test('target overlays bind the current glyph hash and stay provisional', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.1.0');
-    assert.equal(characters.length, 3);
+    assert.equal(manifest.version, '1.2.0');
+    assert.equal(characters.length, 23);
 
     const xue = loadOverlay('學');
     assert.equal(xue.strokeCount, 16);
@@ -56,8 +77,8 @@ test('target overlays bind the current glyph hash and stay provisional', () => {
 
 test('膽 overlay binds the current glyph hash and stays provisional', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.1.0');
-    assert.equal(characters.length, 3);
+    assert.equal(manifest.version, '1.2.0');
+    assert.equal(characters.length, 23);
     const overlay = loadOverlay('膽');
     assert.equal(overlay.strokeCount, 17);
     assert.equal(overlay.strokeNameStatus, 'complete');
@@ -77,6 +98,64 @@ test('膽 overlay binds the current glyph hash and stays provisional', () => {
     assert.ok(capability.strokeDetails.every(detail => detail.review === 'provisional'));
     assert.equal(capability.strokeDetails[5].name, '横撇');
     assert.equal(capability.strokeDetails[5].reviewId, 'T-0007-baseline');
+});
+
+const tradTop20 = Array.from('愛語書門馬魚車東飛雲電龍龜鬱簡筆鳥長風國');
+
+test('T-0012 Top 20 overlays are complete, provisional, glyph-bound and audio-resolvable', () => {
+    const { manifest, characters } = validateOverlayPackage();
+    assert.equal(manifest.version, '1.2.0');
+    assert.equal(characters.length, 23);
+    assert.ok(manifest.datasets.some(dataset => dataset.id === 'tw-moe-18stroke-derived' && dataset.status === 'provisional'));
+    const checksums = readJson('public/characters/2.0.1/checksums.json');
+    const audioV1 = new Set(readJson('resources/stroke-audio-catalog.json').items.map(item => item.text));
+    const audioV2 = new Set(readJson('resources/stroke-audio-v2-catalog.json').items.map(item => item.text));
+    let strokeSlots = 0;
+
+    for (const character of tradTop20) {
+        const glyph = readJson(`public/characters/2.0.1/${character}.json`);
+        const entry = manifest.characters[character];
+        const overlay = loadOverlay(character);
+        assert.ok(entry, `${character} 必须登记到 manifest`);
+        assert.equal(entry.glyphSha256, checksums[`${character}.json`], character);
+        assert.equal(entry.strokeCount, glyph.strokes.length, character);
+        assert.equal(entry.strokeCount, glyph.medians.length, character);
+        assert.equal(overlay.glyphSha256, entry.glyphSha256, character);
+        assert.equal(overlay.strokeCount, entry.strokeCount, character);
+        assert.equal(overlay.strokeNameStatus, 'complete', character);
+        assert.equal(overlay.strokeNames.length, overlay.strokeCount, character);
+        assert.equal(overlay.strokeNameMeta.length, overlay.strokeCount, character);
+        assert.ok(overlay.strokeNames.every(name => typeof name === 'string' && name.length > 0 && !name.includes('|')), character);
+        assert.ok(overlay.strokeNameMeta.every((meta, index) => meta.index === index
+            && meta.normalized === overlay.strokeNames[index]
+            && meta.decision === 'provisional'
+            && meta.source === entry.dataset
+            && meta.review.startsWith('T-0012-')), character);
+        for (const name of overlay.strokeNames) {
+            assert.ok(audioV1.has(name), `${character}: v1 缺少 ${name}`);
+            assert.ok(audioV2.has(name), `${character}: v2 缺少 ${name}`);
+        }
+        strokeSlots += overlay.strokeCount;
+    }
+    assert.equal(strokeSlots, 247);
+
+    assert.deepEqual(loadOverlay('門').strokeNames.slice(0, 4), ['竖', '横折', '横', '横']);
+    assert.deepEqual(loadOverlay('簡').strokeNames.slice(6, 10), ['竖', '横折', '横', '横']);
+    assert.deepEqual(loadOverlay('飛').strokeNames, ['横斜钩', '撇', '点', '撇', '撇', '横斜钩', '撇', '点', '竖']);
+    assert.equal(loadOverlay('愛').strokeNames[5], '横钩');
+    assert.equal(loadOverlay('愛').strokeNames[7], '卧钩');
+    assert.equal(loadOverlay('愛').strokeNames[11], '横撇');
+    assert.equal(loadOverlay('魚').strokeNames[1], '横撇');
+    assert.equal(loadOverlay('雲').strokeNames[2], '横钩');
+    assert.equal(loadOverlay('電').strokeNames[2], '横钩');
+    assert.equal(loadOverlay('龍').strokeNames[10], '竖折撇');
+    assert.equal(loadOverlay('鬱').strokeNames[15], '横钩');
+    assert.equal(loadOverlay('國').strokeNames[7], '斜钩');
+    assert.deepEqual(loadOverlay('龜').strokeNames, [
+        '撇', '横撇', '竖', '横折', '横', '横', '竖', '竖弯钩', '横折',
+        '横', '横', '横折', '横', '横', '横折', '撇', '点', '横',
+    ]);
+    assert.ok(loadOverlay('龜').strokeNameMeta.every(meta => meta.source === 'tw-moe-18stroke-derived'));
 });
 
 test('CharacterStore consumes the packaged overlay without upgrading review status', async () => {
@@ -112,4 +191,262 @@ test('overlay package rejects stale glyph hashes and unlisted datasets', () => {
     const wrongVersion = structuredClone(manifest);
     wrongVersion.glyph.version = '2.0.0';
     assert.throws(() => validateOverlayPackage({ manifest: wrongVersion }), error => error.code === 'OVERLAY_MANIFEST');
+});
+
+test('overlay package binding ignores gzip drift and rejects resource set drift', () => {
+    const manifest = readJson('public/character-capabilities/v1/manifest.json');
+    const glyphManifest = readJson('public/characters/2.0.1/manifest.json');
+    assert.equal(manifest.glyph.resourceSetSha256, glyphManifest.resourceSetSha256);
+
+    for (const gzipBytes of [0, glyphManifest.gzipBytes + 1]) {
+        assert.doesNotThrow(() => validateOverlayPackage({
+            manifest,
+            glyphManifest: { ...glyphManifest, gzipBytes },
+        }));
+    }
+
+    const missingBinding = structuredClone(manifest);
+    delete missingBinding.glyph.resourceSetSha256;
+    assert.throws(() => validateOverlayPackage({ manifest: missingBinding, glyphManifest }), error => error.code === 'OVERLAY_MANIFEST');
+
+    const changedResourceSet = { ...glyphManifest, resourceSetSha256: 'f'.repeat(64) };
+    assert.throws(() => validateOverlayPackage({ manifest, glyphManifest: changedResourceSet }), error => error.code === 'OVERLAY_MANIFEST');
+});
+
+test('runtime overlay loader feeds merged names into record.strokeNames', async () => {
+    const overlays = new CapabilityOverlays({ fetchImpl: diskFetch });
+    const store = new CharacterStore({ fetchImpl: diskFetch, overlays });
+    const xue = await store.load('學');
+    assert.equal(xue.strokeNames.length, 16);
+    assert.deepEqual(xue.strokeNames, loadOverlay('學').strokeNames);
+    assert.equal(xue.capability.strokeAvailability, 'complete');
+    assert.ok(xue.capability.strokeDetails.every(detail => detail.review === 'provisional'));
+    assert.equal(xue.overlaySignature.length > 0, true);
+
+    const ti = await store.load('體');
+    assert.equal(ti.strokeNames.length, 23);
+    assert.deepEqual(ti.strokeNames, loadOverlay('體').strokeNames);
+
+    // 膽 防回退：仍拿到 17 位，索引 5 为横撇，复核状态不升级。
+    const dan = await store.load('膽');
+    assert.equal(dan.strokeNames.length, 17);
+    assert.equal(dan.strokeNames[5], '横撇');
+    assert.ok(dan.capability.strokeDetails.every(detail => detail.review === 'provisional'));
+});
+
+test('CharacterStore.load consumes every T-0012 Top 20 overlay from real disk resources', async () => {
+    const overlays = new CapabilityOverlays({ fetchImpl: diskFetch });
+    const store = new CharacterStore({ fetchImpl: diskFetch, overlays });
+    for (const character of tradTop20) {
+        const expected = loadOverlay(character);
+        const record = await store.load(character);
+        assert.equal(record.glyphSha256, expected.glyphSha256, character);
+        assert.equal(record.data.strokes.length, expected.strokeCount, character);
+        assert.deepEqual(record.strokeNames, expected.strokeNames, character);
+        assert.equal(record.capability.strokeAvailability, 'complete', character);
+        assert.equal(record.capability.strokeDetails.length, expected.strokeCount, character);
+        assert.ok(record.capability.strokeDetails.every(detail => detail.review === 'provisional'), character);
+        assert.equal(record.contentReviewed, false, character);
+        assert.ok(record.overlaySignature, character);
+    }
+});
+
+test('end to end: load -> query -> play sends every overlay stroke name to audio.prepare', async () => {
+    const { player, prepared, store } = playbackHarness();
+    const xue = await store.load('學');
+    assert.equal(xue.capability.strokeAvailability, 'complete');
+    player.query('學');
+    await player.ready;
+    player.setSpeech(true);
+    await player.play();
+    assert.equal(player.status, 'complete');
+    assert.deepEqual(prepared, loadOverlay('學').strokeNames);
+
+    prepared.length = 0;
+    player.query('體');
+    await player.ready;
+    await player.play();
+    assert.deepEqual(prepared, loadOverlay('體').strokeNames);
+    assert.equal(prepared.length, 23);
+
+    prepared.length = 0;
+    player.query('膽');
+    await player.ready;
+    await player.play();
+    assert.deepEqual(prepared, loadOverlay('膽').strokeNames);
+    assert.equal(prepared.length, 17);
+});
+
+test('concurrent loads of one character request the overlay manifest and file once', async () => {
+    let manifestCalls = 0;
+    let characterCalls = 0;
+    const counting = async url => {
+        if (url.endsWith('/character-capabilities/v1/manifest.json')) manifestCalls++;
+        else if (url.includes('/character-capabilities/v1/characters/')) characterCalls++;
+        return diskFetch(url);
+    };
+    const overlays = new CapabilityOverlays({ fetchImpl: counting });
+    const store = new CharacterStore({ fetchImpl: counting, overlays });
+    const [first, second] = await Promise.all([store.load('學'), store.load('學')]);
+    assert.equal(manifestCalls, 1);
+    assert.equal(characterCalls, 1);
+    assert.equal(first.overlaySignature, second.overlaySignature);
+});
+
+test('two characters complete out of order without borrowing each other names', async () => {
+    const xueGate = deferred();
+    const shuffled = async url => {
+        if (url.includes('/characters/5b78.json')) await xueGate.promise;
+        return diskFetch(url);
+    };
+    const overlays = new CapabilityOverlays({ fetchImpl: shuffled });
+    const store = new CharacterStore({ fetchImpl: shuffled, overlays });
+    const xue = store.load('學');
+    await flush();
+    const ti = await store.load('體');
+    assert.deepEqual(ti.strokeNames, loadOverlay('體').strokeNames);
+    xueGate.resolve();
+    const resolved = await xue;
+    assert.deepEqual(resolved.strokeNames, loadOverlay('學').strokeNames);
+});
+
+test('a timed out overlay request degrades once and succeeds on retry', async () => {
+    let failXue = true;
+    const flaky = async url => {
+        if (failXue && url.includes('/characters/5b78.json')) {
+            return new Promise(() => {}); // 永不返回，触发超时
+        }
+        return diskFetch(url);
+    };
+    const overlays = new CapabilityOverlays({ fetchImpl: flaky, timeoutMs: 30 });
+    const store = new CharacterStore({ fetchImpl: flaky, overlays });
+    const degraded = await store.load('學');
+    assert.equal(degraded.overlaySignature, null);
+    assert.equal(degraded.glyphSha256, null);
+    assert.deepEqual(degraded.strokeNames, Array(16).fill(null));
+
+    failXue = false;
+    const retried = await store.load('學');
+    assert.deepEqual(retried.strokeNames, loadOverlay('學').strokeNames);
+    assert.equal(retried.capability.strokeAvailability, 'complete');
+});
+
+test('aborting a consumer while the overlay loads leaves the new query intact', async () => {
+    const gate = deferred();
+    let slow = true;
+    const slowXue = async url => {
+        if (slow && url.includes('/characters/5b78.json')) await gate.promise;
+        return diskFetch(url);
+    };
+    const overlays = new CapabilityOverlays({ fetchImpl: slowXue });
+    const store = new CharacterStore({ fetchImpl: slowXue, overlays });
+    const { player } = playbackHarness({ fetchImpl: slowXue, overlays });
+    player.query('學');
+    await flush();
+    player.query('體');
+    await player.ready;
+    assert.equal(player.entry, '體');
+    assert.equal(player.record.strokeNames.length, 23);
+    slow = false;
+    gate.resolve();
+    await flush();
+    assert.equal(player.entry, '體');
+    assert.deepEqual(player.record.strokeNames, loadOverlay('體').strokeNames);
+    await store.load('學');
+});
+
+test('overlay changes or disappears while the glyph hash is awaited', async () => {
+    const checksums = readJson('public/characters/2.0.1/checksums.json');
+    const glyphManifest = readJson('public/characters/2.0.1/manifest.json');
+    const data = readJson('public/characters/2.0.1/學.json');
+    const original = loadOverlay('學');
+    const changed = structuredClone(original);
+    changed.strokeNames[0] = '竖';
+    changed.strokeNameMeta[0].normalized = '竖';
+
+    for (const scenario of ['changed', 'removed']) {
+        let current = original;
+        const gate = deferred();
+        const fetchImpl = async url => {
+            if (url.endsWith('checksums.json')) { await gate.promise; return json(checksums); }
+            if (url.endsWith('manifest.json')) return json(glyphManifest);
+            return json(data);
+        };
+        const store = new CharacterStore({ fetchImpl, getOverlay: () => current });
+        const loading = store.load('學');
+        await flush();
+        current = scenario === 'changed' ? changed : null;
+        gate.resolve();
+        const record = await loading;
+        if (scenario === 'changed') {
+            assert.equal(record.strokeNames[0], '竖');
+            assert.deepEqual(record.strokeNames, changed.strokeNames);
+            assert.equal(record.capability.strokeAvailability, 'complete');
+        } else {
+            assert.equal(record.overlaySignature, null);
+            assert.equal(record.glyphSha256, null);
+            assert.deepEqual(record.strokeNames, Array(16).fill(null));
+            assert.equal(record.capability.strokeAvailability, 'unresolved');
+        }
+    }
+});
+
+test('overlay 404, invalid JSON or stale hash degrade without keeping old overlay names', async () => {
+    const variants = {
+        404: async url => {
+            if (url.includes('/character-capabilities/v1/characters/5b78.json')) return new Response('missing', { status: 404 });
+            return diskFetch(url);
+        },
+        invalid: async url => {
+            if (url.includes('/character-capabilities/v1/characters/5b78.json')) {
+                return new Response('not json', { headers: { 'content-type': 'application/json' } });
+            }
+            return diskFetch(url);
+        },
+        stale: async url => {
+            if (url.includes('/character-capabilities/v1/characters/5b78.json')) {
+                const stale = readJson('public/character-capabilities/v1/characters/5b78.json');
+                stale.glyphSha256 = 'c'.repeat(64);
+                return json(stale);
+            }
+            return diskFetch(url);
+        },
+    };
+    for (const [label, fetchImpl] of Object.entries(variants)) {
+        const overlays = new CapabilityOverlays({ fetchImpl });
+        const store = new CharacterStore({ fetchImpl, overlays });
+        const record = await store.load('學');
+        assert.equal(record.overlaySignature, null, label);
+        assert.equal(record.glyphSha256, null, label);
+        assert.deepEqual(record.strokeNames, Array(16).fill(null), label);
+        assert.equal(record.capability.strokeAvailability, 'unresolved', label);
+    }
+});
+
+test('a cached overlay record is rebuilt without old names when the overlay later fails', async () => {
+    let healthy = true;
+    const flaky = async url => {
+        if (!healthy && url.includes('/character-capabilities/v1/characters/5b78.json')) {
+            return new Response('gone', { status: 404 });
+        }
+        return diskFetch(url);
+    };
+    const overlays = new CapabilityOverlays({ fetchImpl: flaky });
+    const store = new CharacterStore({ fetchImpl: flaky, overlays });
+    const first = await store.load('學');
+    assert.equal(first.overlaySignature.length > 0, true);
+
+    healthy = false;
+    overlays.characters.delete('學'); // 模拟部署期间覆盖层被移除，需要重新请求
+    const second = await store.load('學');
+    assert.equal(second.overlaySignature, null);
+    assert.deepEqual(second.strokeNames, Array(16).fill(null));
+});
+
+test('an external AbortError while loading the overlay is not swallowed as a network failure', async () => {
+    const aborting = async () => { throw new DOMException('已取消', 'AbortError'); };
+    const overlays = new CapabilityOverlays({ fetchImpl: aborting });
+    const store = new CharacterStore({ overlays });
+    await assert.rejects(overlays.prepare('學'), error => error.name === 'AbortError');
+    await assert.rejects(store.prepareOverlay('學'), error => error.name === 'AbortError');
 });

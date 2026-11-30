@@ -4,7 +4,7 @@
     "version": "2.0.1",
     "count": 9574,
     "resourceSetSha256": "e6e8b67a4937133e114c72a658e20a12a132739e6ebfcc124a5e8e9d3adad041",
-    "manifestSha256": "f9eb2951872014053300ecbbb7471dffaf97390946f87467de9ec25900062c9d"
+    "manifestSha256": "5faf568f7f020b2623098285818c1ff46ee651d9d5eaf750b947067e61db45cb"
   },
   "sourceVersions": {
     "cnchar": "3.2.6",
@@ -15,25 +15,25 @@
     "characters": 9574,
     "nameCountMismatch": 4,
     "strokeNames": {
-      "complete": 5567,
+      "complete": 5587,
       "partial": 1247,
-      "unresolved": 2760
+      "unresolved": 2740
     },
     "readings": {
-      "resolved": 7510,
-      "unresolved": 2064,
-      "single": 6591,
-      "multiple": 919,
-      "none": 2064
+      "resolved": 7526,
+      "unresolved": 2048,
+      "single": 6604,
+      "multiple": 922,
+      "none": 2048
     },
     "audio": {
-      "readingCharactersWithAudio": 7440,
-      "strokeCharactersWithAudio": 6814
+      "readingCharactersWithAudio": 7456,
+      "strokeCharactersWithAudio": 6834
     },
     "details": {
       "strokeSlots": 112617,
-      "knownStrokeSlots": 71164,
-      "readingCandidates": 8586
+      "knownStrokeSlots": 71411,
+      "readingCandidates": 8606
     }
   },
   "nameCountMismatch": [

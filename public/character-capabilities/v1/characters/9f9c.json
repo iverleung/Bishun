@@ -1,0 +1,171 @@
+{
+  "glyphSha256": "d67dae716acd42246e421492b20105cf8e2f735b25a9ac621c6fa0bf909bcebc",
+  "strokeCount": 18,
+  "strokeNames": [
+    "撇",
+    "横撇",
+    "竖",
+    "横折",
+    "横",
+    "横",
+    "竖",
+    "竖弯钩",
+    "横折",
+    "横",
+    "横",
+    "横折",
+    "横",
+    "横",
+    "横折",
+    "撇",
+    "点",
+    "横"
+  ],
+  "strokeNameStatus": "complete",
+  "strokeNameMeta": [
+    {
+      "index": 0,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 1,
+      "raw": "横撇",
+      "normalized": "横撇",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 2,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 3,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 4,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 5,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 6,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 7,
+      "raw": "竖弯钩",
+      "normalized": "竖弯钩",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 8,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 9,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 10,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 11,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 12,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 13,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 14,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 15,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 16,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    },
+    {
+      "index": 17,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-18stroke-derived",
+      "review": "T-0012-tw-moe-18stroke-medians-review"
+    }
+  ]
+}

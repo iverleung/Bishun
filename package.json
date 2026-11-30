@@ -20,7 +20,10 @@
     "capabilities:check": "node tools/character-capabilities/check-baseline.mjs",
     "capabilities:overlays:check": "node tools/character-capabilities/check-overlays.mjs",
     "capabilities:readings:check": "node tools/character-capabilities/check-readings.mjs",
-    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/native-audio.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js test/character-capability.test.js test/character-overlays.test.js test/character-readings.test.js",
+    "capabilities:package:check": "node tools/character-capabilities/check-package.mjs",
+    "capabilities:queue": "node tools/character-capabilities/build-trad-queue.mjs",
+    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/native-audio.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js test/character-capability.test.js test/character-overlays.test.js test/character-readings.test.js test/trad-queue.test.js test/character-fixtures.test.js test/character-package.test.js",
+    "test:fixtures": "node --test test/character-fixtures.test.js",
     "test:preview": "node --test test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js",
     "docs:check": "node tools/check-doc-links.mjs && git diff --check",
     "predev": "npm run resources:prepare && npm run textbooks:check && npm run audio:strokes:check",
@@ -45,6 +48,7 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "cnchar-trad": "3.2.6",
     "hanzi-writer-data": "2.0.1",
     "vite": "^6.4.1"
   },
