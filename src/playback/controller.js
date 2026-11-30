@@ -26,6 +26,7 @@ export class PlaybackController {
         this.speechEnabled = false;
         this.muted = false;
         this.audioWarning = '';
+        this.nameGapKey = null;
         this.skipped = 0;
         this.groupComplete = false;
         this.isRunning = false;
@@ -66,6 +67,7 @@ export class PlaybackController {
         this.groupComplete = false;
         this.muted = false;
         this.audioWarning = '';
+        this.nameGapKey = null;
         this.index = 0;
         this.resumeIndex = null;
         this.completed = 0;
@@ -111,6 +113,8 @@ export class PlaybackController {
         this.index = index;
         this.resumeIndex = null;
         this.errors.delete(this.entry);
+        this.audioWarning = '';
+        this.nameGapKey = null;
         this.completed = 0;
         this.showFull = true;
         this.groupComplete = false;
@@ -131,6 +135,21 @@ export class PlaybackController {
         this.audio.cancel();
     }
 
+    /**
+     * 单次整字播放会话内只提示一次缺名汇总：
+     * 不逐笔刷警告，也不会在后续再次覆盖已知笔的真实音频错误。
+     */
+    noticeNameGap() {
+        // 整字都没有名称（unresolved）时静默继续：没有可播报内容，也不逐笔弹警告。
+        if (!this.names.some(Boolean)) return;
+        const key = `${this.revision}:${this.index}`;
+        if (this.nameGapKey === key) return;
+        this.nameGapKey = key;
+        // 会话里已经有具体音频错误时保留它，汇总提示不得覆盖更精确的信息。
+        if (this.audioWarning) return;
+        this.audioWarning = '部分笔画名称暂缺，已跳过对应语音';
+    }
+
     pause() {
         if (!this.isRunning && this.status !== 'playing') return;
         this.cancel();
@@ -142,6 +161,9 @@ export class PlaybackController {
         if (!this.data || this.status === 'loading') return;
         this.cancel();
         this.resumeIndex = null;
+        // 手动定位到某一笔后，旧的缺名汇总提示不再对应当前画面。
+        this.audioWarning = '';
+        this.nameGapKey = null;
         this.showFull = false;
         this.completed = Math.max(0, Math.min(this.data.strokes.length, count));
         this.status = this.completed === this.data.strokes.length ? 'complete' : 'paused';
@@ -163,6 +185,8 @@ export class PlaybackController {
             if (signal.aborted) return false;
             this.index = index;
             this.resumeIndex = index;
+            this.audioWarning = '';
+            this.nameGapKey = null;
             this.completed = 0;
             this.showFull = false;
             this.status = 'loading';
@@ -186,6 +210,10 @@ export class PlaybackController {
         if (oneStroke && (this.showFull || selected < 0)) return;
         this.cancel();
         const signal = this.task.signal;
+        // 每次 play() 视为一次新的播放会话：重播、续播、单笔、连续组都会重新计数汇总提示。
+        this.nameGapKey = null;
+        // 单笔播放已知笔时，上一轮残留的缺名汇总提示不再适用，先清掉。
+        if (oneStroke && this.names[selected]) this.audioWarning = '';
         this.isRunning = true;
         this.groupComplete = false;
         try {
@@ -203,15 +231,19 @@ export class PlaybackController {
                 const index = this.completed;
                 let buffer = null;
                 if (this.speechEnabled && !this.muted) {
-                    this.audioPreparation = new AbortController();
-                    try { buffer = await this.audio.prepare(this.names[index], { signal: this.audioPreparation.signal }); }
-                    catch (error) {
-                        if (signal.aborted) return;
-                        if (this.speechEnabled && error.name !== 'AbortError') {
-                            if (!['STROKE_NAME_MISSING','STROKE_RECORDING_MISSING'].includes(error.code)) this.muted = true;
-                            this.audioWarning = `第 ${index + 1} 笔：${error.message}`;
+                    // 未知笔（null）没有可播报的名称：不调用 prepare，也不逐笔弹警告。
+                    if (this.names[index]) {
+                        this.audioPreparation = new AbortController();
+                        try { buffer = await this.audio.prepare(this.names[index], { signal: this.audioPreparation.signal }); }
+                        catch (error) {
+                            if (signal.aborted) return;
+                            if (this.speechEnabled && error.name !== 'AbortError') {
+                                // 已知笔的真实错误优先显示，不被缺名汇总提示覆盖。
+                                if (!['STROKE_NAME_MISSING','STROKE_RECORDING_MISSING'].includes(error.code)) this.muted = true;
+                                this.audioWarning = `第 ${index + 1} 笔：${error.message}`;
+                            }
                         }
-                    }
+                    } else this.noticeNameGap();
                 }
                 if (signal.aborted) return;
                 this.active = index;

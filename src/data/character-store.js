@@ -24,7 +24,8 @@ export class CharacterStore {
         timeoutMs = 3000,
         getNames = char => v3.getStrokeNames(char),
         getReadings = char => characterReadingCandidates(char),
-        getOverlay = () => null,
+        overlays = null,
+        getOverlay = overlays ? char => overlays.get(char) : () => null,
         basePath,
     } = {}) {
         this.fetch = fetchImpl;
@@ -32,6 +33,7 @@ export class CharacterStore {
         this.timeoutMs = timeoutMs;
         this.getNames = getNames;
         this.getReadings = getReadings;
+        this.overlays = overlays;
         this.getOverlay = getOverlay;
         this.manifestPromise = null;
         this.pending = new Map();
@@ -88,27 +90,46 @@ export class CharacterStore {
         return hash;
     }
 
+    /**
+     * 可选的覆盖层预加载钩子：只负责把覆盖层落到同步快照里。
+     * AbortError 继续抛出（用户换查询）；覆盖层自身的失败已在加载器内部降级为 null，
+     * 因此这里拿到 null 时按“无覆盖层”继续建立基础记录。
+     */
+    async prepareOverlay(char, { signal } = {}) {
+        if (!this.overlays) return null;
+        try {
+            return await withSignal(this.overlays.prepare(char, { signal }), signal);
+        } catch (error) {
+            if (error?.name === 'AbortError') throw error;
+            if (signal?.aborted) throw new DOMException('已取消', 'AbortError');
+            return null;
+        }
+    }
+
     buildRecord(char, manifest, data, overlay, glyphSha256) {
         validateCharacterData(data);
         const overlaySnapshot = snapshotStrokeOverlay(overlay);
         const names = this.getNames(char);
         if (names.length && names.length !== data.strokes.length) throw new ResourceError('NAME_COUNT', '笔画名称与字形数量不一致');
-        const strokeNames = names.length ? names : data.strokes.map(() => null);
+        const dictionaryNames = names.length ? names : data.strokes.map(() => null);
         const capability = buildCharacterCapability({
             character: char,
             strokeCount: data.strokes.length,
-            dictionaryNames: strokeNames,
+            dictionaryNames,
             readings: this.getReadings(char),
             overlay: overlaySnapshot,
             glyphSha256,
             dictionarySource: 'merged-runtime',
         });
+        // 对外只暴露合并后的名称：播放、逐笔提示与练习必须拿到覆盖层名称，
+        // 否则「學」「體」这类只有覆盖层数据的字仍会逐笔“待核验”。
+        const strokeNames = capability.strokeNames;
         const record = {
             character: char,
             version: manifest.version,
             data,
             strokeNames,
-            nameStatus: strokeNames.every(Boolean) ? 'dictionary' : 'partial',
+            nameStatus: capability.strokeAvailability === 'complete' ? 'dictionary' : 'partial',
             contentReviewed: false,
             glyphSha256: overlaySnapshot ? glyphSha256 : null,
             capability,
@@ -119,6 +140,8 @@ export class CharacterStore {
     }
 
     async resolveOverlayRecord(char, manifest, data, cached, signal) {
+        // 同步 getOverlay 只能读快照；先完成异步预加载，再进入两次快照与复核。
+        await this.prepareOverlay(char, { signal });
         const initialOverlay = snapshotStrokeOverlay(this.getOverlay(char));
         if (!initialOverlay) {
             if (!cached.overlaySignature) return cached;

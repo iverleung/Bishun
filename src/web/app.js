@@ -1,4 +1,5 @@
 import { CharacterStore } from '../data/character-store.js';
+import { CapabilityOverlays, strokeNameView } from '../data/capability-overlays.js';
 import { Capacitor } from '@capacitor/core';
 import { PlaybackController } from '../playback/controller.js';
 import { HanziAnimation } from '../playback/hanzi-animation.js';
@@ -14,6 +15,7 @@ import { resourceUrl } from '../data/resource-url.js';
 import { characterReadings } from './character-info.js';
 import { createDrawer } from './drawer.js';
 import { bindCanvasSwipe } from './canvas-swipe.js';
+import { bindDoubleTapZoomGuard } from './prevent-double-tap-zoom.js';
 import { PracticeController } from '../practice/controller.js';
 import { HanziPractice } from '../practice/hanzi-practice.js';
 import { createTextbookPicker } from './textbook-picker.js';
@@ -37,7 +39,9 @@ try { historyStorage = window.localStorage; } catch { /* Private/restricted stor
 const history = new QueryHistory(historyStorage);
 const savedQueries = new SavedQueries(historyStorage);
 
-const store = new CharacterStore();
+// 覆盖层按需加载；打印页（print.js）不消费笔画名称，本轮不接入，避免无收益请求。
+const overlays = new CapabilityOverlays();
+const store = new CharacterStore({ overlays });
 const audio = createAudioChannel();
 const animation = new HanziAnimation(dom.animationLayer);
 let readingPlayer = null;
@@ -58,6 +62,9 @@ const canvasSwipe = bindCanvasSwipe(dom.stage, {
         const next = player.index + offset;
         if (next >= 0 && next < player.entries.length) void player.select(next);
     }
+});
+const doubleTapZoomGuard = bindDoubleTapZoomGuard(document.body, {
+    enabled: () => document.body.dataset.phase === 'lesson' && !practice.visible
 });
 
 
@@ -415,7 +422,6 @@ function render(state) {
     const count = available ? data.strokes.length : 0;
     if (practiceRun && (practiceRun.revision !== state.revision || (!practiceRun.transition && practiceOwner !== `${state.revision}:${state.index}`) || state.isRunning)) exitPractice();
     else if (practice.visible && !available && !practiceRun?.transition) exitPractice();
-    const names = state.names;
     if (state.status === 'playing') { arrivalAnimation?.cancel(); pendingArrival = null; }
     const focused = state.active ?? state.completed - 1;
     document.body.dataset.phase = state.entries.length ? 'lesson' : 'search';
@@ -457,7 +463,9 @@ function render(state) {
         dom.characterCanvas.setAttribute('aria-label', available ? `${state.entry}，${state.showFull ? '完整字形' : state.active !== null ? `正在书写第 ${state.active + 1} 笔` : `展示到第 ${displayed} 笔`}` : '等待查询');
     }
     dom.strokePosition.textContent = !available || state.showFull ? '' : `${Math.max(0, focused + 1)} / ${count} 笔`;
-    dom.strokeName.textContent = !available || state.showFull ? '' : names[focused] || (focused >= 0 ? '暂缺' : '');
+    // 完整度与复核状态正交：complete + provisional 正常显示名称，只有缺名才提示待核验。
+    const strokeName = !available || state.showFull ? { text: '' } : strokeNameView(state.record?.capability, focused);
+    dom.strokeName.textContent = strokeName.text;
     const labels = { ready: '播放', playing: '暂停', paused: '继续', complete: '重播' };
     dom.playBtn.textContent = state.status === 'loading' && state.isRunning ? '暂停' : labels[state.status] || '播放';
     dom.playBtn.disabled = !available && !state.isRunning && !(state.status === 'paused' && state.resumeIndex !== null);
@@ -640,8 +648,8 @@ dom.resetSettingsBtn.addEventListener('click', () => {
     applyPreferences(defaultPreferences);
     rememberPreferences();
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { canvasSwipe.reset(); player.pause(); readingPlayer.cancel(); pausePractice(); } });
-window.addEventListener('pagehide', () => { canvasSwipe.reset(); player.pause(); readingPlayer.cancel(); pausePractice(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { canvasSwipe.reset(); doubleTapZoomGuard.reset(); player.pause(); readingPlayer.cancel(); pausePractice(); } });
+window.addEventListener('pagehide', () => { canvasSwipe.reset(); doubleTapZoomGuard.reset(); player.pause(); readingPlayer.cancel(); pausePractice(); });
 window.addEventListener('resize', () => {
     // Mobile Safari changes viewport height when its bars or keyboard move.
     // Only a width change invalidates the canvas gesture geometry.

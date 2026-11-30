@@ -255,3 +255,153 @@ test('missing stroke names or recordings warn without silencing later available 
         assert.match(player.audioWarning,/第 2 笔/);
     }
 });
+
+const PARTIAL_NAMES = [null, '竖钩', '竖', '横折', '横', null, '点', '横'];
+const partialRecord = {
+    character: '亟',
+    data: { strokes: Array(8).fill('path') },
+    strokeNames: PARTIAL_NAMES,
+    capability: { strokeAvailability: 'partial', strokeNames: PARTIAL_NAMES },
+};
+const fullRecord = char => ({ character: char, data: { strokes: ['path'] }, strokeNames: ['横'], capability: { strokeAvailability: 'complete', strokeNames: ['横'] } });
+const partialStore = extra => ({ async load(char) { return char === '一' ? fullRecord(char) : partialRecord; }, ...extra });
+
+/** 统计缺名汇总提示被触发的次数，用于断言“单次整字会话只提示一次”。 */
+function instrument(player) {
+    const original = player.noticeNameGap.bind(player);
+    let count = 0;
+    player.noticeNameGap = () => {
+        // 只有守卫放行、真正写入提示时才计数，逐笔重复调用不重复提示。
+        const key = player.nameGapKey;
+        original();
+        if (player.nameGapKey !== key) count++;
+    };
+    return () => count;
+}
+
+test('partial playback skips unknown strokes, announces known ones and warns once', async () => {
+    const prepared = [];
+    const { player } = setup({ store: partialStore(), audio: { cancel() {}, async prepare(name) { prepared.push(name); return {}; }, async start() {} } });
+    const notices = instrument(player);
+    await player.ready;
+    player.setSpeech(true);
+    await player.play();
+    assert.deepEqual(prepared, ['竖钩', '竖', '横折', '横', '点', '横']);
+    assert.equal(notices(), 1);
+    assert.equal(player.audioWarning, '部分笔画名称暂缺，已跳过对应语音');
+    assert.equal(player.status, 'complete');
+});
+
+test('partial playback announces the gap once per session across pause, resume and replay', async () => {
+    const current = deferred();
+    let first = true;
+    const { player } = setup({
+        store: partialStore(),
+        animation: { cancel() {}, animate(record, index) { if (first) { first = false; return current.promise; } return Promise.resolve(); } },
+    });
+    const notices = instrument(player);
+    await player.ready;
+    player.setSpeech(true);
+    const running = player.play();
+    await flush();
+    player.pause();
+    current.resolve();
+    await running;
+    assert.equal(notices(), 1);
+    await player.play();
+    assert.equal(notices(), 2);
+    await player.play({ restart: true });
+    assert.equal(notices(), 3);
+    assert.equal(player.status, 'complete');
+});
+
+test('single-stroke replay only announces when the played stroke has no name', async () => {
+    const prepared = [];
+    const { player } = setup({ store: partialStore(), audio: { cancel() {}, async prepare(name) { prepared.push(name); return {}; }, async start() {} } });
+    const notices = instrument(player);
+    await player.ready;
+    player.setSpeech(true);
+    player.seek(1);
+    await player.play({ oneStroke: true });
+    assert.deepEqual(prepared, []);
+    assert.equal(notices(), 1);
+    assert.equal(player.completed, 1);
+    player.seek(2);
+    await player.play({ oneStroke: true });
+    assert.deepEqual(prepared, ['竖钩']);
+    assert.equal(notices(), 1);
+    // 已知笔单笔播放成功后，不应残留上一笔的缺名汇总提示。
+    assert.equal(player.audioWarning, '');
+});
+
+test('silent playback never announces stroke name gaps', async () => {
+    let prepared = 0;
+    const { player } = setup({ store: partialStore(), audio: { cancel() {}, async prepare() { prepared++; return {}; }, async start() {} } });
+    const notices = instrument(player);
+    await player.ready;
+    player.setSpeech(false);
+    await player.play();
+    assert.equal(prepared, 0);
+    assert.equal(notices(), 0);
+    assert.equal(player.audioWarning, '');
+});
+
+test('group playback keeps the gap notice scoped to the partial character', async () => {
+    const { player } = setup({ store: partialStore(), audio: { cancel() {}, async prepare() { return {}; }, async start() {} } });
+    const notices = instrument(player);
+    player.query('亟一');
+    await player.ready;
+    player.setSpeech(true);
+    player.group = true;
+    await player.play();
+    assert.equal(player.skipped, 0);
+    assert.equal(notices(), 1);
+    assert.equal(player.entry, '一');
+    assert.equal(player.audioWarning, '');
+});
+
+test('a real audio error from a known stroke is not overwritten by a later gap notice', async () => {
+    let calls = 0;
+    const { player } = setup({
+        store: partialStore(),
+        audio: { cancel() {}, async prepare() { calls++; if (calls === 1) throw new Error('录音无法解码'); return {}; }, async start() {} },
+    });
+    const notices = instrument(player);
+    await player.ready;
+    player.setSpeech(true);
+    await player.play();
+    assert.equal(notices(), 1);
+    assert.match(player.audioWarning, /第 2 笔：录音无法解码/);
+    assert.notEqual(player.audioWarning, '部分笔画名称暂缺，已跳过对应语音');
+    assert.equal(player.status, 'complete');
+});
+
+test('an unresolved glyph stays silent instead of warning on every stroke', async () => {
+    const names = Array(9).fill(null);
+    const record = { character: '侷', data: { strokes: names }, strokeNames: names, capability: { strokeAvailability: 'unresolved', strokeNames: names } };
+    let prepared = 0;
+    const { player } = setup({ store: { async load() { return record; } }, audio: { cancel() {}, async prepare() { prepared++; return {}; }, async start() {} } });
+    const notices = instrument(player);
+    await player.ready;
+    player.setSpeech(true);
+    await player.play();
+    assert.equal(prepared, 0);
+    assert.equal(notices(), 0);
+    assert.equal(player.audioWarning, '');
+    assert.equal(player.status, 'complete');
+});
+
+test('a concrete audio error from the first stroke survives a later unnamed stroke', async () => {
+    const names = ['横', null];
+    const record = { character: '亟', data: { strokes: Array(2).fill('path') }, strokeNames: names, capability: { strokeAvailability: 'partial', strokeNames: names } };
+    const { player } = setup({
+        store: { async load() { return record; } },
+        audio: { cancel() {}, async prepare() { throw Object.assign(new Error('笔画“横”的录音暂缺'), { code: 'STROKE_RECORDING_MISSING' }); }, async start() {} },
+    });
+    await player.ready;
+    player.setSpeech(true);
+    await player.play();
+    assert.match(player.audioWarning, /第 1 笔：笔画“横”的录音暂缺/);
+    assert.notEqual(player.audioWarning, '部分笔画名称暂缺，已跳过对应语音');
+    assert.equal(player.status, 'complete');
+});
