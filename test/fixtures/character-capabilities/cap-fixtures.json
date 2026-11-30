@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0.0",
+  "runtimeSchemaVersion": 1,
+  "fixtures": [
+    {
+      "id": "CAP-F1",
+      "input": "學",
+      "expected": {
+        "strokeCount": 16,
+        "strokeAvailability": "complete",
+        "nullStrokeIndices": [],
+        "strokeReview": "provisional",
+        "strokeAudioReview": "pending-listening",
+        "missingStrokeAudioIndices": [],
+        "readings": ["xué"],
+        "readingReview": "provisional",
+        "readingAudioCount": 1,
+        "readingAudioReview": "pending-listening",
+        "readingButtonEnabled": true,
+        "playbackStatus": "complete",
+        "nameGapWarnings": 0
+      }
+    },
+    {
+      "id": "CAP-F2",
+      "input": "體",
+      "expected": {
+        "strokeCount": 23,
+        "strokeAvailability": "complete",
+        "nullStrokeIndices": [],
+        "strokeReview": "provisional",
+        "strokeAudioReview": "pending-listening",
+        "missingStrokeAudioIndices": [],
+        "readings": ["tǐ"],
+        "readingReview": "provisional",
+        "readingAudioCount": 1,
+        "readingAudioReview": "pending-listening",
+        "readingButtonEnabled": true,
+        "playbackStatus": "complete",
+        "nameGapWarnings": 0
+      }
+    },
+    {
+      "id": "CAP-F3",
+      "input": "亟",
+      "expected": {
+        "strokeCount": 8,
+        "strokeAvailability": "partial",
+        "nullStrokeIndices": [0, 5],
+        "knownStrokeReview": "provisional",
+        "missingStrokeReview": "pending",
+        "strokeAudioReview": "pending-listening",
+        "missingStrokeAudioIndices": [0, 5],
+        "missingStrokeAudioReview": "not-applicable",
+        "readings": ["qì", "jí"],
+        "readingReview": "provisional",
+        "readingAudioCount": 2,
+        "readingAudioReview": "pending-listening",
+        "readingButtonEnabled": true,
+        "playbackStatus": "complete",
+        "nameGapWarnings": 1
+      }
+    },
+    {
+      "id": "CAP-F4",
+      "input": "膽",
+      "expected": {
+        "strokeCount": 17,
+        "strokeAvailability": "complete",
+        "nullStrokeIndices": [],
+        "strokeReview": "provisional",
+        "strokeAudioReview": "pending-listening",
+        "missingStrokeAudioIndices": [],
+        "readings": ["dǎn"],
+        "readingReview": "provisional",
+        "readingAudioCount": 1,
+        "readingAudioReview": "pending-listening",
+        "readingButtonEnabled": true,
+        "playbackStatus": "complete",
+        "nameGapWarnings": 0,
+        "strokeNameAtIndex5": "横撇",
+        "teachingReviewed": false
+      }
+    },
+    {
+      "id": "CAP-F5",
+      "input": "侷",
+      "expected": {
+        "strokeCount": 9,
+        "strokeAvailability": "unresolved",
+        "nullStrokeIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "missingStrokeReview": "pending",
+        "strokeAudioReview": "not-applicable",
+        "missingStrokeAudioIndices": [0, 1, 2, 3, 4, 5, 6, 7, 8],
+        "readings": ["jú"],
+        "readingReview": "provisional",
+        "readingAudioCount": 0,
+        "readingButtonEnabled": false,
+        "playbackStatus": "complete",
+        "nameGapWarnings": 0
+      }
+    }
+  ],
+  "invalidOverlayFixture": {
+    "id": "CAP-F6",
+    "input": "合",
+    "glyphSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "cases": [
+      {
+        "id": "unknown-stroke-name-status",
+        "overlay": {
+          "glyphSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "strokeCount": 2,
+          "strokeNames": ["横", null],
+          "strokeNameStatus": "unknown",
+          "strokeNameMeta": [
+            { "index": 0, "raw": "横", "normalized": "横", "decision": "accepted", "source": "synthetic", "review": "CAP-F6" }
+          ]
+        }
+      },
+      {
+        "id": "duplicate-index",
+        "overlay": {
+          "glyphSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "strokeCount": 2,
+          "strokeNames": ["横", null],
+          "strokeNameStatus": "partial",
+          "strokeNameMeta": [
+            { "index": 0, "raw": "横", "normalized": "横", "decision": "accepted", "source": "synthetic", "review": "CAP-F6" },
+            { "index": 0, "raw": "横", "normalized": "横", "decision": "accepted", "source": "synthetic", "review": "CAP-F6" }
+          ]
+        }
+      },
+      {
+        "id": "out-of-range-index",
+        "overlay": {
+          "glyphSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "strokeCount": 2,
+          "strokeNames": ["横", null],
+          "strokeNameStatus": "partial",
+          "strokeNameMeta": [
+            { "index": 2, "raw": "横", "normalized": "横", "decision": "accepted", "source": "synthetic", "review": "CAP-F6" }
+          ]
+        }
+      },
+      {
+        "id": "meta-array-contradiction",
+        "overlay": {
+          "glyphSha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "strokeCount": 2,
+          "strokeNames": ["横", null],
+          "strokeNameStatus": "partial",
+          "strokeNameMeta": [
+            { "index": 0, "raw": "横", "normalized": "竖", "decision": "accepted", "source": "synthetic", "review": "CAP-F6" }
+          ]
+        }
+      }
+    ]
+  }
+}
