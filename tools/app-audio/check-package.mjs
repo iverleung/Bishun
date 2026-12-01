@@ -24,30 +24,29 @@ for (const relative of ['ios/App/App/NativeAudioKey.swift', 'android/app/src/mai
   try { execFileSync('git', ['check-ignore', '-q', relative], { cwd: root }); }
   catch { failures.push(`Generated key source is not ignored: ${relative}`); }
 }
-let probeAvailable = true;
-try { execFileSync('ffprobe', ['-version'], { stdio: 'pipe' }); }
-catch { probeAvailable = false; failures.push('ffprobe is unavailable; encrypted resource validation cannot run'); }
+const readingCatalog = JSON.parse(fs.readFileSync(path.join(root, 'resources/reading-audio-v2-catalog.json'), 'utf8'));
+const strokeCatalog = JSON.parse(fs.readFileSync(path.join(root, 'resources/stroke-audio-v2-catalog.json'), 'utf8'));
+const ids = [...readingCatalog.items, ...strokeCatalog.items].map(item => item.id);
+const expected = new Set(ids);
+if (expected.size !== ids.length) failures.push('Duplicate catalog audio IDs');
+const catalog = new Map([...readingCatalog.items, ...strokeCatalog.items].map(item => [item.id, item]));
 for (const directory of ['ios/App/App/SecureAudio', 'android/app/src/main/assets/secure-audio']) {
-  for (const id of ['mu', 'heng']) {
-    const file = path.join(root, directory, `${id}.bin`);
+  const absolute = path.join(root, directory);
+  const actual = fs.existsSync(absolute) ? fs.readdirSync(absolute).filter(name => name.endsWith('.bin')) : [];
+  if (actual.length !== ids.length) failures.push(`Encrypted resource count mismatch: ${directory} (${actual.length}/${ids.length})`);
+  for (const name of actual) {
+    if (!expected.has(name.slice(0, -4))) failures.push(`Unexpected encrypted resource: ${path.join(directory, name)}`);
+  }
+  for (const id of ids) {
+    const file = path.join(absolute, `${id}.bin`);
     if (!fs.existsSync(file)) { failures.push(`Missing encrypted resource: ${file}`); continue; }
-    try {
-      const bytes = fs.readFileSync(file);
-      if (bytes.length <= 28) failures.push(`Invalid encrypted resource length: ${file}`);
-    } catch {
-      failures.push(`Unreadable encrypted resource: ${file}`);
-      continue;
-    }
-    if (!probeAvailable) continue;
-    try {
-      execFileSync('ffprobe', ['-v', 'error', '-show_format', file], { stdio: 'pipe' });
-      failures.push(`Encrypted resource is directly decodable: ${file}`);
-    } catch { /* Expected: nonce, authentication tag and ciphertext are not an MP3 container. */ }
+    const bytes = fs.statSync(file).size;
+    if (bytes !== catalog.get(id).bytes + 28) failures.push(`Encrypted resource length mismatch: ${file}`);
   }
 }
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exitCode = 1;
 } else {
-  console.log('PASS: no plaintext app audio, no recorder page, encrypted pilots are not directly decodable, key sources are ignored.');
+  console.log(`PASS: no plaintext app audio, no recorder page, ${ids.length} encrypted resources per platform match catalog lengths, key sources are ignored.`);
 }

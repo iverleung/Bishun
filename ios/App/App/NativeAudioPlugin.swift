@@ -50,10 +50,11 @@ public class NativeAudioPlugin: CAPPlugin, CAPBridgedPlugin, AVAudioPlayerDelega
 
     @objc func play(_ call: CAPPluginCall) {
         stopActive()
-        guard let id = call.getString("id"), ["mu", "heng"].contains(id),
+        guard let id = call.getString("id"),
+              id.range(of: "^[a-z]+-[a-f0-9]{12}$", options: .regularExpression) != nil,
               let url = Bundle.main.url(forResource: id, withExtension: "bin", subdirectory: "SecureAudio") else {
             emit("failed", id: call.getString("id"))
-            call.reject("Audio resource is unavailable in the native pilot")
+            call.reject("Audio resource is unavailable")
             return
         }
         do {

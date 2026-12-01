@@ -60,9 +60,9 @@ public class NativeAudioPlugin extends Plugin {
     public void play(PluginCall call) {
         stopActive();
         String id = call.getString("id");
-        if (!"mu".equals(id) && !"heng".equals(id)) {
+        if (id == null || !id.matches("[a-z]+-[a-f0-9]{12}")) {
             emit("failed", id);
-            call.reject("Audio resource is unavailable in the native pilot");
+            call.reject("Audio resource is unavailable");
             return;
         }
         MediaPlayer nextPlayer = null;

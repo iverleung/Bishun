@@ -3,18 +3,21 @@ import assert from 'node:assert/strict';
 import { NativeAudio } from '../src/platform/audio/native-audio.js';
 import { createAudioChannel } from '../src/platform/audio/create-audio-channel.js';
 import { StrokeAudio } from '../src/playback/stroke-audio.js';
+import { PlaybackController } from '../src/playback/controller.js';
+import readingCatalog from '../resources/reading-audio-v2-catalog.json' with { type: 'json' };
+import strokeCatalog from '../resources/stroke-audio-v2-catalog.json' with { type: 'json' };
 
 test('web builds keep the existing Web Audio channel', () => {
     assert.ok(createAudioChannel() instanceof StrokeAudio);
 });
 
-test('native pilot exposes only resource IDs and rejects unmapped audio', async () => {
-    const calls = [];
-    const audio = new NativeAudio({ bridge: { play: async request => { calls.push(request); } } });
-    await audio.start(await audio.prepare('横'), { signal: new AbortController().signal });
-    await audio.start(await audio.prepareRecording({ reading: 'mù' }), { signal: new AbortController().signal });
-    assert.deepEqual(calls, [{ id: 'heng' }, { id: 'mu' }]);
-    await assert.rejects(audio.prepare('竖'), /暂未收录/);
+test('native maps every catalog entry to an opaque resource ID', async () => {
+    const audio = new NativeAudio({ bridge: { play: async () => {} } });
+    for (const item of strokeCatalog.items) assert.equal((await audio.prepare(item.text)).nativeId, item.id);
+    for (const item of readingCatalog.items) assert.equal((await audio.prepareRecording(item)).nativeId, item.id);
+    await assert.rejects(audio.prepare('龘'), /暂未收录/);
+    await assert.rejects(audio.prepare(null), error => error.code === 'STROKE_NAME_MISSING' && /待核验/.test(error.message) && !error.message.includes('null'));
+    await assert.rejects(audio.prepare(undefined), /待核验/);
 });
 
 test('native state events are normalized without exposing audio content', () => {
@@ -45,6 +48,35 @@ test('native cancellation stops the active native playback without a plaintext f
     assert.equal(cancelled, 1);
     audio.cancel();
     assert.equal(cancelled, 2);
+});
+
+test('native playback of an unnamed traditional glyph warns without null or native calls', async () => {
+    const calls = [];
+    const audio = new NativeAudio({ bridge: {
+        play: async ({ id }) => { calls.push(id); },
+        cancel: async () => {},
+    } });
+    const record = {
+        character: '膽',
+        data: { strokes: Array(17).fill('path') },
+        strokeNames: Array(17).fill(null),
+        nameStatus: 'partial',
+    };
+    const player = new PlaybackController({
+        store: { load: async char => { assert.equal(char, '膽'); return record; } },
+        animation: { cancel() {}, async animate() {} },
+        audio,
+        onChange() {},
+        wait: async () => {},
+    });
+    player.query('膽');
+    await player.ready;
+    player.speechEnabled = true;
+    await player.play();
+
+    assert.equal(player.status, 'complete');
+    assert.deepEqual(calls, []);
+    assert.equal(player.audioWarning, '');
 });
 
 test('late resolution from an aborted session does not cancel the next session', async () => {

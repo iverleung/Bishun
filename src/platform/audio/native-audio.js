@@ -1,10 +1,8 @@
 import { registerPlugin } from '@capacitor/core';
+import strokeCatalog from '../../../resources/stroke-audio-v2-catalog.json' with { type: 'json' };
 
-const pilots = {
-    横: { nativeId: 'heng', duration: 1.5 },
-    mù: { nativeId: 'mu', duration: 1 },
-};
-
+const strokes = new Map(strokeCatalog.items.map(item => [item.text, item.id]));
+const resourceId = /^(?:reading|stroke)-[a-f0-9]{12}$/;
 const phases = new Set(['started', 'ended', 'cancelled', 'failed']);
 
 function stateDetail(event) {
@@ -14,7 +12,7 @@ function stateDetail(event) {
 }
 
 function unavailable(name) {
-    return Object.assign(new Error(`原生音频 Pilot 暂未收录“${name}”`), { code: 'STROKE_RECORDING_MISSING' });
+    return Object.assign(new Error(`原生音频暂未收录“${name}”`), { code: 'STROKE_RECORDING_MISSING' });
 }
 
 export class NativeAudio {
@@ -36,19 +34,19 @@ export class NativeAudio {
     async unlock() { /* Native playback does not use a Web Audio context. */ }
 
     async manifest() {
-        return new Map([['横', { text: '横', nativeId: 'heng' }]]);
+        return new Map(strokeCatalog.items.map(item => [item.text, { text: item.text, nativeId: item.id }]));
     }
 
     async prepare(name) {
-        const pilot = pilots[name];
-        if (!pilot) throw unavailable(name);
-        return { ...pilot };
+        if (!name) throw Object.assign(new Error('当前笔画名称待核验，暂时无法播报'), { code: 'STROKE_NAME_MISSING' });
+        const nativeId = strokes.get(name);
+        if (!nativeId) throw unavailable(name);
+        return { nativeId };
     }
 
     async prepareRecording(item) {
-        const pilot = pilots[item.reading];
-        if (!pilot) throw unavailable(item.reading);
-        return { ...pilot };
+        if (!resourceId.test(item?.id)) throw unavailable(item?.reading || '');
+        return { nativeId: item.id };
     }
 
     async preload() { /* Native resources are read only when playback starts. */ }
