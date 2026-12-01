@@ -1,10 +1,13 @@
 import { backupSizeLimit } from './saved-queries.js';
+import { t } from './i18n.js';
 
-export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, changed }) {
+export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, changed, getLocale = () => 'zh-Hans' }) {
     let managing = false;
     let editing = null;
     let editOpener = null;
     let importText = null;
+    let importPreview = null;
+    const tr = text => t(text, getLocale());
 
     function button(text, action, label = text) {
         const el = document.createElement('button');
@@ -26,11 +29,27 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
         (row?.querySelector(`[data-action="${action}"]`) || (dom.manageSavedBtn.disabled ? dom.importSavedBtn : dom.manageSavedBtn)).focus({ preventScroll: true });
     }
 
+    function renderImportPreview() {
+        if (!importPreview) return;
+        const preview = importPreview;
+        dom.importSavedSummary.textContent = `${tr('可导入')} ${preview.entries.length} ${tr('条')}，${tr('重复')} ${preview.duplicates} ${tr('条')}，${tr('无效')} ${preview.invalid} ${tr('条')}，${tr('超出容量')} ${preview.overflow} ${tr('条')}。${tr('仅导入下列清单，已有内容保留。')}`;
+        dom.importSavedPreview.replaceChildren(...preview.entries.map(entry => {
+            const item = document.createElement('li');
+            item.textContent = entry.name ? `${entry.name}：${entry.query}` : entry.query;
+            return item;
+        }));
+        dom.confirmImportSavedBtn.textContent = `${tr('导入')} ${preview.entries.length} ${tr('条')}`;
+        dom.confirmImportSavedBtn.disabled = !preview.entries.length;
+    }
+
     function render() {
         dom.savedCount.textContent = savedQueries.items.length || '';
         dom.manageSavedBtn.disabled = false;
+        dom.manageSavedBtn.textContent = tr(managing ? '完成' : '管理');
         dom.libraryManagement.hidden = !managing;
         dom.exportSavedBtn.disabled = !savedQueries.items.length;
+        if (dom.editSavedError.dataset.message) dom.editSavedError.textContent = tr(dom.editSavedError.dataset.message);
+        renderImportPreview();
         dom.savedList.replaceChildren(...savedQueries.items.map((query, index) => {
             const name = savedQueries.names.get(query) || '';
             const row = document.createElement('div');
@@ -48,15 +67,16 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
             if (managing) {
                 const actions = document.createElement('div');
                 actions.className = 'library-row-actions';
-                const edit = button('编辑', () => {
+                const edit = button(tr('编辑'), () => {
                     editing = query;
                     editOpener = edit;
                     dom.savedName.value = name;
                     dom.savedText.value = query;
                     dom.editSavedError.hidden = true;
+                    dom.editSavedError.dataset.message = '';
                     dom.editSavedDialog.showModal();
                     dom.savedName.focus();
-                }, `编辑 ${name || query}`);
+                }, `${tr('编辑')} ${name || query}`);
                 edit.dataset.action = 'edit';
                 actions.append(edit);
                 for (const [offset, label] of [[-1, '上移'], [1, '下移']]) {
@@ -65,16 +85,16 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
                         render();
                         report(result.persisted, '已调整顺序');
                         restoreRowFocus(index + offset);
-                    }, `${label} ${name || query}`);
+                    }, `${tr(label)} ${name || query}`);
                     move.disabled = offset === -1 ? index === 0 : index === savedQueries.items.length - 1;
                     actions.append(move);
                 }
-                const remove = button('删除', () => {
+                const remove = button(tr('删除'), () => {
                     const persisted = savedQueries.remove(query);
                     render();
                     report(persisted, '已移除清单');
                     restoreRowFocus(index);
-                }, `删除 ${name || query}`);
+                }, `${tr('删除')} ${name || query}`);
                 remove.className = 'remove-saved-query';
                 actions.append(remove);
                 row.append(actions);
@@ -84,14 +104,14 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
         if (!savedQueries.items.length) {
             const empty = document.createElement('p');
             empty.className = 'library-empty';
-            empty.textContent = '还没有收藏';
+            empty.textContent = tr('还没有收藏');
             dom.savedList.append(empty);
         }
     }
 
     dom.manageSavedBtn.addEventListener('click', () => {
         managing = !managing;
-        dom.manageSavedBtn.textContent = managing ? '完成' : '管理';
+        dom.manageSavedBtn.textContent = tr(managing ? '完成' : '管理');
         dom.manageSavedBtn.setAttribute('aria-pressed', String(managing));
         render();
     });
@@ -106,10 +126,13 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
         const index = savedQueries.items.indexOf(editing);
         const result = savedQueries.update(editing, dom.savedText.value.trim(), dom.savedName.value.trim());
         if (result.status !== 'saved') {
-            dom.editSavedError.textContent = result.status === 'exists' ? '这组汉字已在生字本中，请编辑已有清单' : '请输入 1—20 个汉字，名称最多 40 字';
+            const message = result.status === 'exists' ? '这组汉字已在生字本中，请编辑已有清单' : '请输入 1—20 个汉字，名称最多 40 字';
+            dom.editSavedError.dataset.message = message;
+            dom.editSavedError.textContent = tr(message);
             dom.editSavedError.hidden = false;
             return;
         }
+        dom.editSavedError.dataset.message = '';
         render();
         // Focus a surviving control after the dialog has closed.
         editOpener = dom.savedList.children[index]?.querySelector('[data-action="edit"]');
@@ -120,7 +143,7 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
         const url = URL.createObjectURL(new Blob([savedQueries.exportBackup()], { type: 'application/json' }));
         const link = document.createElement('a');
         link.href = url;
-        link.download = '笔顺-生字本.json';
+        link.download = tr('淇淇笔顺-生字本.json');
         document.body.append(link);
         link.click();
         link.remove();
@@ -135,16 +158,9 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
         try {
             if (file.size > backupSizeLimit) throw new Error('文件过大，请使用 100 KB 以内的生字本备份');
             const text = await file.text();
-            const preview = savedQueries.previewImport(text);
+            importPreview = savedQueries.previewImport(text);
             importText = text;
-            dom.importSavedSummary.textContent = `可导入 ${preview.entries.length} 条，重复 ${preview.duplicates} 条，无效 ${preview.invalid} 条，超出容量 ${preview.overflow} 条。仅导入下列清单，已有内容保留。`;
-            dom.importSavedPreview.replaceChildren(...preview.entries.map(entry => {
-                const item = document.createElement('li');
-                item.textContent = entry.name ? `${entry.name}：${entry.query}` : entry.query;
-                return item;
-            }));
-            dom.confirmImportSavedBtn.textContent = `导入 ${preview.entries.length} 条`;
-            dom.confirmImportSavedBtn.disabled = !preview.entries.length;
+            renderImportPreview();
             dom.importSavedDialog.showModal();
         } catch (error) { feedback(error.message, true); }
         finally { dom.importSavedBtn.disabled = false; }
@@ -152,6 +168,7 @@ export function createSavedLibrary({ dom, savedQueries, openQuery, feedback, cha
     dom.cancelImportSavedBtn.addEventListener('click', () => dom.importSavedDialog.close());
     dom.importSavedDialog.addEventListener('close', () => {
         importText = null;
+        importPreview = null;
         dom.importSavedBtn.focus({ preventScroll: true });
     });
     dom.confirmImportSavedBtn.addEventListener('click', () => {

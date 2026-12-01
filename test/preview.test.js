@@ -55,7 +55,7 @@ test('preferences persist only validated settings and reset without changing his
     const storage = { getItem: key => values.get(key), setItem: (key, value) => values.set(key, value) };
     const history = new QueryHistory(storage);
     history.remember('木水');
-    const settings = { speed: 4, group: true, speechEnabled: true };
+    const settings = { speed: 4, group: true, speechEnabled: true, locale: 'auto' };
     savePreferences(storage, { ...settings, autoplay: true });
     assert.deepEqual(loadPreferences(storage), settings);
     savePreferences(storage, defaultPreferences);
@@ -370,18 +370,18 @@ test('worksheet optional labels are bounded plain text and never change shared q
 test('legacy playback preferences migrate to three speeds and ignore retired modes and display toggles',()=>{
     for(const speed of [1,2,3,4,5]){
         const storage={getItem:()=>JSON.stringify({mode:'follow',speed,group:true,speechEnabled:true,grid:false,outline:false})};
-        assert.deepEqual(loadPreferences(storage),{speed:Math.max(2,Math.min(4,speed)),group:true,speechEnabled:true});
+        assert.deepEqual(loadPreferences(storage),{speed:Math.max(2,Math.min(4,speed)),group:true,speechEnabled:true,locale:'auto'});
     }
 });
 
 
 test('new and reset preferences enable sound and continuous playback while explicit choices persist',()=>{
-    assert.deepEqual(loadPreferences(null),{speed:3,speechEnabled:true,group:true});
+    assert.deepEqual(loadPreferences(null),{speed:3,speechEnabled:true,group:true,locale:'auto'});
     const data=new Map();const storage={getItem:key=>data.get(key),setItem:(key,value)=>data.set(key,value)};
     savePreferences(storage,{speed:2,speechEnabled:false,group:false});
-    assert.deepEqual(loadPreferences(storage),{speed:2,speechEnabled:false,group:false});
+    assert.deepEqual(loadPreferences(storage),{speed:2,speechEnabled:false,group:false,locale:'auto'});
     savePreferences(storage,defaultPreferences);
-    assert.deepEqual(loadPreferences(storage),{speed:3,speechEnabled:true,group:true});
+    assert.deepEqual(loadPreferences(storage),{speed:3,speechEnabled:true,group:true,locale:'auto'});
 });
 
 test('stroke name display keeps availability and review status orthogonal', () => {

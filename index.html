@@ -4,37 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#f6f7f3">
-    <title>笔顺 · 汉字笔顺查询</title>
+    <title data-i18n="淇淇笔顺 · 汉字笔顺查询">淇淇笔顺 · 汉字笔顺查询</title>
     <link rel="icon" href="%BASE_URL%icon.png" type="image/png">
     <link rel="stylesheet" href="/src/web/style.css">
 </head>
 <body data-phase="search">
-    <header class="site-header"><a class="brand" href="%BASE_URL%"><span class="brand-mark" aria-hidden="true">永</span>笔顺</a><button id="openSearchBtn" class="query-trigger" type="button" aria-label="重新查询" aria-haspopup="dialog" aria-controls="searchDialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span id="currentQuery"></span></button><button id="menuBtn" class="menu-button" type="button" aria-label="打开菜单" title="菜单" aria-haspopup="dialog" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
+    <header class="site-header"><a class="brand" href="%BASE_URL%"><img class="brand-mark" src="%BASE_URL%icon.png" alt="" width="36" height="36" aria-hidden="true"><span data-i18n="淇淇笔顺">淇淇笔顺</span></a><button id="openSearchBtn" class="query-trigger" type="button" data-i18n-aria-label="重新查询" aria-label="重新查询" aria-haspopup="dialog" aria-controls="searchDialog" aria-expanded="false" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span id="currentQuery"></span></button><button id="menuBtn" class="menu-button" type="button" data-i18n-aria-label="打开菜单" data-i18n-title="菜单" aria-label="打开菜单" title="菜单" aria-haspopup="dialog" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 6H20M4 12H20M4 18H20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></header>
     <main class="workspace">
-        <h1 class="sr-only">汉字笔顺查询</h1>
-        <div id="searchHome"><section id="searchPanel" class="search-panel" aria-label="查字">
+        <h1 class="sr-only" data-i18n="汉字笔顺查询">汉字笔顺查询</h1>
+        <div id="searchHome"><section id="searchPanel" class="search-panel" data-i18n-aria-label="查字" aria-label="查字">
             <form id="searchForm">
-                <label class="sr-only" for="query">输入汉字或词语</label>
-                <div class="search-field"><input id="query" name="query" placeholder="输入汉字或词语" aria-describedby="inputHint" autocomplete="off" autofocus><button id="clearBtn" class="clear-button" type="button" aria-label="清空" title="清空" hidden>×</button><button class="primary" type="submit">查询 <span aria-hidden="true">↗</span></button></div>
-                <div id="historyRow" class="query-history" hidden><nav id="historyList" class="history-list" aria-label="查询历史"></nav><button id="clearHistoryBtn" type="button" aria-label="清空查询历史" title="清空查询历史">×</button></div>
-                <div class="input-footnote"><span id="inputHint">最多 20 字</span><button type="button" data-query="木水心">试试「木水心」</button></div>
+                <label class="sr-only" for="query" data-i18n="输入汉字或词语">输入汉字或词语</label>
+                <div class="search-field"><input id="query" name="query" data-i18n-placeholder="输入汉字或词语" placeholder="输入汉字或词语" aria-describedby="inputHint" autocomplete="off" autofocus><button id="clearBtn" class="clear-button" type="button" data-i18n-aria-label="清空" data-i18n-title="清空" aria-label="清空" title="清空" hidden>×</button><button class="primary" type="submit"><span data-i18n="查询">查询</span> <span aria-hidden="true">↗</span></button></div>
+                <div id="historyRow" class="query-history" hidden><nav id="historyList" class="history-list" data-i18n-aria-label="查询历史" aria-label="查询历史"></nav><button id="clearHistoryBtn" type="button" data-i18n-aria-label="清空查询历史" data-i18n-title="清空查询历史" aria-label="清空查询历史" title="清空查询历史">×</button></div>
+                <div class="input-footnote"><span id="inputHint" data-i18n="最多 20 字">最多 20 字</span><button type="button" data-query="木水心"><span data-i18n="试试">试试</span>「木水心」</button></div>
             </form>
             <p id="searchError" class="notice" role="alert" hidden></p>
         </section></div>
         <p id="queryNotice" class="notice query-notice" role="status" hidden></p>
 
-        <section id="lesson" class="lesson-panel" aria-label="单字笔顺" hidden>
-            <div id="basicInfo" class="canvas-information" role="group" aria-label="当前字的拼音与笔画数">
-                <span id="characterReadings" class="character-readings" title="cnchar 字典读音；多音字并列显示"></span><span id="characterStrokeCount" class="character-stroke-count"></span>
+        <section id="lesson" class="lesson-panel" data-i18n-aria-label="单字笔顺" aria-label="单字笔顺" hidden>
+            <div id="basicInfo" class="canvas-information" role="group" data-i18n-aria-label="当前字的拼音与笔画数" aria-label="当前字的拼音与笔画数">
+                <span id="characterReadings" class="character-readings" data-i18n-title="cnchar 字典读音；多音字并列显示" title="cnchar 字典读音；多音字并列显示"></span><span id="characterStrokeCount" class="character-stroke-count"></span>
             </div>
             <p id="readingFeedback" class="sr-only" role="status" aria-live="polite"></p>
             <p id="nativeAudioStarted" class="sr-only" role="status" aria-live="polite"></p>
             <p id="nativeAudioStopped" class="sr-only" role="status" aria-live="polite"></p>
             <div class="character-lane">
-                <nav id="previousCharacterList" class="character-queue previous-queue" aria-label="之前的字"></nav>
+                <nav id="previousCharacterList" class="character-queue previous-queue" data-i18n-aria-label="之前的字" aria-label="之前的字"></nav>
                 <div class="stage" id="stage">
                     <div class="writing-grid" id="writingGrid">
-                        <svg id="characterCanvas" viewBox="0 0 1024 1024" role="img" aria-label="汉字字形">
+                        <svg id="characterCanvas" viewBox="0 0 1024 1024" role="img" data-i18n-aria-label="汉字字形" aria-label="汉字字形">
                             <g class="grid-lines" aria-hidden="true"><path d="M512 0V1024M0 512H1024"/><path class="diagonals" d="M0 0L1024 1024M1024 0L0 1024"/></g>
                             <g id="characterInk" class="character-ink"><g id="outlinePaths" class="outline-paths" transform="translate(0, 900) scale(1,-1)"></g>
                             <g id="strokePaths" transform="translate(0, 900) scale(1,-1)"></g></g>
@@ -42,92 +42,93 @@
                         <div id="animationLayer" class="animation-layer" aria-hidden="true"></div>
                         <div id="practiceLayer" class="practice-layer" hidden></div>
                     </div>
-                    <div class="stage-message" id="stageMessage" hidden><h2 id="stageMessageTitle"></h2><p id="stageMessageText"></p><button id="retryBtn" type="button" class="secondary" hidden>重试</button></div>
+                    <div class="stage-message" id="stageMessage" hidden><h2 id="stageMessageTitle"></h2><p id="stageMessageText"></p><button id="retryBtn" type="button" class="secondary" data-i18n="重试" hidden>重试</button></div>
                 </div>
-                <nav id="characterList" class="character-queue" aria-label="接下来的字"></nav>
+                <nav id="characterList" class="character-queue" data-i18n-aria-label="接下来的字" aria-label="接下来的字"></nav>
             </div>
             <div class="playback-area">
-                <div class="character-position"><button id="previousCharBtn" type="button" aria-label="上一字" title="上一字">‹</button><span id="wordPosition"></span><button id="nextCharBtn" type="button" aria-label="下一字" title="下一字">›</button></div>
+                <div class="character-position"><button id="previousCharBtn" type="button" data-i18n-aria-label="上一字" data-i18n-title="上一字" aria-label="上一字" title="上一字">‹</button><span id="wordPosition"></span><button id="nextCharBtn" type="button" data-i18n-aria-label="下一字" data-i18n-title="下一字" aria-label="下一字" title="下一字">›</button></div>
                 <div id="demonstrationControls">
                 <div class="stroke-status"><span id="strokePosition"></span><strong id="strokeName"></strong></div>
-                <div class="transport" aria-label="播放控制"><button id="previousStrokeBtn" class="secondary" type="button">上一笔</button><button id="playBtn" class="primary play-button" type="button">播放</button><button id="nextStrokeBtn" class="secondary" type="button">下一笔</button></div>
+                <div class="transport" data-i18n-aria-label="播放控制" aria-label="播放控制"><button id="previousStrokeBtn" class="secondary" type="button" data-i18n="上一笔">上一笔</button><button id="playBtn" class="primary play-button" type="button" data-i18n="播放">播放</button><button id="nextStrokeBtn" class="secondary" type="button" data-i18n="下一笔">下一笔</button></div>
 
                 </div>
-                <button id="practiceBtn" type="button" class="practice-entry text-button">屏幕练习</button>
-                <section id="practicePanel" class="practice-panel" aria-label="屏幕练习" tabindex="-1" hidden>
-                    <div class="practice-options"><label for="practiceMode" class="sr-only">练习方式（切换后重写）</label><select id="practiceMode" aria-describedby="practiceModeHelp"><option value="trace">描红</option><option value="independent">背临</option></select><span id="practiceProgress"></span></div>
-                    <p id="practiceModeHelp" class="sr-only">描红：沿淡色字形书写。背临：隐藏范字，凭记忆书写。</p>
+                <button id="practiceBtn" type="button" class="practice-entry text-button" data-i18n="屏幕练习">屏幕练习</button>
+                <section id="practicePanel" class="practice-panel" data-i18n-aria-label="屏幕练习" aria-label="屏幕练习" tabindex="-1" hidden>
+                    <div class="practice-options"><label for="practiceMode" class="sr-only" data-i18n="练习方式（切换后重写）">练习方式（切换后重写）</label><select id="practiceMode" aria-describedby="practiceModeHelp"><option value="trace" data-i18n="描红">描红</option><option value="independent" data-i18n="背临">背临</option></select><span id="practiceProgress"></span></div>
+                    <p id="practiceModeHelp" class="sr-only" data-i18n="描红：沿淡色字形书写。背临：隐藏范字，凭记忆书写。">描红：沿淡色字形书写。背临：隐藏范字，凭记忆书写。</p>
                     <p id="practiceFeedback" role="status" aria-live="polite"></p>
-                    <div class="practice-actions"><button id="practiceHintBtn" type="button" class="secondary">提示下一笔</button><button id="practiceRestartBtn" type="button" class="secondary">重写</button></div>
-                    <div id="practiceContinueActions" class="practice-actions" hidden><button id="practiceNextBtn" type="button" class="primary">下一个字</button><button id="practiceSkipBtn" type="button" class="secondary" hidden>跳过这个字</button></div>
-                    <button id="practiceExitBtn" type="button" class="text-button">返回示范</button>
+                    <div class="practice-actions"><button id="practiceHintBtn" type="button" class="secondary" data-i18n="提示下一笔">提示下一笔</button><button id="practiceRestartBtn" type="button" class="secondary" data-i18n="重写">重写</button></div>
+                    <div id="practiceContinueActions" class="practice-actions" hidden><button id="practiceNextBtn" type="button" class="primary" data-i18n="下一个字">下一个字</button><button id="practiceSkipBtn" type="button" class="secondary" data-i18n="跳过这个字" hidden>跳过这个字</button></div>
+                    <button id="practiceExitBtn" type="button" class="text-button" data-i18n="返回示范">返回示范</button>
                 </section>
             </div>
         </section>
         <p id="status" class="sr-only" role="status" aria-live="polite"></p>
     </main>
-    <dialog id="searchDialog" class="search-dialog" aria-labelledby="searchTitle"><div class="search-dialog-header"><h2 id="searchTitle">查字</h2><button id="closeSearchBtn" type="button">取消</button></div></dialog>
+    <dialog id="searchDialog" class="search-dialog" aria-labelledby="searchTitle"><div class="search-dialog-header"><h2 id="searchTitle" data-i18n="查字">查字</h2><button id="closeSearchBtn" type="button" data-i18n="取消">取消</button></div></dialog>
     <dialog id="settings" class="settings-drawer" aria-labelledby="menuTitle">
-        <div class="drawer-header"><h2 id="menuTitle">菜单</h2><button id="closeMenuBtn" type="button" aria-label="关闭菜单">×</button></div>
+        <div class="drawer-header"><h2 id="menuTitle" data-i18n="菜单">菜单</h2><button id="closeMenuBtn" type="button" data-i18n-aria-label="关闭菜单" aria-label="关闭菜单">×</button></div>
         <div class="drawer-content">
-            <button id="openTextbookBtn" class="textbook-entry" type="button" aria-haspopup="dialog" aria-controls="textbookDialog" aria-expanded="false"><span>小学教材<small id="textbookCurrent" hidden></small></span><span class="textbook-entry-arrow" aria-hidden="true">›</span></button>
-            <details id="savedQueries" class="saved-queries"><summary>我的生字本 <span id="savedCount"></span></summary>
-                <div class="library-tools"><button id="manageSavedBtn" type="button" aria-pressed="false">管理</button><div id="libraryManagement" class="library-management" hidden><button id="exportSavedBtn" type="button">导出</button><button id="importSavedBtn" type="button">导入</button></div><input id="importSavedFile" type="file" accept=".json,application/json" hidden></div>
-                <nav id="savedList" aria-label="生字清单"></nav>
+            <button id="openTextbookBtn" class="textbook-entry" type="button" aria-haspopup="dialog" aria-controls="textbookDialog" aria-expanded="false"><span><span data-i18n="小学教材">小学教材</span><small id="textbookCurrent" hidden></small></span><span class="textbook-entry-arrow" aria-hidden="true">›</span></button>
+            <details id="savedQueries" class="saved-queries"><summary><span data-i18n="我的生字本">我的生字本</span> <span id="savedCount"></span></summary>
+                <div class="library-tools"><button id="manageSavedBtn" type="button" data-i18n="管理" aria-pressed="false">管理</button><div id="libraryManagement" class="library-management" hidden><button id="exportSavedBtn" type="button" data-i18n="导出">导出</button><button id="importSavedBtn" type="button" data-i18n="导入">导入</button></div><input id="importSavedFile" type="file" accept=".json,application/json" hidden></div>
+                <nav id="savedList" data-i18n-aria-label="生字清单" aria-label="生字清单"></nav>
             </details>
             <p id="savedFeedback" class="sr-only" role="status" aria-live="polite"></p>
-            <section id="lessonActions" class="drawer-section" aria-label="当前字" hidden><h3 id="lessonActionsHeading">当前字</h3>
+            <section id="lessonActions" class="drawer-section" data-i18n-aria-label="当前字" aria-label="当前字" hidden><h3 id="lessonActionsHeading" data-i18n="当前字">当前字</h3>
 
-                        <button id="restartBtn" type="button" class="text-button">重播这个字</button>
-                        <button id="saveBtn" type="button" class="text-button">收藏</button>
-                        <div class="save-actions"><button id="shareBtn" type="button" class="text-button">分享</button><button id="printQueryBtn" type="button" class="text-button">打印练习纸</button></div>
+                        <button id="restartBtn" type="button" class="text-button" data-i18n="重播这个字">重播这个字</button>
+                        <button id="saveBtn" type="button" class="text-button" data-i18n="收藏">收藏</button>
+                        <div class="save-actions"><button id="shareBtn" type="button" class="text-button" data-i18n="分享">分享</button><button id="printQueryBtn" type="button" class="text-button" data-i18n="打印练习纸">打印练习纸</button></div>
                         <p id="saveActionFeedback" class="sr-only" role="status" aria-live="polite"></p>
             </section>
-            <details class="drawer-section" id="playbackSettings" open><summary>播放设置</summary>
-                <label class="toggle-setting" for="speechToggle">声音<input id="speechToggle" type="checkbox"></label>
-                <label class="toggle-setting" for="groupMode">连续播放<input id="groupMode" type="checkbox"></label>
-                <label class="speed-setting" for="speedSlider">速度<select id="speedSlider"><option value="2">慢</option><option value="3" selected>正常</option><option value="4">快</option></select></label>
-                <button id="resetSettingsBtn" type="button" class="text-button">恢复默认设置</button>
+            <details class="drawer-section" id="playbackSettings" open><summary data-i18n="播放设置">播放设置</summary>
+                <label class="toggle-setting" for="speechToggle"><span data-i18n="声音">声音</span><input id="speechToggle" type="checkbox"></label>
+                <label class="toggle-setting" for="groupMode"><span data-i18n="连续播放">连续播放</span><input id="groupMode" type="checkbox"></label>
+                <label class="speed-setting" for="speedSlider"><span data-i18n="速度">速度</span><select id="speedSlider"><option value="2" data-i18n="慢">慢</option><option value="3" data-i18n="正常" selected>正常</option><option value="4" data-i18n="快">快</option></select></label>
+                <label class="speed-setting" for="localeSelect"><span data-i18n="界面语言">界面语言</span><select id="localeSelect"><option value="auto" data-i18n="跟随系统">跟随系统</option><option value="zh-Hans" data-i18n="简体中文">简体中文</option><option value="zh-Hant" data-i18n="繁體中文">繁體中文</option></select></label>
+                <button id="resetSettingsBtn" type="button" class="text-button" data-i18n="恢复默认设置">恢复默认设置</button>
             </details>
         </div>
     </dialog>
     <dialog id="textbookDialog" class="textbook-dialog" aria-labelledby="textbookTitle">
-        <div class="textbook-header"><h2 id="textbookTitle">小学教材</h2><button id="closeTextbookBtn" type="button">关闭</button></div>
-        <div class="textbook-bookline"><label class="sr-only" for="textbookBook">选择册次</label><select id="textbookBook"></select><p id="textbookEdition" class="textbook-edition">统编版</p></div>
-        <p id="textbookMessage" role="status" aria-live="polite"></p><button id="retryTextbookBtn" type="button" class="secondary" hidden>重试</button>
+        <div class="textbook-header"><h2 id="textbookTitle" data-i18n="小学教材">小学教材</h2><button id="closeTextbookBtn" type="button" data-i18n="关闭">关闭</button></div>
+        <div class="textbook-bookline"><label class="sr-only" for="textbookBook" data-i18n="选择册次">选择册次</label><select id="textbookBook"></select><p id="textbookEdition" class="textbook-edition" data-i18n="统编版">统编版</p></div>
+        <p id="textbookMessage" role="status" aria-live="polite"></p><button id="retryTextbookBtn" type="button" class="secondary" data-i18n="重试" hidden>重试</button>
         <div id="textbookBody" class="textbook-body" hidden>
-            <div class="textbook-directory"><label class="sr-only" for="textbookUnit">选择单元</label><select id="textbookUnit"></select><nav id="textbookLessons" aria-label="选择课文或语文园地"></nav></div>
-            <section class="textbook-preview" aria-labelledby="textbookTaskTitle"><h3 id="textbookTaskTitle"></h3><div class="textbook-modes" role="group" aria-label="教材内容类型"><button id="textbookWriteBtn" type="button" aria-pressed="true">会写</button><button id="textbookReadBtn" type="button" aria-pressed="false">会认</button><button id="textbookWordsBtn" type="button" aria-pressed="false">词语</button></div><div id="textbookCharacters" class="textbook-characters"></div></section>
+            <div class="textbook-directory"><label class="sr-only" for="textbookUnit" data-i18n="选择单元">选择单元</label><select id="textbookUnit"></select><nav id="textbookLessons" data-i18n-aria-label="选择课文或语文园地" aria-label="选择课文或语文园地"></nav></div>
+            <section class="textbook-preview" aria-labelledby="textbookTaskTitle"><h3 id="textbookTaskTitle"></h3><div class="textbook-modes" role="group" data-i18n-aria-label="教材内容类型" aria-label="教材内容类型"><button id="textbookWriteBtn" type="button" data-i18n="会写" aria-pressed="true">会写</button><button id="textbookReadBtn" type="button" data-i18n="会认" aria-pressed="false">会认</button><button id="textbookWordsBtn" type="button" data-i18n="词语" aria-pressed="false">词语</button></div><div id="textbookCharacters" class="textbook-characters"></div></section>
         </div>
-        <div class="textbook-footer"><button id="openTextbookTaskBtn" class="primary" type="button" disabled>打开本课</button></div>
+        <div class="textbook-footer"><button id="openTextbookTaskBtn" class="primary" type="button" data-i18n="打开本课" disabled>打开本课</button></div>
     </dialog>
     <dialog id="saveScopeDialog" class="library-dialog" aria-labelledby="saveScopeTitle">
-        <h2 id="saveScopeTitle">收藏</h2>
-        <div class="dialog-actions"><button id="closeSaveScopeBtn" type="button">取消</button><button id="saveCharacterBtn" type="button">当前字</button><button id="saveQueryBtn" type="button" class="primary">这组字</button></div>
+        <h2 id="saveScopeTitle" data-i18n="收藏">收藏</h2>
+        <div class="dialog-actions"><button id="closeSaveScopeBtn" type="button" data-i18n="取消">取消</button><button id="saveCharacterBtn" type="button" data-i18n="当前字">当前字</button><button id="saveQueryBtn" type="button" class="primary" data-i18n="这组字">这组字</button></div>
     </dialog>
     <dialog id="shareDialog" class="library-dialog" aria-labelledby="shareTitle">
-        <h2 id="shareTitle">分享汉字</h2>
-        <fieldset class="mode-options"><legend class="sr-only">分享范围</legend><label><input id="shareCharacter" name="shareScope" type="radio" checked>当前字</label><label id="shareGroupOption"><input id="shareGroup" name="shareScope" type="radio">这组字</label></fieldset>
-        <p id="shareContent"></p><label for="shareLink">分享链接</label><input id="shareLink" type="text" readonly>
+        <h2 id="shareTitle" data-i18n="分享汉字">分享汉字</h2>
+        <fieldset class="mode-options"><legend class="sr-only" data-i18n="分享范围">分享范围</legend><label><input id="shareCharacter" name="shareScope" type="radio" checked><span data-i18n="当前字">当前字</span></label><label id="shareGroupOption"><input id="shareGroup" name="shareScope" type="radio"><span data-i18n="这组字">这组字</span></label></fieldset>
+        <p id="shareContent"></p><label for="shareLink" data-i18n="分享链接">分享链接</label><input id="shareLink" type="text" readonly>
 
         <p id="shareFeedback" role="status" aria-live="polite"></p>
-        <div class="dialog-actions"><button id="closeShareBtn" type="button">关闭</button><button id="copyShareBtn" type="button" class="secondary">复制链接</button><button id="systemShareBtn" type="button" class="primary" hidden>分享</button></div>
+        <div class="dialog-actions"><button id="closeShareBtn" type="button" data-i18n="关闭">关闭</button><button id="copyShareBtn" type="button" class="secondary" data-i18n="复制链接">复制链接</button><button id="systemShareBtn" type="button" class="primary" data-i18n="分享" hidden>分享</button></div>
     </dialog>
     <dialog id="editSavedDialog" class="library-dialog" aria-labelledby="editSavedTitle">
         <form id="editSavedForm">
-            <h2 id="editSavedTitle">编辑生字清单</h2>
-            <label for="savedName">名称（选填）</label><input id="savedName" maxlength="80" autocomplete="off" placeholder="例如：今天的作业">
-            <label for="savedText">汉字（最多 20 字）</label><textarea id="savedText" rows="3" required></textarea>
+            <h2 id="editSavedTitle" data-i18n="编辑生字清单">编辑生字清单</h2>
+            <label for="savedName" data-i18n="名称（选填）">名称（选填）</label><input id="savedName" maxlength="80" autocomplete="off" data-i18n-placeholder="例如：今天的作业" placeholder="例如：今天的作业">
+            <label for="savedText" data-i18n="汉字（最多 20 字）">汉字（最多 20 字）</label><textarea id="savedText" rows="3" required></textarea>
             <p id="editSavedError" class="notice" role="alert" hidden></p>
-            <div class="dialog-actions"><button id="cancelEditSavedBtn" type="button">取消</button><button type="submit" class="primary">保存</button></div>
+            <div class="dialog-actions"><button id="cancelEditSavedBtn" type="button" data-i18n="取消">取消</button><button type="submit" class="primary" data-i18n="保存">保存</button></div>
         </form>
     </dialog>
     <dialog id="importSavedDialog" class="library-dialog" aria-labelledby="importSavedTitle">
-        <h2 id="importSavedTitle">导入生字清单</h2>
+        <h2 id="importSavedTitle" data-i18n="导入生字清单">导入生字清单</h2>
         <p id="importSavedSummary" role="status"></p><ul id="importSavedPreview"></ul>
-        <div class="dialog-actions"><button id="cancelImportSavedBtn" type="button">取消</button><button id="confirmImportSavedBtn" type="button" class="primary">导入</button></div>
+        <div class="dialog-actions"><button id="cancelImportSavedBtn" type="button" data-i18n="取消">取消</button><button id="confirmImportSavedBtn" type="button" class="primary" data-i18n="导入">导入</button></div>
     </dialog>
-    <footer class="site-footer"><span>本站字库</span></footer>
+    <footer class="site-footer"><span data-i18n="本站字库">本站字库</span></footer>
     <script type="module" src="/src/web/app.js"></script>
 </body>
 </html>

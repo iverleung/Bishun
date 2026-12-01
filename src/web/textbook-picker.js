@@ -1,9 +1,11 @@
 import { TextbookStore,textbookBooks,textbookSelection } from '../data/textbooks.js';
 import { createDrawer } from './drawer.js';
+import { t } from './i18n.js';
 
 const preferenceKey = 'bishun-textbook-last-v1';
-export function createTextbookPicker({dom,storage,onOpen,onChoose,store = new TextbookStore()}) {
+export function createTextbookPicker({dom,storage,onOpen,onChoose,store = new TextbookStore(),getLocale = () => 'zh-Hans'}) {
     let book = null, unit = null, task = null, mode = 'write', request = null, current = null, last = null;
+    const tr = text => t(text, getLocale());
     try { last = JSON.parse(storage?.getItem(preferenceKey) || 'null'); } catch { /* Optional browsing preference. */ }
     dom.textbookBook.replaceChildren(...textbookBooks.map(entry => {
         const option = document.createElement('option');option.value = entry.id;option.textContent = entry.title;return option;
@@ -11,9 +13,19 @@ export function createTextbookPicker({dom,storage,onOpen,onChoose,store = new Te
     const panel = createDrawer({ dialog:dom.textbookDialog,trigger:dom.openTextbookBtn,closeButton:dom.closeTextbookBtn,returnFocus:dom.menuBtn,
         onOpen() { onOpen(); void load(current?.bookId || last?.bookId || textbookBooks[0].id); }, onClose() { request?.abort(); request = null; } });
 
+    function localizedSelectionName(selection) {
+        if (!selection) return '';
+        const category = selection.mode === 'write' ? '会写' : selection.mode === 'read' ? '会认' : '词语';
+        const suffix = ` · ${category}`;
+        return selection.name.endsWith(suffix) ? `${selection.name.slice(0, -suffix.length)} · ${tr(category)}` : selection.name;
+    }
+    function setMessage(message) {
+        dom.textbookMessage.dataset.message = message;
+        dom.textbookMessage.textContent = tr(message);
+    }
     function setCurrent(selection) {
         current = selection;
-        dom.textbookCurrent.textContent = selection?.name || '';
+        dom.textbookCurrent.textContent = localizedSelectionName(selection);
         dom.textbookCurrent.hidden = !selection;
     }
     function selectTask(id, requestedMode = mode === 'words' ? 'words' : 'write') {
@@ -22,11 +34,13 @@ export function createTextbookPicker({dom,storage,onOpen,onChoose,store = new Te
         render();
     }
     function render() {
+        setMessage(dom.textbookMessage.dataset.message || '');
+        dom.textbookCurrent.textContent = localizedSelectionName(current);
         dom.textbookBody.hidden = !book;
         dom.openTextbookTaskBtn.disabled = !book || !task;
         dom.openTextbookTaskBtn.parentElement.hidden = !book || mode === 'words';
         if (!book) return;
-        dom.textbookEdition.textContent = book.edition;
+        dom.textbookEdition.textContent = tr(book.edition);
         if (dom.textbookUnit.dataset.book !== book.id) {
             dom.textbookUnit.replaceChildren(...book.units.map(item => {
                 const option = document.createElement('option');option.value = item.id;option.textContent = item.title;return option;
@@ -56,32 +70,32 @@ export function createTextbookPicker({dom,storage,onOpen,onChoose,store = new Te
             const character = document.createElement('strong');character.textContent = mode === 'words' ? entry.text : entry.character;
             button.append(character);
             if (entry.reading) {
-                const reading = document.createElement('span');reading.textContent = entry.reading;reading.title = '教材注音';
+                const reading = document.createElement('span');reading.textContent = entry.reading;reading.title = tr('教材注音');
                 button.append(reading);
             }
-            button.setAttribute('aria-label',mode === 'words' ? `打开词语${entry.text}，共 ${Array.from(entry.text).length} 个字` : `${entry.character}${entry.reading ? '，教材注音 '+entry.reading : ''}，打开第 ${index+1} 个字`);
+            button.setAttribute('aria-label',mode === 'words' ? `${tr('打开词语')}${entry.text}${tr('，共 ')}${Array.from(entry.text).length}${tr(' 个字')}` : `${entry.character}${entry.reading ? tr('，教材注音 ')+entry.reading : ''}${tr('，打开第 ')}${index+1}${tr(' 个字')}`);
             button.addEventListener('click',()=>choose(index));return button;
         }));
-        dom.openTextbookTaskBtn.textContent = `打开本课 · ${task[mode].length} 字`;
+        dom.openTextbookTaskBtn.textContent = `${tr('打开本课')} · ${task[mode].length} ${tr('字')}`;
     }
     async function load(id = dom.textbookBook.value) {
         const requested = textbookBooks.find(entry => entry.id === id) || textbookBooks[0];
         if (dom.textbookBook.value !== requested.id) dom.textbookBook.value = requested.id;
         request?.abort();const pending = new AbortController();request = pending;
         book = unit = task = null;render();
-        dom.textbookEdition.textContent = requested.edition;
-        dom.textbookMessage.textContent = '正在加载教材…';dom.retryTextbookBtn.hidden = true;
+        dom.textbookEdition.textContent = tr(requested.edition);
+        setMessage('正在加载教材…');dom.retryTextbookBtn.hidden = true;
         try {
             const loaded = await store.load(requested.id,{signal:pending.signal});
             if (request !== pending || pending.signal.aborted || !dom.textbookDialog.open) return;
             book = loaded;
             const preference = current?.bookId === loaded.id ? current : last?.bookId === loaded.id ? last : null;
             unit = book.units.find(item => item.id === preference?.unitId) || book.units[0];
-            dom.textbookMessage.textContent = '';
+            setMessage('');
             selectTask(preference?.taskId,['read','words'].includes(preference?.mode) ? preference.mode : 'write');
         } catch (error) {
             if (request !== pending || pending.signal.aborted || !dom.textbookDialog.open) return;
-            dom.textbookMessage.textContent = error.message;
+            setMessage(error.message);
             dom.retryTextbookBtn.hidden = false;
         }
     }
@@ -102,5 +116,5 @@ export function createTextbookPicker({dom,storage,onOpen,onChoose,store = new Te
     dom.textbookWordsBtn.addEventListener('click',()=>{mode='words';render();});
     dom.openTextbookTaskBtn.addEventListener('click',()=>choose());
     dom.retryTextbookBtn.addEventListener('click',()=>void load());
-    return { setCurrent, getCurrent:()=>current };
+    return { setCurrent, getCurrent:()=>current, render };
 }

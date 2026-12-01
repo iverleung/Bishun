@@ -5,8 +5,16 @@ import { characterReadings } from './character-info.js';
 import { readWorksheetTitle } from './print-context.js';
 import { worksheetLayout, paginateCharacters } from './print-layout.js';
 import { resourceUrl } from '../data/resource-url.js';
+import { loadPreferences } from './preferences.js';
+import { applyStaticTranslations, resolveLocale, t } from './i18n.js';
 
 const dom = Object.fromEntries(Array.from(document.querySelectorAll('[id]'), el => [el.id, el]));
+let storage = null;
+try { storage = window.localStorage; } catch { /* Restricted storage uses the system locale. */ }
+const preferences = loadPreferences(storage);
+const locale = resolveLocale(preferences.locale);
+const tr = text => t(text, locale);
+applyStaticTranslations(document, locale);
 const store = new CharacterStore();
 const svgNamespace = 'http://www.w3.org/2000/svg';
 let characters = [];
@@ -37,15 +45,23 @@ function createCell(record, ink) {
     return svg;
 }
 
+function localizedWorksheetTitle(title) {
+    for (const category of ['会写', '会认', '词语']) {
+        const suffix = ` · ${category}`;
+        if (title.endsWith(suffix)) return `${title.slice(0, -suffix.length)} · ${tr(category)}`;
+    }
+    return title;
+}
+
 function createPage(number, total) {
     const page = document.createElement('section');
     page.className = 'print-page';
     const heading = document.createElement('h2');
-    heading.textContent = worksheetTitle || '生字练习';
+    heading.textContent = localizedWorksheetTitle(worksheetTitle) || tr('生字练习');
     const content = document.createElement('div');
     content.className = 'page-content';
     const footer = document.createElement('footer');
-    footer.textContent = `笔顺 · 字形 © 1999 Arphic Technology · 许可见附页　${number} / ${total}`;
+    footer.textContent = `${tr('淇淇笔顺 · 字形 © 1999 Arphic Technology · 许可见附页')}　${number} / ${total}`;
     page.append(heading, content, footer);
     return { page, content };
 }
@@ -57,14 +73,14 @@ function render() {
     const blocks = valid.map(char => {
         const block = document.createElement('div');
         block.className = 'character-practice';
-        block.setAttribute('aria-label', `${char}，范字、描红及空白练习`);
+        block.setAttribute('aria-label', `${char}${tr('，范字、描红及空白练习')}`);
         block.style.setProperty('--cell-size', `${layout.size}mm`);
         block.style.gridTemplateColumns = `repeat(${layout.columns}, ${layout.size}mm)`;
         if (dom.showPinyin.checked) {
             const reading = document.createElement('div');
             reading.className = 'practice-pinyin';
-            reading.textContent = characterReadings(char).join(' / ') || '暂缺';
-            reading.setAttribute('aria-label',`${char}，字典读音候选：${reading.textContent}`);
+            reading.textContent = characterReadings(char).join(' / ') || tr('暂缺');
+            reading.setAttribute('aria-label',`${char}${tr('，字典读音候选：')}${reading.textContent}`);
             block.append(reading);
         }
         for (let cell = 0; cell < layout.columns * layout.rows; cell++) {
@@ -92,14 +108,14 @@ function render() {
     if (license && pages.length) {
         const { page, content } = createPage(pages.length + 1, pages.length + 1);
         page.classList.add('license-page');
-        page.querySelector('h2').textContent = '字形来源与许可';
+        page.querySelector('h2').textContent = tr('字形来源与许可');
         const notice = document.createElement('p');
         notice.className = 'source-notice';
-        notice.textContent = `来源：hanzi-writer-data@2.0.1 / Make Me a Hanzi。生成日期：${new Date().toISOString().slice(0, 10)}。字形转换为 SVG 范字与描红排版，原笔画路径未修改；许可及源数据：${new URL(resourceUrl(characterBase + '/'), location.href).href}`;
+        notice.textContent = `${tr('来源：')}hanzi-writer-data@2.0.1 / Make Me a Hanzi。${tr('生成日期：')}${new Date().toISOString().slice(0, 10)}。${tr('字形转换为 SVG 范字与描红排版，原笔画路径未修改；许可及源数据：')}${new URL(resourceUrl(characterBase + '/'), location.href).href}`;
         const text = document.createElement('div');
         text.className = 'license-text';
         text.textContent = license;
-        if (dom.showPinyin.checked) notice.textContent += ' 拼音：cnchar 3.2.6 字典全部候选，非教材原注音或语境选读。';
+        if (dom.showPinyin.checked) notice.textContent += tr(' 拼音：cnchar 3.2.6 字典全部候选，非教材原注音或语境选读。');
         content.append(notice, text);
         nodes.push(page);
     }
@@ -115,7 +131,7 @@ async function load() {
     const current = ++revision;
     failures = new Map();
     records = new Map();
-    dom.printStatus.textContent = '准备练习纸…';
+    dom.printStatus.textContent = tr('准备练习纸…');
     dom.printErrors.replaceChildren();
     dom.retryPrintBtn.hidden = true;
     dom.removePrintErrorsBtn.hidden = true;
@@ -128,7 +144,7 @@ async function load() {
     } catch {
         if (current !== revision) return;
         license = '';
-        dom.printStatus.textContent = '许可文件加载失败，请重试';
+        dom.printStatus.textContent = tr('许可文件加载失败，请重试');
         task = null;
         dom.retryPrintBtn.hidden = false;
         render();
@@ -151,13 +167,13 @@ async function load() {
     task = null;
     dom.printErrors.replaceChildren(...Array.from(failures, ([char, reason]) => {
         const item = document.createElement('li');
-        item.textContent = `${char}：${reason}`;
+        item.textContent = `${char}：${tr(reason)}`;
         return item;
     }));
-    dom.printStatus.textContent = failures.size ? '请重试或移除问题字后打印' : `${characters.length} 字 · A4 纵向`;
+    dom.printStatus.textContent = failures.size ? tr('请重试或移除问题字后打印') : `${characters.length} ${tr('字')} · A4 ${tr('纵向')}`;
     dom.retryPrintBtn.hidden = !failures.size;
     dom.removePrintErrorsBtn.hidden = !failures.size;
-    dom.removePrintErrorsBtn.textContent = `移除问题字（${characters.filter(char => failures.has(char)).length} 字）`;
+    dom.removePrintErrorsBtn.textContent = `${tr('移除问题字')}（${characters.filter(char => failures.has(char)).length} ${tr('字')}）`;
     render();
 }
 
@@ -174,7 +190,7 @@ dom.removePrintErrorsBtn.addEventListener('click', () => {
     dom.printErrors.replaceChildren();
     dom.removePrintErrorsBtn.hidden = true;
     dom.retryPrintBtn.hidden = true;
-    dom.printStatus.textContent = characters.length ? `${characters.length} 字 · A4 纵向` : '没有可打印的字，请返回查字';
+    dom.printStatus.textContent = characters.length ? `${characters.length} ${tr('字')} · A4 ${tr('纵向')}` : tr('没有可打印的字，请返回查字');
     render();
 });
 dom.printBtn.addEventListener('click', () => { if (!dom.printBtn.disabled) window.print(); });
@@ -191,7 +207,7 @@ function restorePrintQuery() {
     characters = [...allCharacters];
     dom.printScope.value = 'group';
     dom.printScope.disabled = characters.length < 2;
-    dom.printCurrentOption.textContent = `当前字${characters.length ? `（${characters[selectedIndex]}）` : ''}`;
+    dom.printCurrentOption.textContent = `${tr('当前字')}${characters.length ? `（${characters[selectedIndex]}）` : ''}`;
     records.clear();
     failures.clear();
     dom.printErrors.replaceChildren();
@@ -202,7 +218,7 @@ function restorePrintQuery() {
         void load();
     } else {
         dom.backLink.href = resourceUrl('');
-        dom.printStatus.textContent = '请从查字页面选择要打印的汉字';
+        dom.printStatus.textContent = tr('请从查字页面选择要打印的汉字');
         render();
     }
 }

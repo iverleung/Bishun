@@ -1,10 +1,11 @@
 const storageKey = 'bishun-web-preferences-v1';
-export const defaultPreferences = Object.freeze({ speed: 3, speechEnabled: true, group: true });
+export const defaultPreferences = Object.freeze({ speed: 3, speechEnabled: true, group: true, locale: 'auto' });
 
 function validate(value) {
     const result = { ...defaultPreferences };
     if (!value || typeof value !== 'object') return result;
     if (Number.isInteger(value.speed) && value.speed >= 1 && value.speed <= 5) result.speed = Math.max(2,Math.min(4,value.speed));
+    if (['auto', 'zh-Hans', 'zh-Hant'].includes(value.locale)) result.locale = value.locale;
     for (const key of ['speechEnabled', 'group']) {
         if (typeof value[key] === 'boolean') result[key] = value[key];
     }
