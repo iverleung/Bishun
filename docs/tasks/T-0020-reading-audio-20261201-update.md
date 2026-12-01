@@ -1,19 +1,19 @@
 ---
-id: T-0018
+id: T-0020
 title: 导入 2026-12-01 导出中的 117 段变更拼音录音
 status: done
 owner: "Claude Code"
 reviewer: ""
 depends: []
 scope:
-  - docs/tasks/T-0018-reading-audio-20261201-update.md
+  - docs/tasks/T-0020-reading-audio-20261201-update.md
   - tools/update-user-reading-audio-20261201.mjs
   - tools/check-user-audio.mjs
   - resources/reading-audio-v2-catalog.json
   - public/audio/readings/v2/
   - README.md
   - docs/用户自录音v2整合.md
-  - docs/handoffs/20261201-claude-T-0018.md
+  - docs/handoffs/20261201-claude-T-0020.md
   - test/reading.test.js
   - docs/读音资源覆盖检查-2026-11-11.json
 ---
@@ -28,7 +28,7 @@ scope:
 - 117 段包含旧版 17 个近静音排除项中重录的 8 段；只有平均音量高于 -55 dB 且解码、时长检查通过才纳入。
 - 更新正式 catalog、公开 manifest、来源说明及当前覆盖统计；重新构建并同步原生加密音频。
 - 全部新成品继续标记 `pending-listening`，不把抽样试听扩大为全量审核。
-- 不修改笔画录音、原始导出或其他既有未提交内容；不提交 Git。
+- 不修改笔画录音、原始导出或其他既有未提交内容；实施阶段未提交 Git，2026-12-02 用户另行授权整理提交并推送。
 
 ## 验收标准
 
