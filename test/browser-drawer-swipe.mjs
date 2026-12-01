@@ -93,6 +93,19 @@ try {
     assert.equal(await evaluate("document.querySelector('#wordPosition').textContent"), '2 / 3');
     checks.push(`native touch gestures navigate left/right by index, retain duplicate characters, do not wrap at edge; small ${nativeTouch ? 'touch' : 'mouse'} drags do not switch`);
 
+    const tapPoint = await evaluate("(() => { const r = document.querySelector('#stage').getBoundingClientRect(); return { x:r.left + r.width / 2, y:r.top + r.height / 2 }; })()");
+    await evaluate(`window.doubleTapPrevented = []; document.querySelector('#stage').addEventListener('touchstart', event => window.doubleTapPrevented.push(event.defaultPrevented));`);
+    for (let i = 0; i < 2; i++) {
+        const pending = [
+            command('Input.dispatchTouchEvent', { type:'touchStart', touchPoints:[{...tapPoint,id:1}] }),
+            command('Input.dispatchTouchEvent', { type:'touchEnd', touchPoints:[] })
+        ];
+        await Promise.all(pending);
+        await new Promise(resolve => setTimeout(resolve, 80));
+    }
+    assert.deepEqual(await evaluate('window.doubleTapPrevented'), [false, true]);
+    checks.push('second tap in a double tap is default-prevented by the zoom guard');
+
     await command('Emulation.setDeviceMetricsOverride', { width:390,height:600,deviceScaleFactor:1,mobile:true });
     await evaluate('window.scrollTo(0,0)');
     const y = await evaluate('scrollY');
@@ -109,7 +122,8 @@ try {
     }
     await wait(`scrollY > ${y}`);
     assert.equal(await evaluate("document.querySelector('#wordPosition').textContent"), '2 / 3');
-    assert.equal(await evaluate("getComputedStyle(document.querySelector('#stage')).touchAction"), 'pan-y pinch-zoom');
+    assert.equal(await evaluate("getComputedStyle(document.querySelector('#stage')).touchAction"), 'pan-y');
+    assert.equal(await evaluate("getComputedStyle(document.body).touchAction"), 'manipulation');
     checks.push(nativeScroll ? 'native vertical touch scrolling completed without switching' : 'vertical mouse drag ignored, wheel scroll works, pan-y preserved; native touch scrolling not requested in this run');
 
     await click('#menuBtn');

@@ -1,6 +1,6 @@
 {
   "appId": "com.forceorigin.bishun",
-  "appName": "笔顺",
+  "appName": "淇淇笔顺",
   "webDir": "dist-app",
   "server": {
     "androidScheme": "https",

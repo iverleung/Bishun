@@ -69,7 +69,7 @@ try {
 
     await command('Page.setDownloadBehavior', { behavior: 'allow', downloadPath: temp });
     await click('#exportSavedBtn');
-    const download = path.join(temp, '笔顺-生字本.json');
+    const download = path.join(temp, '淇淇笔顺-生字本.json');
     let exported;
     for (let attempt = 0; attempt < 50; attempt++) {
         try { exported = JSON.parse(await fs.readFile(download, 'utf8')); break; } catch { await new Promise(resolve => setTimeout(resolve, 50)); }
