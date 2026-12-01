@@ -1,0 +1,144 @@
+{
+  "glyphSha256": "a4c3cd673757af0e20cc059e9a1f6782dd7add5ec919b4559ca165e656a1476e",
+  "strokeCount": 15,
+  "strokeNames": [
+    "竖",
+    "横",
+    "横钩",
+    "撇",
+    "横",
+    "竖弯钩",
+    "竖",
+    "横折",
+    "横",
+    "竖",
+    "横",
+    "点",
+    "卧钩",
+    "点",
+    "点"
+  ],
+  "strokeNameStatus": "complete",
+  "strokeNameMeta": [
+    {
+      "index": 0,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 1,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 2,
+      "raw": "横撇|横钩",
+      "normalized": "横钩",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 3,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 4,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 5,
+      "raw": "竖弯钩",
+      "normalized": "竖弯钩",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 6,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 7,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 8,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 9,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 10,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 11,
+      "raw": "点2",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 12,
+      "raw": "斜钩|卧钩",
+      "normalized": "卧钩",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 13,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 14,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0018-cnchar-trad-3.2.6-medians-review"
+    }
+  ]
+}

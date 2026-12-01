@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { characterReadingCandidates, fallbackReadingCandidates } from '../src/web/character-info.js';
 import { validateReadingCatalog } from '../tools/character-capabilities/check-readings.mjs';
 
-test('readings fallback upgrades to v1.6.0 while retaining every existing character', () => {
+test('readings fallback upgrades to v1.7.0 while retaining every existing character', () => {
     const { catalog, count } = validateReadingCatalog();
-    assert.equal(count, 844);
+    assert.equal(count, 900);
     assert.equal(catalog.schemaVersion, 1);
-    assert.equal(catalog.version, '1.6.0');
+    assert.equal(catalog.version, '1.7.0');
     assert.equal(catalog.source, 'canonical-example');
     assert.equal(catalog.review, 'provisional');
     assert.equal(catalog.entries['膽'], 'dǎn');
@@ -152,6 +152,39 @@ test('T-0017 resolves exactly the 42 previously unresolved batch 5 readings with
         assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
     }
     for (const character of Array.from('講緊黃絕項紀舉殺訴細願錢網熱屬職樂剛獨彈錯試腦預陽繼傷險陸習勞環負樹層漢靜靈協勝階審堅媽劉讀壓銀買懷執亂幫歲優鐵稅陣腳頓')) {
+        assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
+    }
+});
+
+test('T-0018 resolves exactly the 56 previously unresolved batch 6 readings with complete common polyphones', () => {
+    const { catalog } = validateReadingCatalog();
+    const additions = {
+        '戶': ['hù'], '評': ['píng'], '寶': ['bǎo'], '釋': ['shì'],
+        '顧': ['gù'], '貨': ['huò'], '歐': ['ōu'], '聞': ['wén'],
+        '麗': ['lì', 'lí'], '監': ['jiān', 'jiàn'], '臨': ['lín'],
+        '艦': ['jiàn'], '灣': ['wān'], '減': ['jiǎn'], '測': ['cè'],
+        '劍': ['jiàn'], '漸': ['jiàn', 'jiān'], '貴': ['guì'],
+        '槍': ['qiāng'], '樓': ['lóu'], '縣': ['xiàn', 'xuán'],
+        '畫': ['huà'], '謝': ['xiè'], '魯': ['lǔ'], '慮': ['lǜ'],
+        '銷': ['xiāo'], '鐘': ['zhōng'], '詩': ['shī'], '趕': ['gǎn'],
+        '劇': ['jù'], '錄': ['lù'], '鄉': ['xiāng'], '歸': ['guī'],
+        '飯': ['fàn'], '額': ['é'], '輸': ['shū'], '搖': ['yáo'],
+        '脫': ['tuō'], '謂': ['wèi'], '療': ['liáo'],
+        '澤': ['zé', 'shì'], '鮮': ['xiān', 'xiǎn'], '詞': ['cí'],
+        '聖': ['shèng'], '宮': ['gōng'], '陰': ['yīn'], '園': ['yuán'],
+        '孫': ['sūn', 'xùn'], '鎮': ['zhèn'], '練': ['liàn'],
+        '礎': ['chǔ'], '紙': ['zhǐ'], '諸': ['zhū'], '訓': ['xùn'],
+        '絲': ['sī'], '戲': ['xì', 'hū'],
+    };
+    assert.equal(Object.keys(additions).length, 56);
+    assert.equal(Object.values(additions).flat().length, 64);
+    for (const [character, readings] of Object.entries(additions)) {
+        const stored = catalog.entries[character];
+        assert.deepEqual(Array.isArray(stored) ? stored : [stored], readings, character);
+        assert.equal(catalog.entrySources[character], 'moe-2021', character);
+        assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
+    }
+    for (const character of Array.from('島戶評寶釋顧貨歐聞壞討麗監臨艦雜灣減測敗劍漸貴槍樓縣畫遺謝魯慮銷鐘詩趕劇損錄鄉歸飯額順輸搖脫補謂療澤滅鮮詞聖擇尋廠奧載宮陰園謀孫頂鎮練爺館礎寧紙諸訓絲戲')) {
         assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
     }
 });

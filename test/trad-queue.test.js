@@ -88,8 +88,8 @@ test('generated queue removes all T-0015 batch 3 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 100);
-    assert.equal(queue.summary.missingStrokeSlots, 1491);
+    assert.equal(queue.summary.queued, 24);
+    assert.equal(queue.summary.missingStrokeSlots, 398);
 });
 
 test('generated queue removes all T-0016 batch 4 characters with complete baseline names and resolved readings', () => {
@@ -102,8 +102,8 @@ test('generated queue removes all T-0016 batch 4 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 100);
-    assert.equal(queue.summary.missingStrokeSlots, 1491);
+    assert.equal(queue.summary.queued, 24);
+    assert.equal(queue.summary.missingStrokeSlots, 398);
 });
 
 test('generated queue removes all T-0017 batch 5 characters with complete baseline names and resolved readings', () => {
@@ -116,8 +116,27 @@ test('generated queue removes all T-0017 batch 5 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 100);
-    assert.equal(queue.summary.missingStrokeSlots, 1491);
+    assert.equal(queue.summary.queued, 24);
+    assert.equal(queue.summary.missingStrokeSlots, 398);
+});
+
+test('generated queue removes all T-0018 batch 6 characters and retains only the 24 count mismatches', () => {
+    const baseline = readBaseline();
+    const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
+    const queued = new Set(queue.queue.map(item => item.character));
+    const batch = Array.from('島戶評寶釋顧貨歐聞壞討麗監臨艦雜灣減測敗劍漸貴槍樓縣畫遺謝魯慮銷鐘詩趕劇損錄鄉歸飯額順輸搖脫補謂療澤滅鮮詞聖擇尋廠奧載宮陰園謀孫頂鎮練爺館礎寧紙諸訓絲戲');
+    assert.equal(batch.length, 76);
+    for (const character of batch) {
+        assert.equal(baseline.characters[character].strokeAvailability, 'complete', character);
+        assert.ok(baseline.characters[character].strokeDetails.every(detail => detail.name && detail.review === 'provisional'), character);
+        assert.equal(baseline.characters[character].readingState, 'resolved', character);
+        assert.equal(queued.has(character), false, `${character} 不应继续入队`);
+    }
+    assert.equal(queue.summary.queued, 24);
+    assert.equal(queue.summary.unresolved, 24);
+    assert.equal(queue.summary.partial, 0);
+    assert.equal(queue.summary.missingStrokeSlots, 398);
+    assert.deepEqual(Array.from(queued), Array.from('為過務權萬觀臺華歷護蘇蘭驚藥歡獲養藝塊夢舊葉諾莊'));
 });
 
 test('generated queue removes all T-0014 batch 2 characters with complete baseline names and resolved readings', () => {

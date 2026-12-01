@@ -28,7 +28,7 @@ test('matching source and dist packages pass while missing native directories ar
     const result = checkCapabilityPackages({ rootDirectory: root });
     assert.deepEqual(result.failures, []);
     assert.equal(result.checked.length, 1);
-    assert.equal(result.checked[0].files, 204);
+    assert.equal(result.checked[0].files, 280);
     assert.equal(result.missingNative.length, 2);
     assert.ok(checkCapabilityPackages({ rootDirectory: root, requireNative: true }).failures.some(message => message.includes('目录不存在')));
 });
