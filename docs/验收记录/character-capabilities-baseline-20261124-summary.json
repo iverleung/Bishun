@@ -15,25 +15,25 @@
     "characters": 9574,
     "nameCountMismatch": 4,
     "strokeNames": {
-      "complete": 5707,
+      "complete": 5767,
       "partial": 1245,
-      "unresolved": 2622
+      "unresolved": 2562
     },
     "readings": {
-      "resolved": 7615,
-      "unresolved": 1959,
-      "single": 6660,
-      "multiple": 955,
-      "none": 1959
+      "resolved": 7657,
+      "unresolved": 1917,
+      "single": 6692,
+      "multiple": 965,
+      "none": 1917
     },
     "audio": {
-      "readingCharactersWithAudio": 7545,
-      "strokeCharactersWithAudio": 6952
+      "readingCharactersWithAudio": 7605,
+      "strokeCharactersWithAudio": 7012
     },
     "details": {
       "strokeSlots": 112617,
-      "knownStrokeSlots": 73041,
-      "readingCandidates": 8734
+      "knownStrokeSlots": 73891,
+      "readingCandidates": 8788
     }
   },
   "nameCountMismatch": [

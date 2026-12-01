@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { characterReadingCandidates, fallbackReadingCandidates } from '../src/web/character-info.js';
 import { validateReadingCatalog } from '../tools/character-capabilities/check-readings.mjs';
 
-test('readings fallback upgrades to v1.5.0 while retaining every existing character', () => {
+test('readings fallback upgrades to v1.6.0 while retaining every existing character', () => {
     const { catalog, count } = validateReadingCatalog();
-    assert.equal(count, 802);
+    assert.equal(count, 844);
     assert.equal(catalog.schemaVersion, 1);
-    assert.equal(catalog.version, '1.5.0');
+    assert.equal(catalog.version, '1.6.0');
     assert.equal(catalog.source, 'canonical-example');
     assert.equal(catalog.review, 'provisional');
     assert.equal(catalog.entries['膽'], 'dǎn');
@@ -124,6 +124,34 @@ test('T-0016 resolves exactly the 38 previously unresolved batch 4 readings with
         assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
     }
     for (const character of Array.from('親議證轉準遠單羅擊連調團價黨級離請際復線滿視須寫稱醫專費盡較僅選紅響雖參眾構節維劃敵陳態興驗責營夠續')) {
+        assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
+    }
+});
+
+test('T-0017 resolves exactly the 42 previously unresolved batch 5 readings with complete common polyphones', () => {
+    const { catalog } = validateReadingCatalog();
+    const additions = {
+        '講': ['jiǎng'], '緊': ['jǐn'], '黃': ['huáng'], '絕': ['jué'],
+        '項': ['xiàng'], '紀': ['jì', 'jǐ'], '舉': ['jǔ'], '訴': ['sù'],
+        '細': ['xì'], '願': ['yuàn'], '錢': ['qián'], '屬': ['shǔ', 'zhǔ'],
+        '職': ['zhí'], '樂': ['lè', 'yuè', 'yào', 'lào'], '獨': ['dú'],
+        '彈': ['dàn', 'tán'], '錯': ['cuò'], '試': ['shì'], '預': ['yù'],
+        '陽': ['yáng'], '繼': ['jì'], '險': ['xiǎn'], '陸': ['lù', 'liù'],
+        '習': ['xí'], '勞': ['láo', 'lào'], '環': ['huán'], '負': ['fù'],
+        '樹': ['shù'], '漢': ['hàn'], '靜': ['jìng'], '靈': ['líng'],
+        '階': ['jiē'], '審': ['shěn'], '堅': ['jiān'], '讀': ['dú', 'dòu'],
+        '壓': ['yā', 'yà'], '銀': ['yín'], '執': ['zhí'], '鐵': ['tiě'],
+        '陣': ['zhèn'], '腳': ['jiǎo', 'jué'], '頓': ['dùn', 'dú'],
+    };
+    assert.equal(Object.keys(additions).length, 42);
+    assert.equal(Object.values(additions).flat().length, 54);
+    for (const [character, readings] of Object.entries(additions)) {
+        const stored = catalog.entries[character];
+        assert.deepEqual(Array.isArray(stored) ? stored : [stored], readings, character);
+        assert.equal(catalog.entrySources[character], 'moe-2021', character);
+        assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
+    }
+    for (const character of Array.from('講緊黃絕項紀舉殺訴細願錢網熱屬職樂剛獨彈錯試腦預陽繼傷險陸習勞環負樹層漢靜靈協勝階審堅媽劉讀壓銀買懷執亂幫歲優鐵稅陣腳頓')) {
         assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
     }
 });

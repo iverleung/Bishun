@@ -88,8 +88,8 @@ test('generated queue removes all T-0015 batch 3 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 160);
-    assert.equal(queue.summary.missingStrokeSlots, 2341);
+    assert.equal(queue.summary.queued, 100);
+    assert.equal(queue.summary.missingStrokeSlots, 1491);
 });
 
 test('generated queue removes all T-0016 batch 4 characters with complete baseline names and resolved readings', () => {
@@ -102,8 +102,22 @@ test('generated queue removes all T-0016 batch 4 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 160);
-    assert.equal(queue.summary.missingStrokeSlots, 2341);
+    assert.equal(queue.summary.queued, 100);
+    assert.equal(queue.summary.missingStrokeSlots, 1491);
+});
+
+test('generated queue removes all T-0017 batch 5 characters with complete baseline names and resolved readings', () => {
+    const baseline = readBaseline();
+    const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
+    const queued = new Set(queue.queue.map(item => item.character));
+    for (const character of Array.from('講緊黃絕項紀舉殺訴細願錢網熱屬職樂剛獨彈錯試腦預陽繼傷險陸習勞環負樹層漢靜靈協勝階審堅媽劉讀壓銀買懷執亂幫歲優鐵稅陣腳頓')) {
+        assert.equal(baseline.characters[character].strokeAvailability, 'complete', character);
+        assert.ok(baseline.characters[character].strokeDetails.every(detail => detail.name && detail.review === 'provisional'), character);
+        assert.equal(baseline.characters[character].readingState, 'resolved', character);
+        assert.equal(queued.has(character), false, `${character} 不应继续入队`);
+    }
+    assert.equal(queue.summary.queued, 100);
+    assert.equal(queue.summary.missingStrokeSlots, 1491);
 });
 
 test('generated queue removes all T-0014 batch 2 characters with complete baseline names and resolved readings', () => {
