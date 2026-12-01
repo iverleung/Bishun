@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.7.0",
+  "version": "1.8.0",
   "glyph": {
     "version": "2.0.1",
     "resourceSetSha256": "e6e8b67a4937133e114c72a658e20a12a132739e6ebfcc124a5e8e9d3adad041"
@@ -33,6 +33,13 @@
       "status": "provisional",
       "license": "project-internal",
       "source": "台湾标准 18 画龟部字形；按 public/characters/2.0.1/龜.json 的 18 个 medians 逐位派生，未直接采用 cnchar-trad 的 16 画候选"
+    },
+    {
+      "id": "tw-moe-medians-derived",
+      "version": "T-0019-tw-moe-2021-medians",
+      "status": "provisional",
+      "license": "project-internal",
+      "source": "台湾／传统字形标准笔顺口径；以 public/characters/2.0.1 当前 medians 逐笔派生，cnchar-trad@3.2.6 仅作差异对照，未逐位复用不同笔数候选"
     }
   ],
   "characters": {
@@ -1709,6 +1716,150 @@
       "strokeCount": 17,
       "glyphSha256": "6b795033c1021e767de5e520f4fa13cffb479bd38a1782cb841242fb395b7b4d",
       "dataset": "cnchar-trad-order"
+    },
+    "為": {
+      "file": "characters/70ba.json",
+      "strokeCount": 12,
+      "glyphSha256": "180b22729ce4523876e65b168a3e3388d8574a5e4780eb09e0945afd127604cd",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "過": {
+      "file": "characters/904e.json",
+      "strokeCount": 12,
+      "glyphSha256": "2c2655736e06bb953d544b94a28b1f40fdb7349fbe73a14daa24094fd16ff1b0",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "務": {
+      "file": "characters/52d9.json",
+      "strokeCount": 11,
+      "glyphSha256": "10602b9428b560ee6d96b2374fa1fc50501a2ff78096e67db463af06f2bbf635",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "權": {
+      "file": "characters/6b0a.json",
+      "strokeCount": 22,
+      "glyphSha256": "589ad0a57eecb65d089b702d62e475e1c66d9e0c8c39f9ff2143e69328587f57",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "萬": {
+      "file": "characters/842c.json",
+      "strokeCount": 13,
+      "glyphSha256": "921fc98db22809f6f0416da210693a87d038b592daa8ce1ac0ea2cd400d46218",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "觀": {
+      "file": "characters/89c0.json",
+      "strokeCount": 25,
+      "glyphSha256": "fb65cdff94ce3b4243f5afaf8f35e2fc7d3e3f1b5a14452ffa661f0b9ba3d65c",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "臺": {
+      "file": "characters/81fa.json",
+      "strokeCount": 14,
+      "glyphSha256": "b062b900191cb26461f33fb3257fb592a327f8d9012a3025df3a3c181a6f9617",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "華": {
+      "file": "characters/83ef.json",
+      "strokeCount": 11,
+      "glyphSha256": "516a27d6b7e5f14db080b5d7e68ce83c1dd3d460da62c0c8b1514e5a17060839",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "歷": {
+      "file": "characters/6b77.json",
+      "strokeCount": 16,
+      "glyphSha256": "e39def331856c808386443054eb4ea4d060a332112de15c562732541dd156b83",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "護": {
+      "file": "characters/8b77.json",
+      "strokeCount": 21,
+      "glyphSha256": "1a5ee3aee8d8f15f0f3af7754beee5d5c5cc67c4259f72abdfd749d65674af31",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "蘇": {
+      "file": "characters/8607.json",
+      "strokeCount": 20,
+      "glyphSha256": "a8b5679da5c76a62f93f5087af0aebeb54aca7fcf7500d0a25cffc7917dcf0be",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "蘭": {
+      "file": "characters/862d.json",
+      "strokeCount": 21,
+      "glyphSha256": "21f98206f9bb223102f789b835d0938dd23902137837f3b884c2e762ff2e740f",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "驚": {
+      "file": "characters/9a5a.json",
+      "strokeCount": 23,
+      "glyphSha256": "43fefece35e40c9722c65ba54042930edb63acd8bc02876866b95c4d212e7a47",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "藥": {
+      "file": "characters/85e5.json",
+      "strokeCount": 19,
+      "glyphSha256": "cbc3fa07097f1a96cf085331eb5a29bb70f7b4e57e93e5eb646738eef0868e31",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "歡": {
+      "file": "characters/6b61.json",
+      "strokeCount": 22,
+      "glyphSha256": "dbdd52db8566f63ffd3f6f6849d7f51370e7bcbe0d80e2fc2be1314e3ddafe1b",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "獲": {
+      "file": "characters/7372.json",
+      "strokeCount": 17,
+      "glyphSha256": "e84ec548dc7aefcc451af8ce478f53fff7e894f03c53b9e3c93df222dc15e072",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "養": {
+      "file": "characters/990a.json",
+      "strokeCount": 15,
+      "glyphSha256": "175c6f96ab27044bd778297e79972e7f11188d1cb7204ff78d697c3d06c787b2",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "藝": {
+      "file": "characters/85dd.json",
+      "strokeCount": 19,
+      "glyphSha256": "83d54de919010482bdc779d5c2623c0d14e1941be50e886fdf3d3954c269fab2",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "塊": {
+      "file": "characters/584a.json",
+      "strokeCount": 13,
+      "glyphSha256": "ba2052c1863de28e3281ae2e7072b30a2b14bd31a7017353d29f6845f1857952",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "夢": {
+      "file": "characters/5922.json",
+      "strokeCount": 14,
+      "glyphSha256": "044c4b7275bc9c45c0403788efdaf197445bd7a74c741b94616955ac67d26d32",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "舊": {
+      "file": "characters/820a.json",
+      "strokeCount": 18,
+      "glyphSha256": "27d30e8e06a25b583d02ead123260c9019376bd07e2046bd368442701def7644",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "葉": {
+      "file": "characters/8449.json",
+      "strokeCount": 13,
+      "glyphSha256": "69e7288e7a8b2e57c8d13a1c596ec97de410c5683cf54804e94ebd77b3d650b0",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "諾": {
+      "file": "characters/8afe.json",
+      "strokeCount": 16,
+      "glyphSha256": "73a86a0bd320cba618519d848b5b51c5329d8e4f729ff014d42ade574df6d7bb",
+      "dataset": "tw-moe-medians-derived"
+    },
+    "莊": {
+      "file": "characters/838a.json",
+      "strokeCount": 11,
+      "glyphSha256": "581c0bc4a2ca17c7091a747430cf6b56118d8a5b08741035036603b42dca3cbf",
+      "dataset": "tw-moe-medians-derived"
     }
   }
 }

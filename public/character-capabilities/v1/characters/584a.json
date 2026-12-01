@@ -1,0 +1,126 @@
+{
+  "glyphSha256": "ba2052c1863de28e3281ae2e7072b30a2b14bd31a7017353d29f6845f1857952",
+  "strokeCount": 13,
+  "strokeNames": [
+    "横",
+    "竖",
+    "提",
+    "撇",
+    "竖",
+    "横折",
+    "横",
+    "竖",
+    "横",
+    "撇",
+    "竖弯钩",
+    "撇折",
+    "点"
+  ],
+  "strokeNameStatus": "complete",
+  "strokeNameMeta": [
+    {
+      "index": 0,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 1,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 2,
+      "raw": "提",
+      "normalized": "提",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 3,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 4,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 5,
+      "raw": "横折",
+      "normalized": "横折",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 6,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 7,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 8,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 9,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 10,
+      "raw": "竖弯钩",
+      "normalized": "竖弯钩",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 11,
+      "raw": "撇折",
+      "normalized": "撇折",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    },
+    {
+      "index": 12,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "tw-moe-medians-derived",
+      "review": "T-0019-tw-moe-medians-derived-review"
+    }
+  ]
+}

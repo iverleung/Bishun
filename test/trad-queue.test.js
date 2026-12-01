@@ -88,8 +88,8 @@ test('generated queue removes all T-0015 batch 3 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 24);
-    assert.equal(queue.summary.missingStrokeSlots, 398);
+    assert.equal(queue.summary.queued, 0);
+    assert.equal(queue.summary.missingStrokeSlots, 0);
 });
 
 test('generated queue removes all T-0016 batch 4 characters with complete baseline names and resolved readings', () => {
@@ -102,8 +102,8 @@ test('generated queue removes all T-0016 batch 4 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 24);
-    assert.equal(queue.summary.missingStrokeSlots, 398);
+    assert.equal(queue.summary.queued, 0);
+    assert.equal(queue.summary.missingStrokeSlots, 0);
 });
 
 test('generated queue removes all T-0017 batch 5 characters with complete baseline names and resolved readings', () => {
@@ -116,11 +116,11 @@ test('generated queue removes all T-0017 batch 5 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 24);
-    assert.equal(queue.summary.missingStrokeSlots, 398);
+    assert.equal(queue.summary.queued, 0);
+    assert.equal(queue.summary.missingStrokeSlots, 0);
 });
 
-test('generated queue removes all T-0018 batch 6 characters and retains only the 24 count mismatches', () => {
+test('generated queue removes all T-0018 batch 6 characters with complete baseline names and resolved readings', () => {
     const baseline = readBaseline();
     const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
     const queued = new Set(queue.queue.map(item => item.character));
@@ -132,11 +132,29 @@ test('generated queue removes all T-0018 batch 6 characters and retains only the
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 24);
-    assert.equal(queue.summary.unresolved, 24);
+    assert.equal(queue.summary.queued, 0);
+    assert.equal(queue.summary.missingStrokeSlots, 0);
+});
+
+test('T-0019 completes all 310 priority characters and leaves an empty review queue', () => {
+    const baseline = readBaseline();
+    const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
+    const batch = Array.from('為過務權萬觀臺華歷護蘇蘭驚藥歡獲養藝塊夢舊葉諾莊');
+    assert.equal(batch.length, 24);
+    for (const character of batch) {
+        assert.equal(baseline.characters[character].strokeAvailability, 'complete', character);
+        assert.ok(baseline.characters[character].strokeDetails.every(detail => detail.name && detail.review === 'provisional'), character);
+        assert.equal(baseline.characters[character].readingState, 'resolved', character);
+    }
+    assert.equal(COMMON_TRADITIONAL.length, 310);
+    assert.equal(queue.summary.priorityCharacters, 310);
+    assert.equal(queue.summary.queued, 0);
+    assert.equal(queue.summary.unresolved, 0);
     assert.equal(queue.summary.partial, 0);
-    assert.equal(queue.summary.missingStrokeSlots, 398);
-    assert.deepEqual(Array.from(queued), Array.from('為過務權萬觀臺華歷護蘇蘭驚藥歡獲養藝塊夢舊葉諾莊'));
+    assert.equal(queue.summary.missingStrokeSlots, 0);
+    assert.equal(queue.summary.readingResolved, 0);
+    assert.equal(queue.summary.readingUnresolved, 0);
+    assert.deepEqual(queue.queue, []);
 });
 
 test('generated queue removes all T-0014 batch 2 characters with complete baseline names and resolved readings', () => {
