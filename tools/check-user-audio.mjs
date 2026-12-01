@@ -27,7 +27,7 @@ for (const [catalog, kind] of [[reading, 'readings'], [strokes, 'strokes']]) {
 indexReadings(reading);
 const excluded = new Set(reading.excluded?.map(item => item.reading));
 const unrecorded = new Set(reading.unrecorded?.map(item => item.reading));
-if (excluded.size !== 17 || unrecorded.size !== 9 || reading.items.length + excluded.size + unrecorded.size !== canonicalReadings.length) throw new Error('拼音 v2 覆盖、排除项与未录项不完整');
+if (excluded.size !== 9 || unrecorded.size !== 9 || reading.items.length + excluded.size + unrecorded.size !== canonicalReadings.length) throw new Error('拼音 v2 覆盖、排除项与未录项不完整');
 for (const item of reading.items) {
   if (excluded.has(item.reading) || item.id !== `reading-${createHash('sha256').update(`${item.reading}:${item.sha256}`).digest('hex').slice(0, 12)}`) throw new Error(`拼音 v2 内容身份无效：${item.reading}`);
 }

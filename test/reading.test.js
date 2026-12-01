@@ -15,7 +15,7 @@ function setup() {
 test('sample lookup is NFC normalized, exact and preserves distinct polyphonic assets', () => {
     assert.equal(readingRecording('mu\u0300'), readingRecording('mù'));
     assert.equal(readingRecording('mu'), null);
-    assert.equal(readingRecording('huang'), null);
+    assert.equal(readingRecording('huang').reviewStatus, 'pending-listening');
     assert.notEqual(readingRecording('cháng').url, readingRecording('zhǎng').url);
     const one = readingRecording('mù');
     assert.throws(() => indexReadings({ schemaVersion:1,version:'v1',items:[one,one] }), /无效/);
@@ -119,8 +119,8 @@ test('traditional 膽 resolves to dǎn and reuses the existing dǎn recording', 
     const { characterReadings } = await import('../src/web/character-info.js');
     assert.deepEqual(characterReadings('膽'),['dǎn']);
     const item=readingRecording('dǎn');
-    assert.equal(item.id,'reading-f66f26d3267c');
-    assert.equal(item.url,'/audio/readings/v2/reading-f66f26d3267c.mp3');
+    assert.equal(item.id,'reading-b4e27726f93e');
+    assert.equal(item.url,'/audio/readings/v2/reading-b4e27726f93e.mp3');
 });
 
 test('tián uses a content-bound user recording and requires new listening', async () => {

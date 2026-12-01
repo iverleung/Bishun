@@ -3,10 +3,12 @@
   "version": "v2",
   "source": {
     "type": "user-recording",
-    "export": "pinyin-record/bishun-pinyin-2026-11-18",
-    "exportManifestSha256": "c2d2ab5fda5d6261cdbae90214c1201eaf27608075ed68147a5802219ecc3624",
+    "export": "pinyin-record/bishun-pinyin-2026-12-01",
+    "exportManifestSha256": "6342e85d52fc1b32cbc2218ec0bd32e2ec0c2f66f945dea0e2ea7c99bcd85cd6",
     "processing": "ffmpeg: trim leading/trailing silence below -55 dB; EBU R128 loudnorm I=-16 TP=-1.5 LRA=11; MP3 48 kbps, 24000 Hz, mono",
-    "technicalReview": "decode, duration and whole-file mean/peak levels; pronunciation and listening approval remain pending"
+    "technicalReview": "decode, duration and whole-file mean/peak levels; pronunciation and listening approval remain pending",
+    "previousExport": "pinyin-record/bishun-pinyin-2026-11-18",
+    "changedReadings": 117
   },
   "items": [
     {
@@ -70,17 +72,17 @@
       "reading": "à"
     },
     {
-      "id": "reading-82dbc8ed0c5d",
-      "url": "/audio/readings/v2/reading-82dbc8ed0c5d.mp3",
-      "durationMs": 282,
-      "bytes": 2359,
-      "sha256": "72eef5f1bf03a57df0447b0948f12a562cd378010dcb50a7f3267a339c2e196f",
+      "id": "reading-2520c308fa93",
+      "url": "/audio/readings/v2/reading-2520c308fa93.mp3",
+      "durationMs": 1254,
+      "bytes": 8263,
+      "sha256": "0843f7f9954585cebbf434cdbcf4e55f7ef4dff8582d20d2c1f7266aa6e30d1e",
       "reviewStatus": "pending-listening",
       "sourceFile": "0005_a.m4a",
-      "sourceSha256": "8e5942daff8be1dca2b131b5a309773533decf5bd67ada5cd6e4513a5d5270b7",
+      "sourceSha256": "32920014090b8d0cb278e7d6d0263594e5a19ccfc2a494ee21717459eb2ccf72",
       "sourceQuality": {
-        "meanDb": -24.6,
-        "peakDb": -3.1
+        "meanDb": -14.1,
+        "peakDb": 0
       },
       "reading": "a"
     },
@@ -327,17 +329,17 @@
       "reading": "ào"
     },
     {
-      "id": "reading-f283b20c9462",
-      "url": "/audio/readings/v2/reading-f283b20c9462.mp3",
-      "durationMs": 584,
-      "bytes": 4231,
-      "sha256": "0efa8fc39700db80b710c15d7554f68de2262c4c9b478724fe15861689449d5b",
+      "id": "reading-9cd6649a4162",
+      "url": "/audio/readings/v2/reading-9cd6649a4162.mp3",
+      "durationMs": 916,
+      "bytes": 6247,
+      "sha256": "46644b760817624706a4a70833cc0679ee0377e421cacf455398fa6f9cac1c41",
       "reviewStatus": "pending-listening",
       "sourceFile": "0022_bā.m4a",
-      "sourceSha256": "da9945b818788b603ebff379d4e6556b43df71e2a075c5740f147e58bb392bc1",
+      "sourceSha256": "22c8143b984e2fbb05d0fad5684190ac1ce7d1cd2e788109acbd4855a6c81ea0",
       "sourceQuality": {
-        "meanDb": -18.6,
-        "peakDb": -1.5
+        "meanDb": -11.8,
+        "peakDb": 0
       },
       "reading": "bā",
       "token": "ba1",
@@ -391,17 +393,17 @@
       "batch": "grade1-1"
     },
     {
-      "id": "reading-2f6f817c8e19",
-      "url": "/audio/readings/v2/reading-2f6f817c8e19.mp3",
-      "durationMs": 159,
-      "bytes": 1639,
-      "sha256": "ac56f506a5581467d0c61f06b1448268a73c0719030ce7e461528afedc2095df",
+      "id": "reading-8ef19b36900f",
+      "url": "/audio/readings/v2/reading-8ef19b36900f.mp3",
+      "durationMs": 469,
+      "bytes": 3511,
+      "sha256": "6ee9a63d0e6dd915f32bc433a119bb8c1f2cc85fcfd7a602c4ba78cc280f30a5",
       "reviewStatus": "pending-listening",
       "sourceFile": "0026_ba.m4a",
-      "sourceSha256": "0f0c3c52bdc0e38efcebd5d08fea4618eda75e15703c6a321280c0afcadc13d2",
+      "sourceSha256": "d6f4481213601fb49866585e2d6686ea09f7ec79f713e0a0f61b1dd7934e799b",
       "sourceQuality": {
-        "meanDb": -50.2,
-        "peakDb": -23.8
+        "meanDb": -40.4,
+        "peakDb": -22.1
       },
       "reading": "ba"
     },
@@ -545,92 +547,92 @@
       "reading": "bāng"
     },
     {
-      "id": "reading-085cf81e5a7b",
-      "url": "/audio/readings/v2/reading-085cf81e5a7b.mp3",
-      "durationMs": 674,
-      "bytes": 4807,
-      "sha256": "4d6ed9632ef50d2734b06e1dc7a1361b14f64012c6d9da93f59a8addaa8f62f3",
+      "id": "reading-86aee2e0c22a",
+      "url": "/audio/readings/v2/reading-86aee2e0c22a.mp3",
+      "durationMs": 982,
+      "bytes": 6535,
+      "sha256": "b84c92564aa9e7c1a60144b490178bda325517af42ccc8dc4091cbb9246b8e4d",
       "reviewStatus": "pending-listening",
       "sourceFile": "0036_bǎng.m4a",
-      "sourceSha256": "e550e3ec4fbd9d271abb7c3ac3763a75faebcc86af191600a8a12cf8e96c75d2",
+      "sourceSha256": "864f1f2bedd6068dae9c04f268ce765a09d68a1815c764e51b9cfe8911013cf6",
       "sourceQuality": {
-        "meanDb": -43.7,
-        "peakDb": -23.2
+        "meanDb": -22.4,
+        "peakDb": -3.1
       },
       "reading": "bǎng"
     },
     {
-      "id": "reading-9abf1a3c8b1d",
-      "url": "/audio/readings/v2/reading-9abf1a3c8b1d.mp3",
-      "durationMs": 620,
-      "bytes": 4375,
-      "sha256": "ed81a5374530d61223260d4ae83f466d684a59cc49c621eeeed82959877226f4",
+      "id": "reading-9aa045f2bb60",
+      "url": "/audio/readings/v2/reading-9aa045f2bb60.mp3",
+      "durationMs": 914,
+      "bytes": 6247,
+      "sha256": "5e27061e3089312a501e20be5ce3dc6df751c89f41c663e0cf9fcbca666942f7",
       "reviewStatus": "pending-listening",
       "sourceFile": "0037_bàng.m4a",
-      "sourceSha256": "1d24831736c595d4b46e754f20794aab7cd9670c846aa5b22e84bb358754b75b",
+      "sourceSha256": "8b66925a17b3ce324b716aca67cbbb111af6dc214e7a9376083a0ba873e7e6f6",
       "sourceQuality": {
-        "meanDb": -23.2,
-        "peakDb": -5.6
+        "meanDb": -17.7,
+        "peakDb": -2.5
       },
       "reading": "bàng"
     },
     {
-      "id": "reading-45b6d0716217",
-      "url": "/audio/readings/v2/reading-45b6d0716217.mp3",
-      "durationMs": 663,
-      "bytes": 4663,
-      "sha256": "ac7502ddb737d70f1d28517b5167b424d1cfa81166ef5b915f070254109e2e32",
+      "id": "reading-d53d745e5281",
+      "url": "/audio/readings/v2/reading-d53d745e5281.mp3",
+      "durationMs": 893,
+      "bytes": 6103,
+      "sha256": "fcef76d154298b8aa8ebe1d57be77d9095320fa029d109221c9d77ba078d58a0",
       "reviewStatus": "pending-listening",
       "sourceFile": "0038_bāo.m4a",
-      "sourceSha256": "82d79c8d7cee10dec0c29594fb3c54dcbc23643c58941fe70267ddd3a8adac7d",
+      "sourceSha256": "601c3e52e085311c0f99e1a8df046da9b3599d602a60dab2b6090869d7d0a4f6",
       "sourceQuality": {
-        "meanDb": -48.7,
-        "peakDb": -33.3
+        "meanDb": -17.4,
+        "peakDb": -2.1
       },
       "reading": "bāo"
     },
     {
-      "id": "reading-d42794d3d340",
-      "url": "/audio/readings/v2/reading-d42794d3d340.mp3",
-      "durationMs": 319,
-      "bytes": 2647,
-      "sha256": "b4357eba93546f9847bd7c88b9b0291b0717ab9cb7791b0213bf1f434d8ae291",
+      "id": "reading-188886afbbee",
+      "url": "/audio/readings/v2/reading-188886afbbee.mp3",
+      "durationMs": 1106,
+      "bytes": 7399,
+      "sha256": "ac222c20d8dd151b0ce116b17092144e023ef1e5f4d061d44ab3de039e5f507c",
       "reviewStatus": "pending-listening",
       "sourceFile": "0039_báo.m4a",
-      "sourceSha256": "9ccb713ed681eb7a4c7cb4767ec5a9adc6ad0fece57667f8e8f58cedaff813d7",
+      "sourceSha256": "3aa42d7795549b66eff869479e42d05ec175c8bcf57f5f1396007b049e965fe8",
       "sourceQuality": {
-        "meanDb": -41.9,
-        "peakDb": -26.5
+        "meanDb": -18.4,
+        "peakDb": -4.5
       },
       "reading": "báo"
     },
     {
-      "id": "reading-54de20917c06",
-      "url": "/audio/readings/v2/reading-54de20917c06.mp3",
-      "durationMs": 685,
-      "bytes": 4807,
-      "sha256": "2814dc564fe15273056795f89b0f8a28392731038a93497ee9398051604cd17f",
+      "id": "reading-71b735de1185",
+      "url": "/audio/readings/v2/reading-71b735de1185.mp3",
+      "durationMs": 1046,
+      "bytes": 6967,
+      "sha256": "f822232c01fabd687d0104274782db6d4519d9564a9c898fa85410945e499333",
       "reviewStatus": "pending-listening",
       "sourceFile": "0040_bǎo.m4a",
-      "sourceSha256": "680ee4b2ec3cfeea7aa03aa38de458ec7d408918b87e881385bb13ba22468096",
+      "sourceSha256": "ad6a620c4e5f44b7e114efa22a0fef1cc54a0bb11dbd46a2b418eee590243079",
       "sourceQuality": {
-        "meanDb": -44,
-        "peakDb": -21
+        "meanDb": -16.7,
+        "peakDb": -1.2
       },
       "reading": "bǎo"
     },
     {
-      "id": "reading-583c898befb3",
-      "url": "/audio/readings/v2/reading-583c898befb3.mp3",
-      "durationMs": 548,
-      "bytes": 3943,
-      "sha256": "2432e41c7ec1884ea9f00fbcdcce22ca6c225f0bbc89e56f801c097e6566f764",
+      "id": "reading-d67a98a57c4f",
+      "url": "/audio/readings/v2/reading-d67a98a57c4f.mp3",
+      "durationMs": 968,
+      "bytes": 6535,
+      "sha256": "d947406f7568d4d81f7b78c7e8c40f1976e166536756c704699e80379fd942ed",
       "reviewStatus": "pending-listening",
       "sourceFile": "0041_bào.m4a",
-      "sourceSha256": "266fc9cfc56b18e84ced5b786c2fd4d8a7338db6f20dc0e4e1e39448470736bf",
+      "sourceSha256": "776cf23859f47968aba10300bb22b8c3cb1b9d7d05f6f1c3b80ade900d5fa6f7",
       "sourceQuality": {
-        "meanDb": -40.2,
-        "peakDb": -17.9
+        "meanDb": -13.3,
+        "peakDb": -0.1
       },
       "reading": "bào"
     },
@@ -789,124 +791,139 @@
       "reading": "běng"
     },
     {
-      "id": "reading-3d5e8e82eeba",
-      "url": "/audio/readings/v2/reading-3d5e8e82eeba.mp3",
-      "durationMs": 533,
-      "bytes": 3943,
-      "sha256": "976d0710d82b4f075056ce153d7b0d7dbdbe3d5be4b08eed4c392e364fdae6ec",
+      "id": "reading-f129271e45b7",
+      "url": "/audio/readings/v2/reading-f129271e45b7.mp3",
+      "durationMs": 873,
+      "bytes": 5959,
+      "sha256": "67494255f4a128035119a21d5ee267c54c5376821047e4f047ffd0a167ca5b12",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0052_bèng.m4a",
+      "sourceSha256": "e56a69b6c33bd26dff61efad62ed0ac21681c344133ef1e063d7d331d041a434",
+      "sourceQuality": {
+        "meanDb": -21.8,
+        "peakDb": -5.2
+      },
+      "reading": "bèng"
+    },
+    {
+      "id": "reading-5980df252067",
+      "url": "/audio/readings/v2/reading-5980df252067.mp3",
+      "durationMs": 1064,
+      "bytes": 7111,
+      "sha256": "8f90912207cb802c241dcc70354de231e1e4521375404a703f04bf3a0d39e12b",
       "reviewStatus": "pending-listening",
       "sourceFile": "0053_bī.m4a",
-      "sourceSha256": "9cc7579499f21d3733915e962d3498bee74164d4185e9d0c63c9c221946ae002",
+      "sourceSha256": "225a7e7bfa6034ea7a6b264eb9a0b870113a69cc927dab4a326f47908ef887ea",
       "sourceQuality": {
-        "meanDb": -40.8,
-        "peakDb": -27.7
+        "meanDb": -19.7,
+        "peakDb": -5
       },
       "reading": "bī"
     },
     {
-      "id": "reading-10d3b007c0ae",
-      "url": "/audio/readings/v2/reading-10d3b007c0ae.mp3",
-      "durationMs": 276,
-      "bytes": 2359,
-      "sha256": "68418af69e37d6e2c6a2bb72efce9285d0cbf0def8a57f7b9f9431e954b10024",
+      "id": "reading-957ed288599a",
+      "url": "/audio/readings/v2/reading-957ed288599a.mp3",
+      "durationMs": 868,
+      "bytes": 5959,
+      "sha256": "f127ceeb540aa1e236c9dd3d183cb1ccae44932e07ba85324e196a6645a38c4e",
       "reviewStatus": "pending-listening",
       "sourceFile": "0054_bí.m4a",
-      "sourceSha256": "a2766ea8e4209e49c7bf1877f3ef17a4c2980be9e6ce54394b304dcdc53cdf6c",
+      "sourceSha256": "73c1f1046a7fcf4f89f413e7aba0b9e487a102b7af2cbefdb207e32d890a836d",
       "sourceQuality": {
-        "meanDb": -35,
-        "peakDb": -19.8
+        "meanDb": -23.2,
+        "peakDb": -6.4
       },
       "reading": "bí"
     },
     {
-      "id": "reading-63a2898aee77",
-      "url": "/audio/readings/v2/reading-63a2898aee77.mp3",
-      "durationMs": 352,
-      "bytes": 2791,
-      "sha256": "d6fa60000125b122ade343e936b0a3b530be9435d59b6eaaca6254fa31f514f0",
+      "id": "reading-dbe57f4cf581",
+      "url": "/audio/readings/v2/reading-dbe57f4cf581.mp3",
+      "durationMs": 998,
+      "bytes": 6679,
+      "sha256": "0cb30ed3727a9e799bf1ce59cde644a9855a9bf181f1fe6a08c7960fc80278ab",
       "reviewStatus": "pending-listening",
       "sourceFile": "0055_bǐ.m4a",
-      "sourceSha256": "867d98920d071916b3f4ddb0a1525f033c41c6b390a07a404beeae52cb5532fe",
+      "sourceSha256": "20ffff57121329adde5aaad7c08f42b4980e8e194ee79be895fe1e770a7326f1",
       "sourceQuality": {
-        "meanDb": -41.2,
-        "peakDb": -27.4
+        "meanDb": -23.3,
+        "peakDb": -5.1
       },
       "reading": "bǐ",
       "token": "bi3",
       "batch": "grade1-3"
     },
     {
-      "id": "reading-ea76020b4c72",
-      "url": "/audio/readings/v2/reading-ea76020b4c72.mp3",
-      "durationMs": 511,
-      "bytes": 3799,
-      "sha256": "55e04e3ae200aa4a1835ee3f1751e7c4cfbbf91a1ff796e193f5ee4e8b4daa04",
+      "id": "reading-22ef1855e3d0",
+      "url": "/audio/readings/v2/reading-22ef1855e3d0.mp3",
+      "durationMs": 874,
+      "bytes": 5959,
+      "sha256": "0bf8e3098d9f739e96da60a69a3b47d78076312f5fea8256059ca2780b66576c",
       "reviewStatus": "pending-listening",
       "sourceFile": "0056_bì.m4a",
-      "sourceSha256": "c22a6117a37d3911f22bc90a13a1bd77b1f9e7e56bbab1ac786528c0597be31c",
+      "sourceSha256": "d2bc3c45a776141cb5cb65401121f6aaafd97403d66a6faeb169732a81a4d5d4",
       "sourceQuality": {
-        "meanDb": -37.6,
-        "peakDb": -20.6
+        "meanDb": -19.9,
+        "peakDb": -4.5
       },
       "reading": "bì"
     },
     {
-      "id": "reading-fe8173978d1c",
-      "url": "/audio/readings/v2/reading-fe8173978d1c.mp3",
-      "durationMs": 510,
-      "bytes": 3799,
-      "sha256": "98d51245509bea8226ec1c48f755efb0b0c3c182887e42e0038bc4ad25a44d0d",
+      "id": "reading-a8dfffba4af7",
+      "url": "/audio/readings/v2/reading-a8dfffba4af7.mp3",
+      "durationMs": 762,
+      "bytes": 5239,
+      "sha256": "fc93c976ae1e281509045757befde9b75a94a09dd0102527f314508b565d1449",
       "reviewStatus": "pending-listening",
       "sourceFile": "0057_biān.m4a",
-      "sourceSha256": "11316b8bba73c4d9bb2a7329ec4d2907e786d62714f4e99b835edf045bf73d9c",
+      "sourceSha256": "9b2bc18303425fe92ade540b3e67721a76b0f1ae363fdeb7423f80a8e5b1d959",
       "sourceQuality": {
-        "meanDb": -31.1,
-        "peakDb": -13.3
+        "meanDb": -16.5,
+        "peakDb": 0
       },
       "reading": "biān"
     },
     {
-      "id": "reading-c2e010a691a2",
-      "url": "/audio/readings/v2/reading-c2e010a691a2.mp3",
-      "durationMs": 739,
-      "bytes": 5095,
-      "sha256": "db1295f07b2e657b93e26c273ce65a82839ddfd00885c13057798f6d845aacc2",
+      "id": "reading-af2ff2adc633",
+      "url": "/audio/readings/v2/reading-af2ff2adc633.mp3",
+      "durationMs": 1046,
+      "bytes": 6967,
+      "sha256": "db4b25f4f4d89c9873ee75e0845f26220b8c66283799653a545227559529c087",
       "reviewStatus": "pending-listening",
       "sourceFile": "0058_biǎn.m4a",
-      "sourceSha256": "fa250eb799bcf0aad8fda8b6c169d23d2a82040efa946ad827422aeba148f0e0",
+      "sourceSha256": "866db34a58e4bf5692349cd73a70763bdc72f598edb2d270b0acb7e8d200109f",
       "sourceQuality": {
-        "meanDb": -40.5,
-        "peakDb": -22.4
+        "meanDb": -18.1,
+        "peakDb": -0.5
       },
       "reading": "biǎn"
     },
     {
-      "id": "reading-dfe9ccf0bf6e",
-      "url": "/audio/readings/v2/reading-dfe9ccf0bf6e.mp3",
-      "durationMs": 635,
-      "bytes": 4519,
-      "sha256": "fd8bedfe8ec1ff36fd4ff6a018a5aa995fd4da127c430469b09a5ccc81ab0454",
+      "id": "reading-35c5a9d91dbf",
+      "url": "/audio/readings/v2/reading-35c5a9d91dbf.mp3",
+      "durationMs": 935,
+      "bytes": 6247,
+      "sha256": "4e256a8709ad303c49ab64fed264bd87560736213cc3d2fe5e9d5243e0a9f050",
       "reviewStatus": "pending-listening",
       "sourceFile": "0059_biàn.m4a",
-      "sourceSha256": "ebe782b08c67a196760074ffb58ef2a973d321a66faedda3957122f25c9b5936",
+      "sourceSha256": "cb140e6b6ff3d189666e8a80f3756b6b11cdb4efd478eabb799dd9fa6893c726",
       "sourceQuality": {
-        "meanDb": -30.3,
-        "peakDb": -11.5
+        "meanDb": -16,
+        "peakDb": 0
       },
       "reading": "biàn"
     },
     {
-      "id": "reading-206425a8cceb",
-      "url": "/audio/readings/v2/reading-206425a8cceb.mp3",
-      "durationMs": 454,
-      "bytes": 3367,
-      "sha256": "553233077c759d66bc6a5d9d638cb2687e44313e15b4bb51993c2809f2ed0320",
+      "id": "reading-6bc67f6bd307",
+      "url": "/audio/readings/v2/reading-6bc67f6bd307.mp3",
+      "durationMs": 863,
+      "bytes": 5815,
+      "sha256": "7d15a69265341951bc53feec73a59c838d5ee16bc7b2d7a5930bfa82869229cd",
       "reviewStatus": "pending-listening",
       "sourceFile": "0060_bian.m4a",
-      "sourceSha256": "00d65e602e29f5294ccbd43e25a92e0ad9fd0f3072e68a8f1b61b7684523a02f",
+      "sourceSha256": "f8f7aa4a5a856d69d8136d8a03da99f1cbc59446382dcbfbcfa143eb9340513b",
       "sourceQuality": {
-        "meanDb": -34.6,
-        "peakDb": -15.8
+        "meanDb": -18.1,
+        "peakDb": -0.1
       },
       "reading": "bian"
     },
@@ -956,107 +973,107 @@
       "reading": "biāo"
     },
     {
-      "id": "reading-f2aa0cbb09c3",
-      "url": "/audio/readings/v2/reading-f2aa0cbb09c3.mp3",
-      "durationMs": 578,
-      "bytes": 4231,
-      "sha256": "0d6074bf2fe340fccd38a037cde9dd647285694767ecab72b36860905d0eb698",
+      "id": "reading-d3f76aca3a68",
+      "url": "/audio/readings/v2/reading-d3f76aca3a68.mp3",
+      "durationMs": 1006,
+      "bytes": 6679,
+      "sha256": "a46ebd7a65548a56ef3c2f61ca2756edbc8c9da75869b025ff4a019e11ee07c8",
       "reviewStatus": "pending-listening",
       "sourceFile": "0064_biǎo.m4a",
-      "sourceSha256": "c5e8f4e86542adac12be3f3cb824ca50fdcc9383c16d1436d81aec031300b01d",
+      "sourceSha256": "ae58d653cc4315f62d19d4cf65cd52384d9bd1644e9eead5aaf23ff8d1778998",
       "sourceQuality": {
-        "meanDb": -44.4,
-        "peakDb": -26.4
+        "meanDb": -23,
+        "peakDb": -7.3
       },
       "reading": "biǎo"
     },
     {
-      "id": "reading-8d3e01a8862d",
-      "url": "/audio/readings/v2/reading-8d3e01a8862d.mp3",
-      "durationMs": 695,
-      "bytes": 4807,
-      "sha256": "b7066dab33436e4892e5b7b3f07ce24b5be2550b1dc9f48b3b9fe24e4c3a33c2",
+      "id": "reading-9bbf94960f08",
+      "url": "/audio/readings/v2/reading-9bbf94960f08.mp3",
+      "durationMs": 908,
+      "bytes": 6103,
+      "sha256": "f78f53600a4b4d0061d24d199f5ccc3c45f8e464b93c811ab84640b591e47580",
       "reviewStatus": "pending-listening",
       "sourceFile": "0065_biào.m4a",
-      "sourceSha256": "095a663fbe44944975f0e42f3d6226dfa2be188ae86918da42f86f66d13fcb41",
+      "sourceSha256": "a9920069abc0e8e47b501826eeb0cf8c2fc5990e5866df3b446653d2671f9c4e",
       "sourceQuality": {
-        "meanDb": -19.7,
-        "peakDb": -0.1
+        "meanDb": -14.8,
+        "peakDb": 0
       },
       "reading": "biào"
     },
     {
-      "id": "reading-23bb5938b0f0",
-      "url": "/audio/readings/v2/reading-23bb5938b0f0.mp3",
-      "durationMs": 660,
-      "bytes": 4663,
-      "sha256": "a280ecfeffe3d61c8549baff1998241134a33ae9ed50a9809d95fa0842dc8c5c",
+      "id": "reading-2f522695e3b7",
+      "url": "/audio/readings/v2/reading-2f522695e3b7.mp3",
+      "durationMs": 874,
+      "bytes": 5959,
+      "sha256": "e2fdff7d1820a4efd843071d73d327a779c328ad4d974fe949477ed0f8900ecc",
       "reviewStatus": "pending-listening",
       "sourceFile": "0066_biē.m4a",
-      "sourceSha256": "e62277a4faf3964c0d941605474c6e1a1ebf19f1f94774bd4fcfb3b53c01efab",
+      "sourceSha256": "6f07f2836a1ac2e6130c69004625a5658e584305434bb5064f36ae84d9dbe138",
       "sourceQuality": {
-        "meanDb": -19.7,
-        "peakDb": 0
+        "meanDb": -16.4,
+        "peakDb": -0.1
       },
       "reading": "biē"
     },
     {
-      "id": "reading-ef8b393b18ec",
-      "url": "/audio/readings/v2/reading-ef8b393b18ec.mp3",
-      "durationMs": 706,
-      "bytes": 4951,
-      "sha256": "1bf7387250a37ff539e3e217c472361855dda30bdcb83b653ae471430fa5918b",
+      "id": "reading-c0113ec87758",
+      "url": "/audio/readings/v2/reading-c0113ec87758.mp3",
+      "durationMs": 879,
+      "bytes": 5959,
+      "sha256": "600c344b1b10b8035df818a65f7ca10c71aff0cf6aeec6e5cab5e4d67f520888",
       "reviewStatus": "pending-listening",
       "sourceFile": "0067_bié.m4a",
-      "sourceSha256": "327c3cd28a6c4b7847f56192801c20e92887e21814b8edb4309e871dd2274e43",
+      "sourceSha256": "3ac130d44886f8e4b8bdc7b0ee46eb41a64d235b687255c8bc560ec88399f58a",
       "sourceQuality": {
-        "meanDb": -23.7,
-        "peakDb": -5.9
+        "meanDb": -18.2,
+        "peakDb": -1.3
       },
       "reading": "bié"
     },
     {
-      "id": "reading-d1364cc0d155",
-      "url": "/audio/readings/v2/reading-d1364cc0d155.mp3",
-      "durationMs": 747,
-      "bytes": 5239,
-      "sha256": "036485ea6c53585787b92995bdbc00c7173d6afd113c6eb1de71ce45711cc1fb",
+      "id": "reading-de9f148a5c37",
+      "url": "/audio/readings/v2/reading-de9f148a5c37.mp3",
+      "durationMs": 883,
+      "bytes": 5959,
+      "sha256": "5c2952fceaf667d24f626230f9fcb65e48350ad3173e3a57afddab7c782d128d",
       "reviewStatus": "pending-listening",
       "sourceFile": "0068_biě.m4a",
-      "sourceSha256": "4c50d101c3eb7a3172ae4444971ee4fe052367680de843bb7841cbcc3d5b55a4",
+      "sourceSha256": "b2c8257269822ed7dadec5b4ccf86e57e21af2412fe66385e49e23aa8129bd04",
       "sourceQuality": {
-        "meanDb": -27.2,
-        "peakDb": -8.5
+        "meanDb": -20.3,
+        "peakDb": -0.6
       },
       "reading": "biě"
     },
     {
-      "id": "reading-575c6da1c653",
-      "url": "/audio/readings/v2/reading-575c6da1c653.mp3",
-      "durationMs": 259,
-      "bytes": 2215,
-      "sha256": "c613c28668c2631731bd3f3a571afb01bff4ebc9198ae73a8fb5f72349ebb50e",
+      "id": "reading-67815d3f7b8f",
+      "url": "/audio/readings/v2/reading-67815d3f7b8f.mp3",
+      "durationMs": 962,
+      "bytes": 6535,
+      "sha256": "318ba81d6c9eb1acd3756952537d369de6acd153cc1648c87f4da8cf53151816",
       "reviewStatus": "pending-listening",
       "sourceFile": "0069_biè.m4a",
-      "sourceSha256": "4ce85a2f898407e60578f78eacda9d26b1dbb888af5c46488b60acf31130ef57",
+      "sourceSha256": "04e080aeb501568b8f131acf824f39d2ec27bdf5f869b5139d2e1e445075b793",
       "sourceQuality": {
-        "meanDb": -51.1,
-        "peakDb": -29.5
+        "meanDb": -18.9,
+        "peakDb": -0.4
       },
       "reading": "biè"
     },
     {
-      "id": "reading-c3bbb0ec8559",
-      "url": "/audio/readings/v2/reading-c3bbb0ec8559.mp3",
-      "durationMs": 449,
-      "bytes": 3367,
-      "sha256": "d69fa3026d3cc9d2d89adcb579e6df8915663519027233d4a40a2c7a91db83d6",
+      "id": "reading-c911778c8bfe",
+      "url": "/audio/readings/v2/reading-c911778c8bfe.mp3",
+      "durationMs": 707,
+      "bytes": 4951,
+      "sha256": "61b5174642b4a5e32dc846c593295f5e28cd40d9520d2cd2b7871fd897cead25",
       "reviewStatus": "pending-listening",
       "sourceFile": "0070_bīn.m4a",
-      "sourceSha256": "f6af2a1a939dacd30a645f486c88dc9692ae4680b274808d72a5d5d398ec3c03",
+      "sourceSha256": "b7bb2fdd6c0c02aea4fd96312229aa84984a965e5295da20eb409f4adff21a1e",
       "sourceQuality": {
-        "meanDb": -34.5,
-        "peakDb": -19.2
+        "meanDb": -31.7,
+        "peakDb": -16.1
       },
       "reading": "bīn"
     },
@@ -1123,17 +1140,17 @@
       "batch": "reported-missing-1"
     },
     {
-      "id": "reading-53553e3a84f6",
-      "url": "/audio/readings/v2/reading-53553e3a84f6.mp3",
-      "durationMs": 480,
-      "bytes": 3511,
-      "sha256": "1591351149b64e5e014aee0922953878c8689b965c36a7a7d562b25506c5a9a4",
+      "id": "reading-8a6c31cc5e20",
+      "url": "/audio/readings/v2/reading-8a6c31cc5e20.mp3",
+      "durationMs": 770,
+      "bytes": 5383,
+      "sha256": "99ba9965b56dd9c8270620ac1af1e19b932589254c0a9c7b82a3eda058e7cb82",
       "reviewStatus": "pending-listening",
       "sourceFile": "0075_bìng.m4a",
-      "sourceSha256": "4b33873addd8755daa80ad24d8576e4b1493591dff82e53d922e8d8ad166843d",
+      "sourceSha256": "cb3219d346bceaeb7daa9b159631cf565115a96108647824af765f41dbf2342b",
       "sourceQuality": {
-        "meanDb": -51.7,
-        "peakDb": -33.4
+        "meanDb": -27.1,
+        "peakDb": -9.8
       },
       "reading": "bìng"
     },
@@ -1213,32 +1230,32 @@
       "reading": "bo"
     },
     {
-      "id": "reading-f20529b4be0a",
-      "url": "/audio/readings/v2/reading-f20529b4be0a.mp3",
-      "durationMs": 657,
-      "bytes": 4663,
-      "sha256": "1d957f464a7a3635f69471a093f735d16f8d69fab666fcbb569b5c3593c7bc97",
+      "id": "reading-c560864b277a",
+      "url": "/audio/readings/v2/reading-c560864b277a.mp3",
+      "durationMs": 765,
+      "bytes": 5239,
+      "sha256": "4e485d51d12426e39056b4ef44c9a9dec776f6f884a05a7a1a3275e5d3268ee1",
       "reviewStatus": "pending-listening",
       "sourceFile": "0081_bòng.m4a",
-      "sourceSha256": "5b05c030c0a2176044c8537a4addaba0a2f696737c9448ec9156fdb72f6e5315",
+      "sourceSha256": "eb038caba9dae1bea21367111b0165ada38316c716b0ed67a235317972bb6eaa",
       "sourceQuality": {
-        "meanDb": -18.5,
-        "peakDb": -1.5
+        "meanDb": -20,
+        "peakDb": -3.7
       },
       "reading": "bòng"
     },
     {
-      "id": "reading-0cdc6d995e39",
-      "url": "/audio/readings/v2/reading-0cdc6d995e39.mp3",
-      "durationMs": 302,
-      "bytes": 2503,
-      "sha256": "713559fedbdb1bc765766a93c006d570ada01e81a46d6c440ad44626880c8985",
+      "id": "reading-872a9ec94f41",
+      "url": "/audio/readings/v2/reading-872a9ec94f41.mp3",
+      "durationMs": 831,
+      "bytes": 5671,
+      "sha256": "a323abdf7a24e9e2ff5c7c923da8c90147ff177a9b032de757cd335d914555a1",
       "reviewStatus": "pending-listening",
       "sourceFile": "0082_bū.m4a",
-      "sourceSha256": "e716bda6fe392eb66e52fb29bac0fb6a9db86a7dbea21cc21be0267d78a9a057",
+      "sourceSha256": "4e7a8a1b1e525c1dabdfc3f9ad8d8b98a7f37eeeaed8a2c92d1b79b3f73b70cf",
       "sourceQuality": {
-        "meanDb": -51.7,
-        "peakDb": -37.8
+        "meanDb": -12.7,
+        "peakDb": 0
       },
       "reading": "bū"
     },
@@ -1487,79 +1504,94 @@
       "reading": "cáng"
     },
     {
-      "id": "reading-0e9ba385cd0c",
-      "url": "/audio/readings/v2/reading-0e9ba385cd0c.mp3",
-      "durationMs": 604,
-      "bytes": 4375,
-      "sha256": "8df7bd59a23a017a18d8be132a5c58eae1cad9ac82c0d2563756aa724ab33d80",
+      "id": "reading-74b96c0efd8c",
+      "url": "/audio/readings/v2/reading-74b96c0efd8c.mp3",
+      "durationMs": 898,
+      "bytes": 6103,
+      "sha256": "d99909c817a3c2d7fd25ded5a65be2db87a3b27fb63320ab8d12c61d5f850c13",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0099_cǎng.m4a",
+      "sourceSha256": "f399715d340afac6b4385e14b0f264b33ba56faec2ee151ed24cf1a6bf05b73d",
+      "sourceQuality": {
+        "meanDb": -15.3,
+        "peakDb": -0.5
+      },
+      "reading": "cǎng"
+    },
+    {
+      "id": "reading-c2c35e25c0c5",
+      "url": "/audio/readings/v2/reading-c2c35e25c0c5.mp3",
+      "durationMs": 986,
+      "bytes": 6679,
+      "sha256": "fcb790045a75f4583c4dcb9691da5d419d7096f0e7fa2648bd5d65bc5292f646",
       "reviewStatus": "pending-listening",
       "sourceFile": "0100_càng.m4a",
-      "sourceSha256": "88f1f9228cd87c1a239ee930ca3875bc159082aa7cec5accbbbc50cd37a9cef0",
+      "sourceSha256": "b9e203c973ca0601a55870742b73693d12ddafc8585fa62648a1de597960c2b6",
       "sourceQuality": {
-        "meanDb": -34.4,
-        "peakDb": -14.7
+        "meanDb": -13.5,
+        "peakDb": 0
       },
       "reading": "càng"
     },
     {
-      "id": "reading-308647f68bbc",
-      "url": "/audio/readings/v2/reading-308647f68bbc.mp3",
-      "durationMs": 604,
-      "bytes": 4375,
-      "sha256": "27870193d8aea4947ae81553f949ac5d3cb708a2788da4df83a739c6fdd4b66d",
+      "id": "reading-e8695b936822",
+      "url": "/audio/readings/v2/reading-e8695b936822.mp3",
+      "durationMs": 794,
+      "bytes": 5527,
+      "sha256": "47c7a6b41eea3fb4fe8f85d9ef5784bc11c45861c4cd1c8d5cc0b47a798c3379",
       "reviewStatus": "pending-listening",
       "sourceFile": "0101_cāo.m4a",
-      "sourceSha256": "ddc9d9ca8cb8228f53053f9af3062fccf9401d7f32c158b642511b11cadb5b79",
+      "sourceSha256": "3767a6bcc4579e813c55e82cccfbef5a3f94686b7b9993c4c8d54a4b780d7801",
       "sourceQuality": {
-        "meanDb": -44.2,
-        "peakDb": -24.5
+        "meanDb": -12.8,
+        "peakDb": 0
       },
       "reading": "cāo"
     },
     {
-      "id": "reading-bac98373865d",
-      "url": "/audio/readings/v2/reading-bac98373865d.mp3",
-      "durationMs": 944,
-      "bytes": 6391,
-      "sha256": "4b519a1f4bbf5aeb8818a93cb38071677ec8495f60e692800f202eb7ad04d420",
+      "id": "reading-43ce2054c181",
+      "url": "/audio/readings/v2/reading-43ce2054c181.mp3",
+      "durationMs": 786,
+      "bytes": 5383,
+      "sha256": "425fa8ecf0b8917cc0049530907c2dc16d276da261ac922646b7438b5c183893",
       "reviewStatus": "pending-listening",
       "sourceFile": "0102_cáo.m4a",
-      "sourceSha256": "690e18a3ca11a1424ae6ff850e6fe333644e0d63a7fd76aac319529170bb9fe1",
+      "sourceSha256": "da390f5bce2cf1a8488903cfd37a0e0d0751a419e330cf57dd6cd98bc782067b",
       "sourceQuality": {
-        "meanDb": -34.4,
-        "peakDb": -15.9
+        "meanDb": -16.5,
+        "peakDb": -2.2
       },
       "reading": "cáo"
     },
     {
-      "id": "reading-1c4f4c996988",
-      "url": "/audio/readings/v2/reading-1c4f4c996988.mp3",
-      "durationMs": 931,
-      "bytes": 6247,
-      "sha256": "89940de23e544fd0fbba0e69b4255e660584ab4aba04df3e7f1cdaff2a80c5f1",
+      "id": "reading-89cc9fbb25b2",
+      "url": "/audio/readings/v2/reading-89cc9fbb25b2.mp3",
+      "durationMs": 1243,
+      "bytes": 8119,
+      "sha256": "0da86f178f749120deaddd50c5500afaee09e9583353979dced667ca48e8bf90",
       "reviewStatus": "pending-listening",
       "sourceFile": "0103_cǎo.m4a",
-      "sourceSha256": "19f180b0f1b68f058b3406c9a199ea481db48c92435818c69d96d0e3182ff845",
+      "sourceSha256": "4a22fcfc72aad479af9115eaaeef2ed59fcb2bb3a6bea5a38715dbe01d7ba67b",
       "sourceQuality": {
-        "meanDb": -35.6,
-        "peakDb": -17.2
+        "meanDb": -16.5,
+        "peakDb": -0.1
       },
       "reading": "cǎo",
       "token": "cao3",
       "batch": "grade1-1"
     },
     {
-      "id": "reading-26ed95a60176",
-      "url": "/audio/readings/v2/reading-26ed95a60176.mp3",
-      "durationMs": 533,
-      "bytes": 3943,
-      "sha256": "cbc263cb9b81154191e4102ab7eef3b85a3a177c43df580facf0c6223af4ab68",
+      "id": "reading-d69b296b8a24",
+      "url": "/audio/readings/v2/reading-d69b296b8a24.mp3",
+      "durationMs": 967,
+      "bytes": 6535,
+      "sha256": "f08418435c02737d62451b7422e453f4357ec7acb3a747e391803a106daaf9e2",
       "reviewStatus": "pending-listening",
       "sourceFile": "0104_cào.m4a",
-      "sourceSha256": "50a0c133569021c7d77d9fd1b66de691f83ce83a2be54c8f4024501b11235081",
+      "sourceSha256": "e7079ac95d9d48a034b559020fb1b68e89028f62b914f0d2cfb4308d5b8bc39f",
       "sourceQuality": {
-        "meanDb": -49,
-        "peakDb": -28
+        "meanDb": -15,
+        "peakDb": -0.3
       },
       "reading": "cào"
     },
@@ -1759,32 +1791,32 @@
       "reading": "chái"
     },
     {
-      "id": "reading-0ddc30e59bdd",
-      "url": "/audio/readings/v2/reading-0ddc30e59bdd.mp3",
-      "durationMs": 713,
-      "bytes": 4951,
-      "sha256": "a01d87c02d5d221efe1fa517397970e9391fefcce2e2c154f7cf69368fe65d94",
+      "id": "reading-9bb320513503",
+      "url": "/audio/readings/v2/reading-9bb320513503.mp3",
+      "durationMs": 1124,
+      "bytes": 7399,
+      "sha256": "8a839c214130d57dbe141b799d9d9341666ad879900576dca7b9fe4922b544fc",
       "reviewStatus": "pending-listening",
       "sourceFile": "0118_chǎi.m4a",
-      "sourceSha256": "21ce8dc56e3ae58b760d88266e86543fffcb1cc4e72e425769ce246f0c85e952",
+      "sourceSha256": "cbc210a812edc5881c791f7a48b428302779c3b18ced60bda4d363e3094c57a3",
       "sourceQuality": {
-        "meanDb": -40.8,
-        "peakDb": -19.8
+        "meanDb": -18.2,
+        "peakDb": 0
       },
       "reading": "chǎi"
     },
     {
-      "id": "reading-22c21e58a286",
-      "url": "/audio/readings/v2/reading-22c21e58a286.mp3",
-      "durationMs": 630,
-      "bytes": 4519,
-      "sha256": "d0369eeea40be39b66cb4d7da74cbcf93b19b8e9b2c89c8b253a400f1d534ae5",
+      "id": "reading-0525e914faea",
+      "url": "/audio/readings/v2/reading-0525e914faea.mp3",
+      "durationMs": 918,
+      "bytes": 6247,
+      "sha256": "69cecab609f4c92739a37acb1e6f85cd5b64eea8de1283f5505cfb3c5bf25604",
       "reviewStatus": "pending-listening",
       "sourceFile": "0119_chài.m4a",
-      "sourceSha256": "f5e891968cbf5426d83b95a442a77e419390a10f38198e66c8a2295dd7a4c693",
+      "sourceSha256": "cd02449f7c4dd0cd42bf88ee833e40e8b42b530e908fc39e3c7395fa8dd18787",
       "sourceQuality": {
-        "meanDb": -31.5,
-        "peakDb": -13.9
+        "meanDb": -22.7,
+        "peakDb": -2.8
       },
       "reading": "chài"
     },
@@ -2294,17 +2326,17 @@
       "reading": "chòng"
     },
     {
-      "id": "reading-e3a5f34aa918",
-      "url": "/audio/readings/v2/reading-e3a5f34aa918.mp3",
-      "durationMs": 459,
-      "bytes": 3511,
-      "sha256": "13f7f9a50efefee909c19bbe91ce802a05c4a75432123d2c8bb8350d75043db0",
+      "id": "reading-edbd2f48f3b9",
+      "url": "/audio/readings/v2/reading-edbd2f48f3b9.mp3",
+      "durationMs": 1131,
+      "bytes": 7543,
+      "sha256": "7036422ceb47a67437864082a52b7a2e93b44af473af1aead2dd8244a23670b8",
       "reviewStatus": "pending-listening",
       "sourceFile": "0153_chōu.m4a",
-      "sourceSha256": "7aadc2c5950c231194a20f7ce9c5ab179d29d8c2d53f9bae8adf5ac6bcc685ed",
+      "sourceSha256": "39713bf63a5306c15e1a0562bc4d142372990eb6d7d806c6f51fa9ae79d3b670",
       "sourceQuality": {
-        "meanDb": -26.7,
-        "peakDb": -10
+        "meanDb": -20.1,
+        "peakDb": -3.9
       },
       "reading": "chōu"
     },
@@ -3052,16 +3084,16 @@
       "reading": "cuán"
     },
     {
-      "id": "reading-3576da9c2f55",
-      "url": "/audio/readings/v2/reading-3576da9c2f55.mp3",
-      "durationMs": 1039,
-      "bytes": 6967,
-      "sha256": "bc3b15c3d14d8fda93e7126c7a908e5f2b9c5d1a00b8ccaebdbf35d65c852f5d",
+      "id": "reading-6432aa1107ee",
+      "url": "/audio/readings/v2/reading-6432aa1107ee.mp3",
+      "durationMs": 876,
+      "bytes": 5959,
+      "sha256": "5ff7bcda6c7e7e872642e6bc2f3ebf86c5ff55dc0c496ec6fd774cb0a973f30a",
       "reviewStatus": "pending-listening",
       "sourceFile": "0203_cuàn.m4a",
-      "sourceSha256": "495341bd6fca8bb593c7e7bda5dd1b7fe6f106a74fe47ac492aeea31c376ca86",
+      "sourceSha256": "f0656220af43a5a0fd03d01c3c59f032957132940894dd29f4758ab9663c7443",
       "sourceQuality": {
-        "meanDb": -14.8,
+        "meanDb": -15.3,
         "peakDb": 0
       },
       "reading": "cuàn"
@@ -3112,62 +3144,62 @@
       "reading": "cuì"
     },
     {
-      "id": "reading-8f3954d6dc83",
-      "url": "/audio/readings/v2/reading-8f3954d6dc83.mp3",
-      "durationMs": 1020,
-      "bytes": 6823,
-      "sha256": "cdc44747b295885f9d60b5aaa36f07adc9af7c3ad165f446385a2287217d6ae2",
+      "id": "reading-7ee75a47f8be",
+      "url": "/audio/readings/v2/reading-7ee75a47f8be.mp3",
+      "durationMs": 977,
+      "bytes": 6535,
+      "sha256": "2c6d7eadabafe26c2adb35a27b274c07e9e535586fed86585af84ede1f2b79bc",
       "reviewStatus": "pending-listening",
       "sourceFile": "0207_cūn.m4a",
-      "sourceSha256": "716ac9068fd696cf3f6ca7bc5f41dafb4e1c46f9cf9a5bfc8c48fd779a9bcd85",
+      "sourceSha256": "fbc2bf285f3474f82118177cd6e47842c6e6989157720b5a092da98f5bceccba",
       "sourceQuality": {
-        "meanDb": -21.8,
-        "peakDb": -4.7
+        "meanDb": -14.1,
+        "peakDb": 0
       },
       "reading": "cūn"
     },
     {
-      "id": "reading-4adcc4cdbd1d",
-      "url": "/audio/readings/v2/reading-4adcc4cdbd1d.mp3",
-      "durationMs": 962,
-      "bytes": 6535,
-      "sha256": "f738b31616796bb29f9d3ebcf5fd638788dd685d90042a282e6ea03cc20c24f1",
+      "id": "reading-d9fb9275ab9d",
+      "url": "/audio/readings/v2/reading-d9fb9275ab9d.mp3",
+      "durationMs": 1042,
+      "bytes": 6967,
+      "sha256": "993b455d7e7d90fae24300888057bc3f9e4a6407aa20cd30800e72c5fb534dad",
       "reviewStatus": "pending-listening",
       "sourceFile": "0208_cún.m4a",
-      "sourceSha256": "fe6b21ad52d2f9355b856afce133a724ffdc0f0f91ed1f2ebe2405177c07b40b",
+      "sourceSha256": "51c8076eb6b7f71740b8522c4de43bfed0addcada615fcef04a156c1e59edd15",
       "sourceQuality": {
-        "meanDb": -24.8,
-        "peakDb": -9.2
+        "meanDb": -14.7,
+        "peakDb": 0
       },
       "reading": "cún"
     },
     {
-      "id": "reading-132c6be6a849",
-      "url": "/audio/readings/v2/reading-132c6be6a849.mp3",
-      "durationMs": 1093,
-      "bytes": 7255,
-      "sha256": "f1e85ad322f102b8d5b40b9b2b2a3121a688b338b3d3d4b8b023fdac101e6035",
+      "id": "reading-4f21c165fa0f",
+      "url": "/audio/readings/v2/reading-4f21c165fa0f.mp3",
+      "durationMs": 998,
+      "bytes": 6679,
+      "sha256": "542e247bba16290537d35177b4c18ee6c90a32c52644b8ec691ee986febef303",
       "reviewStatus": "pending-listening",
       "sourceFile": "0209_cǔn.m4a",
-      "sourceSha256": "265e5b89b9491ad9311be71e727c17077a0052c985ab18226acacf7aa0b38543",
+      "sourceSha256": "98e6a3a23584875e02550b851e62d37f58e3a366af61f9d98d94ffd1e969f66c",
       "sourceQuality": {
-        "meanDb": -27.5,
-        "peakDb": -9.2
+        "meanDb": -17.7,
+        "peakDb": -0.2
       },
       "reading": "cǔn"
     },
     {
-      "id": "reading-acfa3839960c",
-      "url": "/audio/readings/v2/reading-acfa3839960c.mp3",
-      "durationMs": 652,
-      "bytes": 4663,
-      "sha256": "88b324b2222b9a7cad082eeff1f84b8b429ca230d255f228fc625e629132a4e6",
+      "id": "reading-8818ffe60d28",
+      "url": "/audio/readings/v2/reading-8818ffe60d28.mp3",
+      "durationMs": 1138,
+      "bytes": 7543,
+      "sha256": "16b0e53e868a42c6bbfdd9ef00a1102a202d957d88f9f88b698be7214c3b1883",
       "reviewStatus": "pending-listening",
       "sourceFile": "0210_cùn.m4a",
-      "sourceSha256": "358da3cceef1f30eedc0db5761690afd1ddf4ca1bc7b2979d96b496a68946344",
+      "sourceSha256": "fef8a26891b5d969d2bd0e5c4708627ec6e71363f8272f98d04453da53dae12e",
       "sourceQuality": {
-        "meanDb": -25.3,
-        "peakDb": -7.5
+        "meanDb": -14.5,
+        "peakDb": 0
       },
       "reading": "cùn"
     },
@@ -3356,46 +3388,46 @@
       "batch": "basics"
     },
     {
-      "id": "reading-14e18cab8772",
-      "url": "/audio/readings/v2/reading-14e18cab8772.mp3",
-      "durationMs": 785,
-      "bytes": 5383,
-      "sha256": "53a62d2ccacb7bb896e02d1b9120d13695bd7b11453a03cf502a29e3d7ce2bfd",
+      "id": "reading-a9a6fc7acb01",
+      "url": "/audio/readings/v2/reading-a9a6fc7acb01.mp3",
+      "durationMs": 994,
+      "bytes": 6679,
+      "sha256": "de6d5b17948232cf3440351d10f3a2b3bc6de3c6b9a48609158c9533af565b56",
       "reviewStatus": "pending-listening",
       "sourceFile": "0223_dān.m4a",
-      "sourceSha256": "188b3728023ef41322437e6c79b7c69f9db459674c6583ff6fc9cad105fcfd8d",
+      "sourceSha256": "0a6cbb737be28a0dc927b1272be75c8f255777cdf5bce4137244096c1dad03a2",
       "sourceQuality": {
-        "meanDb": -16.5,
-        "peakDb": -0.1
+        "meanDb": -21.5,
+        "peakDb": -4.1
       },
       "reading": "dān"
     },
     {
-      "id": "reading-f66f26d3267c",
-      "url": "/audio/readings/v2/reading-f66f26d3267c.mp3",
-      "durationMs": 836,
-      "bytes": 5671,
-      "sha256": "c2563a0beb4222bc0ca43bdcf89063b538b1026712091e21c23198255fd93e36",
+      "id": "reading-b4e27726f93e",
+      "url": "/audio/readings/v2/reading-b4e27726f93e.mp3",
+      "durationMs": 1076,
+      "bytes": 7111,
+      "sha256": "d05a84583c6f8b6c1ba4a17d960767597e88bf4a48ff3a4cfbb6948557077b11",
       "reviewStatus": "pending-listening",
       "sourceFile": "0224_dǎn.m4a",
-      "sourceSha256": "d4ad9d86858e8f4bd6e10cd0cd0ea66f3ace50e09567dd57af5c56bdf6926650",
+      "sourceSha256": "6ce076887dd862e9d4cc5e5ca6e768ce15f35613a042f0be49db9f1d40f40448",
       "sourceQuality": {
-        "meanDb": -28.6,
-        "peakDb": -11.8
+        "meanDb": -22.4,
+        "peakDb": -3.6
       },
       "reading": "dǎn"
     },
     {
-      "id": "reading-e0fde3658524",
-      "url": "/audio/readings/v2/reading-e0fde3658524.mp3",
-      "durationMs": 782,
-      "bytes": 5383,
-      "sha256": "6e7309c483fba4b60cd5e0e5a488333f0f1793423575e0651395d2974e51f580",
+      "id": "reading-f195b0c646e1",
+      "url": "/audio/readings/v2/reading-f195b0c646e1.mp3",
+      "durationMs": 880,
+      "bytes": 5959,
+      "sha256": "107f1dcee2c1c37a83d63487020ff65435f87982f794d539a88f49180fb5844f",
       "reviewStatus": "pending-listening",
       "sourceFile": "0225_dàn.m4a",
-      "sourceSha256": "02255a9a1febca04391750c9a15561b35c1a08056fca2949ca9a4982f1a793c5",
+      "sourceSha256": "caa8a3504a0ba47c65380cf21f77c9153fcedea941c16b6d0628818f6d36be14",
       "sourceQuality": {
-        "meanDb": -19.7,
+        "meanDb": -14,
         "peakDb": 0
       },
       "reading": "dàn",
@@ -3724,17 +3756,17 @@
       "batch": "basics"
     },
     {
-      "id": "reading-55a73db1602e",
-      "url": "/audio/readings/v2/reading-55a73db1602e.mp3",
-      "durationMs": 872,
-      "bytes": 5959,
-      "sha256": "0796c77a147b4c57fcbb5d9bb126d2b6caffc935208dee57d68b21e47b9d381e",
+      "id": "reading-bd2604a76921",
+      "url": "/audio/readings/v2/reading-bd2604a76921.mp3",
+      "durationMs": 974,
+      "bytes": 6535,
+      "sha256": "48fbe72fdd840aade4d9c1b2265c6e284cf151fb95d42a2bdc3c31b17f2c1c5c",
       "reviewStatus": "pending-listening",
       "sourceFile": "0247_diǎ.m4a",
-      "sourceSha256": "1ee3993d16fa831ac3aa8c0f4b6d1b90828c92a7157043082f5a55536db72835",
+      "sourceSha256": "0ca7385fde80c6b8a709b05585dbe4020f5a7fb0aed9e6316bb8bfee58e72470",
       "sourceQuality": {
-        "meanDb": -21.8,
-        "peakDb": -1.1
+        "meanDb": -18.9,
+        "peakDb": -0.2
       },
       "reading": "diǎ"
     },
@@ -3844,62 +3876,62 @@
       "reading": "diào"
     },
     {
-      "id": "reading-67e47b1d3218",
-      "url": "/audio/readings/v2/reading-67e47b1d3218.mp3",
-      "durationMs": 900,
-      "bytes": 6103,
-      "sha256": "70948c8b260915c2d6069a883f6e1d55ac9a7f4692359ce9bccceb8792f51f0b",
+      "id": "reading-261f486bbe44",
+      "url": "/audio/readings/v2/reading-261f486bbe44.mp3",
+      "durationMs": 980,
+      "bytes": 6535,
+      "sha256": "73a24b6b27651c95d7d2165e1b3c449d34afb5f7dd9e40b1df699b3d71dad00f",
       "reviewStatus": "pending-listening",
       "sourceFile": "0255_diē.m4a",
-      "sourceSha256": "849f762c5ce1b42d77008556c584fcff55ead93cb01a94a211f848adc86859d7",
+      "sourceSha256": "2150820308d9727302bf694c7cdfe44d424e5c164024fe24a3c65e28cb129351",
       "sourceQuality": {
-        "meanDb": -17,
-        "peakDb": -2.8
+        "meanDb": -28.9,
+        "peakDb": -12.3
       },
       "reading": "diē"
     },
     {
-      "id": "reading-e1ae3367a115",
-      "url": "/audio/readings/v2/reading-e1ae3367a115.mp3",
-      "durationMs": 954,
-      "bytes": 6391,
-      "sha256": "6db91da80c75e1c0a479c765c8bde34fbb8c531ce96195646d799f9afc5169b1",
+      "id": "reading-2675cbaa7f29",
+      "url": "/audio/readings/v2/reading-2675cbaa7f29.mp3",
+      "durationMs": 814,
+      "bytes": 5527,
+      "sha256": "230e3778b5eafd8fa2bf3b7072ccd7de76b597e99fb35e73e6783cabeb61937b",
       "reviewStatus": "pending-listening",
       "sourceFile": "0256_dié.m4a",
-      "sourceSha256": "9fcc56a7c206954a6442701ad9afb84af8eb70861a6d6d83046a8f572fcdfe12",
+      "sourceSha256": "ea252d6cdd032db307d7b4f3024760888a6e9807ca63bc80f88bcd4988412bb2",
       "sourceQuality": {
-        "meanDb": -21.5,
-        "peakDb": -4.3
+        "meanDb": -13.6,
+        "peakDb": -0.2
       },
       "reading": "dié"
     },
     {
-      "id": "reading-4bf628a674d0",
-      "url": "/audio/readings/v2/reading-4bf628a674d0.mp3",
-      "durationMs": 477,
-      "bytes": 3511,
-      "sha256": "3e2a3ee6b8c3f52ad5cca7996b75e5cc83a320e71448c9b71eaeb483c0ba2b89",
+      "id": "reading-643e428341b7",
+      "url": "/audio/readings/v2/reading-643e428341b7.mp3",
+      "durationMs": 806,
+      "bytes": 5527,
+      "sha256": "17467210709ee984f5a9b7d1f2a7a3461f788576f8e78594de637304e45f434f",
       "reviewStatus": "pending-listening",
       "sourceFile": "0257_diě.m4a",
-      "sourceSha256": "a2eee0b829ca4a4ed0888b1f50eee00538e752f6a32c53750d72dc66d6f89e1f",
+      "sourceSha256": "facd1733eb67a5e4b3d17fcd4e8747d239dc85e4de0659171a5e455ac948267b",
       "sourceQuality": {
-        "meanDb": -32,
-        "peakDb": -16.8
+        "meanDb": -18.5,
+        "peakDb": -3.2
       },
       "reading": "diě"
     },
     {
-      "id": "reading-8475328f3347",
-      "url": "/audio/readings/v2/reading-8475328f3347.mp3",
-      "durationMs": 391,
-      "bytes": 3079,
-      "sha256": "4b4bd4f4f161f4c160e579b04eaa430805e518486ff9cb756c2968f7ada6b721",
+      "id": "reading-72f3d595f1d3",
+      "url": "/audio/readings/v2/reading-72f3d595f1d3.mp3",
+      "durationMs": 883,
+      "bytes": 5959,
+      "sha256": "d0e1e1af3772d6fb3a1ebed574cd7fcdc21ebaa98ce1154ad9c5ddc32fae2ad4",
       "reviewStatus": "pending-listening",
       "sourceFile": "0258_diè.m4a",
-      "sourceSha256": "e52afc99fa2b436524ddb1a1d1e9a6bacf3236421cacf40b2cbf595d0b72b701",
+      "sourceSha256": "f57a821a1eed8d700f262a48e17c1a514b785720452480ccb52dc6db40b45cc8",
       "sourceQuality": {
-        "meanDb": -39.1,
-        "peakDb": -20.8
+        "meanDb": -17.1,
+        "peakDb": -2
       },
       "reading": "diè"
     },
@@ -3919,47 +3951,47 @@
       "reading": "dìn"
     },
     {
-      "id": "reading-feb5baef63cb",
-      "url": "/audio/readings/v2/reading-feb5baef63cb.mp3",
-      "durationMs": 711,
-      "bytes": 4951,
-      "sha256": "19b1140cf7b6a10ca3aa758b0d92b4f783260320653954f754a713c2ab3ec7df",
+      "id": "reading-42098634ed3a",
+      "url": "/audio/readings/v2/reading-42098634ed3a.mp3",
+      "durationMs": 546,
+      "bytes": 3943,
+      "sha256": "c2f9838c5ae5c5695a27a8e75451e59c581dc0e3c015d1f509b15f0a11745986",
       "reviewStatus": "pending-listening",
       "sourceFile": "0260_dīng.m4a",
-      "sourceSha256": "e261ebceeb39539e2be3a0c03c1d747d7a2ab965d7a4c5720c4b33053d2ed6dc",
+      "sourceSha256": "3a9235dd19a15fe1563a98237c2d8d71e674d6d0f2059348e601875a664c2123",
       "sourceQuality": {
-        "meanDb": -29.7,
-        "peakDb": -13.6
+        "meanDb": -29.6,
+        "peakDb": -9.5
       },
       "reading": "dīng"
     },
     {
-      "id": "reading-8cdf79818503",
-      "url": "/audio/readings/v2/reading-8cdf79818503.mp3",
-      "durationMs": 1042,
-      "bytes": 6967,
-      "sha256": "6af8b1dd7f7cdfbf743ff9f95207b819dee4f6b9ae0d0da19054b6874e4b54ea",
+      "id": "reading-e38e566fb7b4",
+      "url": "/audio/readings/v2/reading-e38e566fb7b4.mp3",
+      "durationMs": 864,
+      "bytes": 5815,
+      "sha256": "856ed1aed054ddfad591b3187a9448dfa8494c038bc66783756bbf2698470097",
       "reviewStatus": "pending-listening",
       "sourceFile": "0261_dǐng.m4a",
-      "sourceSha256": "ebabb7ddc5f5f69400907978a74115fca807fba8287b8639f6cb5c5c25b58ef9",
+      "sourceSha256": "0825e2c19b17dc0b55e0c1efd6499e482b2736731fa5b989599d4dcfcba0563a",
       "sourceQuality": {
-        "meanDb": -24.6,
-        "peakDb": -7.1
+        "meanDb": -18.5,
+        "peakDb": -3
       },
       "reading": "dǐng"
     },
     {
-      "id": "reading-040abe51717f",
-      "url": "/audio/readings/v2/reading-040abe51717f.mp3",
-      "durationMs": 754,
-      "bytes": 5239,
-      "sha256": "7dd81b941abcc01ead59c936731675bbe9d31768ec62f51345a42d20b5d49f8c",
+      "id": "reading-86edc878d47f",
+      "url": "/audio/readings/v2/reading-86edc878d47f.mp3",
+      "durationMs": 803,
+      "bytes": 5527,
+      "sha256": "780d149d73fbb6196c9b84116a86e82d5e10ba6de5206a2df024b1163028c4dc",
       "reviewStatus": "pending-listening",
       "sourceFile": "0262_dìng.m4a",
-      "sourceSha256": "f7a1eee8cfe2bfeb37b4961d054d98b23997f2fae497af460eb01ea862e4c263",
+      "sourceSha256": "7c7fd35db71e0211543b6fa0d698f2741edcc18455e5abfebe84b54dad9b4e57",
       "sourceQuality": {
-        "meanDb": -21.2,
-        "peakDb": -2.3
+        "meanDb": -18.8,
+        "peakDb": -4.6
       },
       "reading": "dìng"
     },
@@ -4495,32 +4527,32 @@
       "reading": "ēn"
     },
     {
-      "id": "reading-eaa3454eb402",
-      "url": "/audio/readings/v2/reading-eaa3454eb402.mp3",
-      "durationMs": 602,
-      "bytes": 4375,
-      "sha256": "1113c572032f77c2171b96d39bc4d459cd3efef461a41c16c6b7e9b2b14c1b2c",
+      "id": "reading-b32fbeda2acc",
+      "url": "/audio/readings/v2/reading-b32fbeda2acc.mp3",
+      "durationMs": 1136,
+      "bytes": 7543,
+      "sha256": "04c15139e10901624fb39554d0eb6c633ff606e7df690d326bcaf00d675e35a7",
       "reviewStatus": "pending-listening",
       "sourceFile": "0298_ěn.m4a",
-      "sourceSha256": "2b65aa910d1ede435862dd24a246adcbda060a5fe560a5401fd40d5166baa14b",
+      "sourceSha256": "f15ba89b4339ffa892a733af35fc19f89907dcba1a9c897aa210ea793eeed408",
       "sourceQuality": {
-        "meanDb": -48.4,
-        "peakDb": -33.3
+        "meanDb": -15.1,
+        "peakDb": -0.4
       },
       "reading": "ěn"
     },
     {
-      "id": "reading-30e9b9952d60",
-      "url": "/audio/readings/v2/reading-30e9b9952d60.mp3",
-      "durationMs": 666,
-      "bytes": 4663,
-      "sha256": "94384d88bffa4b168e3e558fc16453ac9a2662eb8328ca8b80175e3d7eba8570",
+      "id": "reading-4069df31d884",
+      "url": "/audio/readings/v2/reading-4069df31d884.mp3",
+      "durationMs": 871,
+      "bytes": 5959,
+      "sha256": "f62cade4d2b3117075a8297809aa9cc23c1b1b2dfee5d30b4f993c0ada73504f",
       "reviewStatus": "pending-listening",
       "sourceFile": "0299_èn.m4a",
-      "sourceSha256": "62e57246880084c52f07889af202b011c5b63ba0c6c0bb6517358b4651c240ba",
+      "sourceSha256": "417847026ae93a2de3693554415f492ca73bb1e3562790cebe8efd08d22fa0af",
       "sourceQuality": {
-        "meanDb": -39.2,
-        "peakDb": -24.2
+        "meanDb": -12.9,
+        "peakDb": 0
       },
       "reading": "èn"
     },
@@ -4540,83 +4572,83 @@
       "reading": "ēng"
     },
     {
-      "id": "reading-9e94244e76dc",
-      "url": "/audio/readings/v2/reading-9e94244e76dc.mp3",
-      "durationMs": 903,
+      "id": "reading-723f96d0ec7f",
+      "url": "/audio/readings/v2/reading-723f96d0ec7f.mp3",
+      "durationMs": 893,
       "bytes": 6103,
-      "sha256": "8e24fd6a173a279150620d4f76590b61f08fb44dbaf89e8159261825f6532a2a",
+      "sha256": "0fd7ed105f50c8e6f796e4c1cbc65b9593f137b3dd3bba39314687f9979c49e1",
       "reviewStatus": "pending-listening",
       "sourceFile": "0301_ér.m4a",
-      "sourceSha256": "84052d78f7a173161f2741527a034914067e3334500f07546b975fefa75a3f46",
+      "sourceSha256": "e52467692fe6895b2c4c6ff63c60a2c973616437d7409f6170fa31c9cfafbbd8",
       "sourceQuality": {
-        "meanDb": -37.1,
-        "peakDb": -21.7
+        "meanDb": -11.3,
+        "peakDb": 0
       },
       "reading": "ér",
       "token": "er2",
       "batch": "grade1-2"
     },
     {
-      "id": "reading-842f65bee262",
-      "url": "/audio/readings/v2/reading-842f65bee262.mp3",
-      "durationMs": 920,
-      "bytes": 6247,
-      "sha256": "71fb0cd4c4677e6ba90a5d4f729c5633eeb1ddfe25d86f891d0b8353b8b8c4ee",
+      "id": "reading-c3834927c083",
+      "url": "/audio/readings/v2/reading-c3834927c083.mp3",
+      "durationMs": 737,
+      "bytes": 5095,
+      "sha256": "975f601958ebd7d760bd75f8ffd28635efbe8072c1677cc58880e54d35802c0c",
       "reviewStatus": "pending-listening",
       "sourceFile": "0302_ěr.m4a",
-      "sourceSha256": "a07a1d62a86035b15d25861dbd6c5957b9d9880a178b0b9882c267b756d5c8be",
+      "sourceSha256": "7264523cfa9de85a1e3106d246fe95d58219edaec8f10125ac993dab257a43d2",
       "sourceQuality": {
-        "meanDb": -25.5,
-        "peakDb": -7.2
+        "meanDb": -12.8,
+        "peakDb": 0
       },
       "reading": "ěr",
       "token": "er3",
       "batch": "basics"
     },
     {
-      "id": "reading-e72deb84cbb1",
-      "url": "/audio/readings/v2/reading-e72deb84cbb1.mp3",
-      "durationMs": 886,
-      "bytes": 5959,
-      "sha256": "eb124a7d46dd24ea1e498f82d0133f59567ab7da17c08c7b31e5adc4e5cd3981",
+      "id": "reading-f11c57f4c2ff",
+      "url": "/audio/readings/v2/reading-f11c57f4c2ff.mp3",
+      "durationMs": 1078,
+      "bytes": 7111,
+      "sha256": "40c7c4523632f5afe6b947dd8dbfcbe2546ce4ead32ccf63bace33f0b9f15a50",
       "reviewStatus": "pending-listening",
       "sourceFile": "0303_èr.m4a",
-      "sourceSha256": "46d56ebd207abf1a718bd73a02db071fb30a21245de6b49a080f3adb2aecc8c2",
+      "sourceSha256": "d867f0c17240929f5db61dd1d7986098a3faa9f1b0425810380ebf9ce0bb7d32",
       "sourceQuality": {
-        "meanDb": -20.1,
-        "peakDb": -5
+        "meanDb": -11.4,
+        "peakDb": 0
       },
       "reading": "èr",
       "token": "er4",
       "batch": "basics"
     },
     {
-      "id": "reading-90a66f088918",
-      "url": "/audio/readings/v2/reading-90a66f088918.mp3",
-      "durationMs": 276,
-      "bytes": 2359,
-      "sha256": "6cab82b4ea45af68c9c215fa0e2dd40c157111fc346fcd8549b63a0bff9e1e92",
+      "id": "reading-31d184fbfa57",
+      "url": "/audio/readings/v2/reading-31d184fbfa57.mp3",
+      "durationMs": 1216,
+      "bytes": 7975,
+      "sha256": "7b94109921f48923f8607e93912bdbf9fe74e9cd0c7507e8a5af2a1d688e528d",
       "reviewStatus": "pending-listening",
       "sourceFile": "0304_er.m4a",
-      "sourceSha256": "27494babefcbbc3d2fc4def7352f01896a3d539e4241a521c83cc7a3fb650d94",
+      "sourceSha256": "cb851075a31544dbce2e2355275307fdfa199c83c901c8408a3c35e780900a86",
       "sourceQuality": {
-        "meanDb": -42.2,
-        "peakDb": -19.8
+        "meanDb": -12.2,
+        "peakDb": 0
       },
       "reading": "er"
     },
     {
-      "id": "reading-0c1f2f67c042",
-      "url": "/audio/readings/v2/reading-0c1f2f67c042.mp3",
-      "durationMs": 257,
-      "bytes": 2215,
-      "sha256": "26c286341c747264b4823a0abf12fb0c50aa8b3f2e78a6e005a81eb2ea2955d3",
+      "id": "reading-b89cd4b5287a",
+      "url": "/audio/readings/v2/reading-b89cd4b5287a.mp3",
+      "durationMs": 770,
+      "bytes": 5383,
+      "sha256": "287d8bd0a901eef1cd6de79b343d5b8ac5ce0d5c5e721322c07a2dc5759609e5",
       "reviewStatus": "pending-listening",
       "sourceFile": "0305_fā.m4a",
-      "sourceSha256": "6d3178bc12633b7eba999f9d71d00e3cb3e3ab57728c144d9d6f0ce2f2efc6cf",
+      "sourceSha256": "cf68dc60b3d01d6488c822c371f36c05ac8981604a61165270e78ed928b8715d",
       "sourceQuality": {
-        "meanDb": -50.3,
-        "peakDb": -30.5
+        "meanDb": -27.1,
+        "peakDb": -10
       },
       "reading": "fā"
     },
@@ -4850,17 +4882,17 @@
       "reading": "fěi"
     },
     {
-      "id": "reading-de554f512cd2",
-      "url": "/audio/readings/v2/reading-de554f512cd2.mp3",
-      "durationMs": 528,
-      "bytes": 3799,
-      "sha256": "6bf84b0ce6616b56cb6cdd6171fe3cbde678d139046619321e9cca52bd138966",
+      "id": "reading-3ea4f2b873fe",
+      "url": "/audio/readings/v2/reading-3ea4f2b873fe.mp3",
+      "durationMs": 1082,
+      "bytes": 7255,
+      "sha256": "5c202565436a535dcfff238ede580fe908b1f8ad6890045047091956a40751b4",
       "reviewStatus": "pending-listening",
       "sourceFile": "0321_fèi.m4a",
-      "sourceSha256": "56ae50cf3ba36e9e08a5bc8f51a47fe7eb858973f31787e3aee54271371d4354",
+      "sourceSha256": "14627b4f70b4f2fac53f4bffc0c46f94841b0bcfda01190f6e1af9c70d07e36d",
       "sourceQuality": {
-        "meanDb": -35.2,
-        "peakDb": -11.6
+        "meanDb": -16.2,
+        "peakDb": -0.3
       },
       "reading": "fèi"
     },
@@ -4987,17 +5019,17 @@
       "reading": "fèng"
     },
     {
-      "id": "reading-b56a15ca0a3d",
-      "url": "/audio/readings/v2/reading-b56a15ca0a3d.mp3",
-      "durationMs": 1255,
-      "bytes": 8263,
-      "sha256": "15a0b473294d08ec298bb566aa8829f7d217ff6222d7de9e0e21f707cfd86b3f",
+      "id": "reading-c9b3dad6e9d9",
+      "url": "/audio/readings/v2/reading-c9b3dad6e9d9.mp3",
+      "durationMs": 1241,
+      "bytes": 8119,
+      "sha256": "c17b17e9d3976fa4e1c40c29e2ef872501eaaedf950b42b7b42bc91fce093371",
       "reviewStatus": "pending-listening",
       "sourceFile": "0330_fiào.m4a",
-      "sourceSha256": "1c79f6319daff3656a29221bddf5fefd0edfabfccfe0b43f5b4869e14247a485",
+      "sourceSha256": "bb6b011f71d6626dfdf5fc31e71c377df97677d53efa5463af5461b2a94d34c8",
       "sourceQuality": {
-        "meanDb": -15.7,
-        "peakDb": 0
+        "meanDb": -15.3,
+        "peakDb": -0.1
       },
       "reading": "fiào"
     },
@@ -5077,17 +5109,17 @@
       "reading": "fū"
     },
     {
-      "id": "reading-26e3155010c8",
-      "url": "/audio/readings/v2/reading-26e3155010c8.mp3",
-      "durationMs": 605,
-      "bytes": 4375,
-      "sha256": "c63a8368255aa4b174699af29f49a6ae1c24a114d11576f971464c7c3516a7bf",
+      "id": "reading-8cf5eebc7b33",
+      "url": "/audio/readings/v2/reading-8cf5eebc7b33.mp3",
+      "durationMs": 1165,
+      "bytes": 7687,
+      "sha256": "16c544b048c0695d795eaa479cb50153c46755756cd2e1a23c30fc0dba21b26a",
       "reviewStatus": "pending-listening",
       "sourceFile": "0336_fú.m4a",
-      "sourceSha256": "4a82f1c88976b96dce86ae49714eb586fe5c163c82888c4fc6a466d0592aea8d",
+      "sourceSha256": "9d73b68ba1448b668fe7428f7642dc687dfb4191ec3e4ebef0feb4abba9a19c7",
       "sourceQuality": {
-        "meanDb": -43.8,
-        "peakDb": -28.3
+        "meanDb": -14.1,
+        "peakDb": 0
       },
       "reading": "fú"
     },
@@ -5317,17 +5349,17 @@
       "reading": "gàng"
     },
     {
-      "id": "reading-4599c5e6e842",
-      "url": "/audio/readings/v2/reading-4599c5e6e842.mp3",
-      "durationMs": 761,
-      "bytes": 5239,
-      "sha256": "457217c6b9aa9f1d2598cfcee776eb9bba0da1c0bc824d4d6da2ed0ac18cf0ea",
+      "id": "reading-42389a4d44da",
+      "url": "/audio/readings/v2/reading-42389a4d44da.mp3",
+      "durationMs": 1052,
+      "bytes": 6967,
+      "sha256": "a55ad8a4def2f23236ae2cd703b86ab23d592a511643ba0a0ca8637115975af5",
       "reviewStatus": "pending-listening",
       "sourceFile": "0352_gāo.m4a",
-      "sourceSha256": "5ba72736ce422d3a2adfebe55c970a241ef09027e7641c1f0a7e2bf406ef9524",
+      "sourceSha256": "2b565bcb530d58641c9edd26ddde19c565cf5aee475f781060ace76c9a8089aa",
       "sourceQuality": {
-        "meanDb": -40,
-        "peakDb": -20.6
+        "meanDb": -14,
+        "peakDb": 0
       },
       "reading": "gāo"
     },
@@ -5364,17 +5396,17 @@
       "batch": "grade1-4"
     },
     {
-      "id": "reading-6a46f79e3b1e",
-      "url": "/audio/readings/v2/reading-6a46f79e3b1e.mp3",
-      "durationMs": 855,
-      "bytes": 5815,
-      "sha256": "8104640f60016f80d4baa5943f6afb1fa412616ece7b8ea0df7a13003876c934",
+      "id": "reading-73b20261a000",
+      "url": "/audio/readings/v2/reading-73b20261a000.mp3",
+      "durationMs": 770,
+      "bytes": 5383,
+      "sha256": "ca910bd4817a4304ca8f68acdc1654635655996b7db49ba74c4a4b48621a2ba4",
       "reviewStatus": "pending-listening",
       "sourceFile": "0355_gē.m4a",
-      "sourceSha256": "4618906059a677c3ed4957647094106267e836f992d8b8c5397e839e99d9f745",
+      "sourceSha256": "96933d601b7d5a62d2e874f8cafb3b2bb880ec61ddb555dfe9c61ee74711a8cb",
       "sourceQuality": {
-        "meanDb": -37.3,
-        "peakDb": -22.7
+        "meanDb": -11.1,
+        "peakDb": 0
       },
       "reading": "gē",
       "token": "ge1",
@@ -5642,17 +5674,17 @@
       "reading": "gòu"
     },
     {
-      "id": "reading-6b5b54952139",
-      "url": "/audio/readings/v2/reading-6b5b54952139.mp3",
-      "durationMs": 772,
-      "bytes": 5383,
-      "sha256": "9b1e19348c9337bd17746672821d01ded0857a1f42706fc2934a6fef6bc02d03",
+      "id": "reading-77666a18cd3d",
+      "url": "/audio/readings/v2/reading-77666a18cd3d.mp3",
+      "durationMs": 911,
+      "bytes": 6103,
+      "sha256": "cf62b545fb30063b5979929b059998020d1bc9c51a814888cb504eab00b9acec",
       "reviewStatus": "pending-listening",
       "sourceFile": "0373_gū.m4a",
-      "sourceSha256": "274a135f5758470dde1cb8b81004fcb2be3738bd792e906f4f3007637c3a1106",
+      "sourceSha256": "cf8d6caa80dc9998c11ed7c53dea088b5ea9351083f5edcb026cab175ccb4962",
       "sourceQuality": {
-        "meanDb": -38.8,
-        "peakDb": -21.4
+        "meanDb": -14.7,
+        "peakDb": -0.2
       },
       "reading": "gū"
     },
@@ -5841,17 +5873,17 @@
       "batch": "grade1-2"
     },
     {
-      "id": "reading-a468afa49a23",
-      "url": "/audio/readings/v2/reading-a468afa49a23.mp3",
-      "durationMs": 822,
-      "bytes": 5671,
-      "sha256": "f9aa81364445d25df9d455babe8fda58a2e174e7d2df5a0f078f7cf4b7632a31",
+      "id": "reading-647cca7a2b75",
+      "url": "/audio/readings/v2/reading-647cca7a2b75.mp3",
+      "durationMs": 901,
+      "bytes": 6103,
+      "sha256": "261cde829704e554a46875df38124b4250faa2b27650fdc18bfa951fb1ff38a7",
       "reviewStatus": "pending-listening",
       "sourceFile": "0386_guǎn.m4a",
-      "sourceSha256": "74904afc8629dcf2a32bfe937fb714e07be34a5b2b269c955a4b871b7b8b0ada",
+      "sourceSha256": "98d8ff0c157f8018e2c399d9b04d03c4938387dbe74235a9ec844fef4c7c68de",
       "sourceQuality": {
-        "meanDb": -34.2,
-        "peakDb": -14.5
+        "meanDb": -20.6,
+        "peakDb": -3.3
       },
       "reading": "guǎn"
     },
@@ -6070,62 +6102,62 @@
       "reading": "guo"
     },
     {
-      "id": "reading-0c3048068174",
-      "url": "/audio/readings/v2/reading-0c3048068174.mp3",
-      "durationMs": 466,
-      "bytes": 3511,
-      "sha256": "3404ce97376fa0662f7e6ee942f609ff3a79e2aa52859ccab8c78ef5fd44b024",
+      "id": "reading-16889b61113a",
+      "url": "/audio/readings/v2/reading-16889b61113a.mp3",
+      "durationMs": 775,
+      "bytes": 5383,
+      "sha256": "bb2b711dfc63c48714a2497a23d20773f8a227e0b48bdf2fef8ea6858d6d441a",
       "reviewStatus": "pending-listening",
       "sourceFile": "0401_hā.m4a",
-      "sourceSha256": "f7bd652c9e0f599652dff7e4b963f47a7c48384e7931ff35b95544385d5d87e1",
+      "sourceSha256": "02945d94ccc968cd3f596917a9a8577a4f8aab5caf846c1ffefa658104dc525a",
       "sourceQuality": {
-        "meanDb": -44.7,
-        "peakDb": -22.2
+        "meanDb": -13.3,
+        "peakDb": 0
       },
       "reading": "hā"
     },
     {
-      "id": "reading-31384c883937",
-      "url": "/audio/readings/v2/reading-31384c883937.mp3",
-      "durationMs": 741,
-      "bytes": 5095,
-      "sha256": "65f9cfcc57b6ec7f0109729bd48f22fc7cbe25dc13e2c368b6c2c4077c8a280b",
+      "id": "reading-1d70c6939eae",
+      "url": "/audio/readings/v2/reading-1d70c6939eae.mp3",
+      "durationMs": 891,
+      "bytes": 6103,
+      "sha256": "e5f182be24dbc1508d44a46373286fafd5fe119ec8e391c23e42846d0003f12a",
       "reviewStatus": "pending-listening",
       "sourceFile": "0402_há.m4a",
-      "sourceSha256": "81dbe4f15a9a86c99aca8124439e0dfc29f795d91db35d4d13ac0ecefc1189ea",
+      "sourceSha256": "ea86ac559da22154e05a36478849ef1d77829ee20ebd18a44ccbe8d964c247e6",
       "sourceQuality": {
-        "meanDb": -47.5,
-        "peakDb": -29.6
+        "meanDb": -13.2,
+        "peakDb": 0
       },
       "reading": "há"
     },
     {
-      "id": "reading-d8bbbe8cf90e",
-      "url": "/audio/readings/v2/reading-d8bbbe8cf90e.mp3",
-      "durationMs": 965,
-      "bytes": 6535,
-      "sha256": "6ae18f27fe896bf73d599f108f15488e3971005697d1c659c5dda547307e98d7",
+      "id": "reading-3d36c85b43ea",
+      "url": "/audio/readings/v2/reading-3d36c85b43ea.mp3",
+      "durationMs": 1862,
+      "bytes": 11863,
+      "sha256": "2859d16c45ed437a03dca285db624b58e885333ccac03091b87a14364f0514b8",
       "reviewStatus": "pending-listening",
       "sourceFile": "0403_hǎ.m4a",
-      "sourceSha256": "263663cc4903037ad645cefd4531d36e4bf88fce8ce068ef710026aa752e5f87",
+      "sourceSha256": "f91dde9c8e47dad115caf94706df0899e97cb63e67354eb0ea614832279a0bc8",
       "sourceQuality": {
-        "meanDb": -21,
-        "peakDb": -4.9
+        "meanDb": -15.6,
+        "peakDb": 0
       },
       "reading": "hǎ"
     },
     {
-      "id": "reading-5b82c1d0aec3",
-      "url": "/audio/readings/v2/reading-5b82c1d0aec3.mp3",
-      "durationMs": 834,
-      "bytes": 5671,
-      "sha256": "66ba01305271887cd9b847e8a49e8b7b0c344e37e1025c754902836945a9b37e",
+      "id": "reading-2e70fad1179f",
+      "url": "/audio/readings/v2/reading-2e70fad1179f.mp3",
+      "durationMs": 890,
+      "bytes": 6103,
+      "sha256": "2a0c4609872df303a1196c060fe49fe77ea494346c218bfea424f30060518652",
       "reviewStatus": "pending-listening",
       "sourceFile": "0404_hà.m4a",
-      "sourceSha256": "33201c11705b9f2ff5d0e9cf8392d354c4a78d0d3c67dc45bac389a874c517ea",
+      "sourceSha256": "9634a790c6f8bcd8309471bb1076305cea10e84b9c66edfb3964f333cee8ae84",
       "sourceQuality": {
-        "meanDb": -23.6,
-        "peakDb": -5.1
+        "meanDb": -12.4,
+        "peakDb": 0
       },
       "reading": "hà"
     },
@@ -6145,17 +6177,17 @@
       "reading": "hāi"
     },
     {
-      "id": "reading-c97401c4a78e",
-      "url": "/audio/readings/v2/reading-c97401c4a78e.mp3",
-      "durationMs": 718,
-      "bytes": 4951,
-      "sha256": "3548c119a698e176dceeacb1aa1845b61ce56365c789ea6db7dccdb51ba13b3d",
+      "id": "reading-c961eb06d597",
+      "url": "/audio/readings/v2/reading-c961eb06d597.mp3",
+      "durationMs": 1120,
+      "bytes": 7399,
+      "sha256": "b254276b3e818bb788acd6174fd81babc2667ea8faf035a543da2b3a0753420e",
       "reviewStatus": "pending-listening",
       "sourceFile": "0406_hái.m4a",
-      "sourceSha256": "e0e7faac64d87ee5dba3efe14f169ef8ebcd82ac12cbb21ec4e1605eeabf9b9c",
+      "sourceSha256": "448b5f0022bcd49bb55c08f22c3afdca780083b9c78cb44c90c61ee4af5489d6",
       "sourceQuality": {
-        "meanDb": -37.8,
-        "peakDb": -18.7
+        "meanDb": -17.8,
+        "peakDb": -3
       },
       "reading": "hái"
     },
@@ -6220,17 +6252,17 @@
       "reading": "hán"
     },
     {
-      "id": "reading-fb7055c3b378",
-      "url": "/audio/readings/v2/reading-fb7055c3b378.mp3",
-      "durationMs": 968,
-      "bytes": 6535,
-      "sha256": "2019a18795aae89223aae3154ede66ac2a2c41016e920744ff28ef0cc84bf465",
+      "id": "reading-946d38a88f97",
+      "url": "/audio/readings/v2/reading-946d38a88f97.mp3",
+      "durationMs": 1298,
+      "bytes": 8551,
+      "sha256": "051314c389e6150b3ddf2f7227c9580399304ac431c8ebb34b17228d02078405",
       "reviewStatus": "pending-listening",
       "sourceFile": "0411_hǎn.m4a",
-      "sourceSha256": "6aaac20206ab614ee97396385b98a8c716f16d0bd9f68704550bda72d5825e50",
+      "sourceSha256": "e0f0b4c8f302f40f5d3bfa08131d15c2a6e1593ad20a620b116855f467fab4b0",
       "sourceQuality": {
-        "meanDb": -34,
-        "peakDb": -15.3
+        "meanDb": -20.8,
+        "peakDb": -2.6
       },
       "reading": "hǎn"
     },
@@ -6329,17 +6361,17 @@
       "batch": "initial"
     },
     {
-      "id": "reading-af8dee0144c4",
-      "url": "/audio/readings/v2/reading-af8dee0144c4.mp3",
-      "durationMs": 560,
-      "bytes": 4087,
-      "sha256": "278eb69cc987225366c96223837779d8b681371b5e6a9a555c214f4e17f73051",
+      "id": "reading-6913cb0908bd",
+      "url": "/audio/readings/v2/reading-6913cb0908bd.mp3",
+      "durationMs": 1526,
+      "bytes": 9847,
+      "sha256": "92cf3bef736ca8eb9b4e37ce3eb835be7d96ddf516a61521ee46346bdaaa8ff4",
       "reviewStatus": "pending-listening",
       "sourceFile": "0418_hāo.m4a",
-      "sourceSha256": "299810d8febbf70f45a189c7c4e8391ae8c89b7d8b32aec96982f12e4f75ff58",
+      "sourceSha256": "08526031ede0f707d3b2aeabcbc73aea1bfce6b44bb5ae2969eeb607821c79d8",
       "sourceQuality": {
-        "meanDb": -54.6,
-        "peakDb": -39.7
+        "meanDb": -11.5,
+        "peakDb": 0
       },
       "reading": "hāo"
     },
@@ -6868,32 +6900,47 @@
       "reading": "huān"
     },
     {
-      "id": "reading-f5dd6d7007e8",
-      "url": "/audio/readings/v2/reading-f5dd6d7007e8.mp3",
-      "durationMs": 473,
-      "bytes": 3511,
-      "sha256": "5f37b314c19eebf3cfb96eaa24dc8e7b0cfe60eea0f14b56851a26744aa54d09",
+      "id": "reading-fadf2797f49c",
+      "url": "/audio/readings/v2/reading-fadf2797f49c.mp3",
+      "durationMs": 1060,
+      "bytes": 7111,
+      "sha256": "a73f9c30c499247f5df743a5081f160147066c34b0153e205bc11fd8cb57c997",
       "reviewStatus": "pending-listening",
       "sourceFile": "0455_huán.m4a",
-      "sourceSha256": "4bc418aa21d71610372bc13945d98375312fe1e0af87118c42d841ac4869607c",
+      "sourceSha256": "c123f360c9298f6e28a018729d619ebb2405ae323c63156bef853d6baaad31c2",
       "sourceQuality": {
-        "meanDb": -51.7,
-        "peakDb": -33.1
+        "meanDb": -18,
+        "peakDb": -0.5
       },
       "reading": "huán"
     },
     {
-      "id": "reading-57ceb89219ff",
-      "url": "/audio/readings/v2/reading-57ceb89219ff.mp3",
-      "durationMs": 508,
-      "bytes": 3799,
-      "sha256": "8a0d48ed6c7fc01091b1429131b23db86be2b692d61c41d2f45627aa10b07522",
+      "id": "reading-1f6b5c0d630f",
+      "url": "/audio/readings/v2/reading-1f6b5c0d630f.mp3",
+      "durationMs": 1068,
+      "bytes": 7111,
+      "sha256": "ed3371250771f25913fec03621dfa2cd566fab9aec0fc4044afc828d169b7cdc",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0456_huǎn.m4a",
+      "sourceSha256": "f55231bcd50270b6fe414c4db54c048e3e744c9746c216e84c720165abdc0e64",
+      "sourceQuality": {
+        "meanDb": -13.8,
+        "peakDb": 0
+      },
+      "reading": "huǎn"
+    },
+    {
+      "id": "reading-cad2d88dd38c",
+      "url": "/audio/readings/v2/reading-cad2d88dd38c.mp3",
+      "durationMs": 1202,
+      "bytes": 7975,
+      "sha256": "496faa61ad995977f48260cfb0a9951e3f65ad9cb107501f7a3ff487c9a86aea",
       "reviewStatus": "pending-listening",
       "sourceFile": "0457_huàn.m4a",
-      "sourceSha256": "75fe2d0b050040d06ee2dd2c87c15eb664b5f7726ea095b0fd5a56d8d3a94b2f",
+      "sourceSha256": "fa57dd218b6173748c836b59c4ed8143fec8817eac04d52c1b8fed6c54b568ab",
       "sourceQuality": {
-        "meanDb": -28.7,
-        "peakDb": -11.4
+        "meanDb": -12,
+        "peakDb": 0
       },
       "reading": "huàn"
     },
@@ -6956,6 +7003,21 @@
         "peakDb": -20.7
       },
       "reading": "huàng"
+    },
+    {
+      "id": "reading-1fa6d1226708",
+      "url": "/audio/readings/v2/reading-1fa6d1226708.mp3",
+      "durationMs": 946,
+      "bytes": 6391,
+      "sha256": "2752916e4d5a32a63583d2ba62b2fc26cd837aa8a3049a0676bbb8ab6a37fbb0",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0462_huang.m4a",
+      "sourceSha256": "47f01896f0b2d291ceff4df5acc9ce6ec4b012d3a7baf8e538fe90c8ec575a36",
+      "sourceQuality": {
+        "meanDb": -19.1,
+        "peakDb": -4.3
+      },
+      "reading": "huang"
     },
     {
       "id": "reading-7654039660dd",
@@ -7375,17 +7437,17 @@
       "batch": "grade1-4"
     },
     {
-      "id": "reading-79e836e7facd",
-      "url": "/audio/readings/v2/reading-79e836e7facd.mp3",
-      "durationMs": 696,
-      "bytes": 4807,
-      "sha256": "b88232d1b146801e051385732cd61075e70c1e5a5a2a28c12c370b2ac3a18658",
+      "id": "reading-ec2925f57cee",
+      "url": "/audio/readings/v2/reading-ec2925f57cee.mp3",
+      "durationMs": 983,
+      "bytes": 6535,
+      "sha256": "d965029d01cc3eeb422799bd2f2d8fa6328cbbb5664c949b601f3e8082e6e04f",
       "reviewStatus": "pending-listening",
       "sourceFile": "0490_jiǎng.m4a",
-      "sourceSha256": "71351b6f63cfc774c234b4258ad70fc5f593b67fe5a4339a57899e3cd5219a30",
+      "sourceSha256": "59d8447d9e0bde99d66ddc8a52d7776d8bd5963cc2d84c8ab87bb87e8d0a0e03",
       "sourceQuality": {
-        "meanDb": -47.9,
-        "peakDb": -24.9
+        "meanDb": -22,
+        "peakDb": -3.9
       },
       "reading": "jiǎng"
     },
@@ -7527,17 +7589,17 @@
       "reading": "jiè"
     },
     {
-      "id": "reading-06f794492003",
-      "url": "/audio/readings/v2/reading-06f794492003.mp3",
-      "durationMs": 344,
-      "bytes": 2791,
-      "sha256": "29fbf82d7d324f8fc11b53010feff360440504396dd7e537e6fe2b40261eb760",
+      "id": "reading-fc16b1b62e16",
+      "url": "/audio/readings/v2/reading-fc16b1b62e16.mp3",
+      "durationMs": 675,
+      "bytes": 4807,
+      "sha256": "17e16b2f2d1fbea7de7668925cb63464d427668989bccdfb3d9d9f479af0650c",
       "reviewStatus": "pending-listening",
       "sourceFile": "0500_jie.m4a",
-      "sourceSha256": "0c7f4ff68df7c88223884003e4bed0d184edaeaf5060ba681879921697354b86",
+      "sourceSha256": "209e6599320a1b0465e0bc7ad6d6e4819676cdf31c6549cbc76ce1fcd5fcdc5b",
       "sourceQuality": {
-        "meanDb": -24.5,
-        "peakDb": -9.3
+        "meanDb": -12.4,
+        "peakDb": 0
       },
       "reading": "jie"
     },
@@ -8064,6 +8126,21 @@
       "reading": "kàn"
     },
     {
+      "id": "reading-9467ca0c21e1",
+      "url": "/audio/readings/v2/reading-9467ca0c21e1.mp3",
+      "durationMs": 921,
+      "bytes": 6247,
+      "sha256": "5f864aea60c3d71d865f450afd12cdf6971296e487e19534d4d0df342eff5f30",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0537_kāng.m4a",
+      "sourceSha256": "15df9b60addcf3da13b02ae84e0487a726b5cecaf389f2b7d548f0b39bba4888",
+      "sourceQuality": {
+        "meanDb": -14.8,
+        "peakDb": 0
+      },
+      "reading": "kāng"
+    },
+    {
       "id": "reading-cc69dab0eeb4",
       "url": "/audio/readings/v2/reading-cc69dab0eeb4.mp3",
       "durationMs": 971,
@@ -8124,6 +8201,21 @@
       "reading": "kāo"
     },
     {
+      "id": "reading-983cca241f63",
+      "url": "/audio/readings/v2/reading-983cca241f63.mp3",
+      "durationMs": 963,
+      "bytes": 6535,
+      "sha256": "ab2a354da492f0981e9db4a449ce6078f8580feb079529ffa779a5ad8b095a9e",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0542_kǎo.m4a",
+      "sourceSha256": "eb70d02d5824bdfb8c807575e13a766631e6e3c608abd6eccc1c130f054b51e0",
+      "sourceQuality": {
+        "meanDb": -17.6,
+        "peakDb": -3.8
+      },
+      "reading": "kǎo"
+    },
+    {
       "id": "reading-c75f2a0afafb",
       "url": "/audio/readings/v2/reading-c75f2a0afafb.mp3",
       "durationMs": 1117,
@@ -8154,32 +8246,32 @@
       "reading": "kē"
     },
     {
-      "id": "reading-59086ea64b27",
-      "url": "/audio/readings/v2/reading-59086ea64b27.mp3",
-      "durationMs": 573,
-      "bytes": 4087,
-      "sha256": "f8b1cc36364a915e8331eb475d573eb98bf1b1e4ff64a41058b622b36f0bbe22",
+      "id": "reading-365714df7d88",
+      "url": "/audio/readings/v2/reading-365714df7d88.mp3",
+      "durationMs": 986,
+      "bytes": 6679,
+      "sha256": "a7fd39e52caf3fa3f19656fd032303b783da4cb0a17501a91f5f719e1e54ebfb",
       "reviewStatus": "pending-listening",
       "sourceFile": "0545_ké.m4a",
-      "sourceSha256": "1252b67e2b287cac59b5c06191b842f892277b4146aed04df9a6be9965f948c0",
+      "sourceSha256": "a3fe545c7e11a6d0da470cec360863e9dbe3e563be21eb983920c89f320f0f16",
       "sourceQuality": {
-        "meanDb": -22.8,
-        "peakDb": -6.4
+        "meanDb": -14.3,
+        "peakDb": 0
       },
       "reading": "ké"
     },
     {
-      "id": "reading-5b84a1418c7c",
-      "url": "/audio/readings/v2/reading-5b84a1418c7c.mp3",
-      "durationMs": 916,
-      "bytes": 6247,
-      "sha256": "32db39dc460ae8ea36f5136dd5f415deef2321c670454410117d5ef0e647523b",
+      "id": "reading-3f3ad1720057",
+      "url": "/audio/readings/v2/reading-3f3ad1720057.mp3",
+      "durationMs": 811,
+      "bytes": 5527,
+      "sha256": "c1c35e1be8adf8193b3fecd03bd3287b4d6f779549e6baa449f0f71c1336bb6a",
       "reviewStatus": "pending-listening",
       "sourceFile": "0546_kě.m4a",
-      "sourceSha256": "33662910740afe61665822c45fdde0d32f4cb5bb9d305e9459a6bce7616cd757",
+      "sourceSha256": "6e22eef4258e3716ccac1302e3c51fc0021c8ffb82a4f51f7b6ce223920add14",
       "sourceQuality": {
-        "meanDb": -31.2,
-        "peakDb": -15.9
+        "meanDb": -14.9,
+        "peakDb": -0.3
       },
       "reading": "kě",
       "token": "ke3",
@@ -8231,17 +8323,17 @@
       "reading": "kēi"
     },
     {
-      "id": "reading-717935497d3c",
-      "url": "/audio/readings/v2/reading-717935497d3c.mp3",
-      "durationMs": 283,
-      "bytes": 2359,
-      "sha256": "d14d3f80843161306f9ccd21f141210ffbddc54b987e4dc92906970d3d4c3f04",
+      "id": "reading-3be66907c3ba",
+      "url": "/audio/readings/v2/reading-3be66907c3ba.mp3",
+      "durationMs": 883,
+      "bytes": 5959,
+      "sha256": "913481a6670b93a02c659bb0aafdde5f0213a6a0adeff0273bd9c8f06709d1d0",
       "reviewStatus": "pending-listening",
       "sourceFile": "0550_kēn.m4a",
-      "sourceSha256": "c542a9ae63cd1b9523288314f1091fb2b7fa4687b465e6a219d1afcbec60283e",
+      "sourceSha256": "936bcb2877816eebb978989e1ddd5d62ffc5398d6deb929c1f0a378be0c17669",
       "sourceQuality": {
-        "meanDb": -54.2,
-        "peakDb": -31.5
+        "meanDb": -18.4,
+        "peakDb": -0.5
       },
       "reading": "kēn"
     },
@@ -8411,6 +8503,21 @@
         "peakDb": -23.2
       },
       "reading": "kū"
+    },
+    {
+      "id": "reading-d364f4b8d792",
+      "url": "/audio/readings/v2/reading-d364f4b8d792.mp3",
+      "durationMs": 857,
+      "bytes": 5815,
+      "sha256": "8118c9fcd6bdfa0dfbc34e048b781c0274d899cc3d631ac624d292e282ebca60",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "0562_kú.m4a",
+      "sourceSha256": "137da58b8a3118abc1294f95e0ea6368c48ac29ddb8dd788991d21bc0350566e",
+      "sourceQuality": {
+        "meanDb": -17,
+        "peakDb": -3.5
+      },
+      "reading": "kú"
     },
     {
       "id": "reading-8ac5e06a87fc",
@@ -8758,47 +8865,47 @@
       "reading": "lá"
     },
     {
-      "id": "reading-a75ddf84203d",
-      "url": "/audio/readings/v2/reading-a75ddf84203d.mp3",
-      "durationMs": 602,
-      "bytes": 4375,
-      "sha256": "ba26d93155eb2f483afbee43abacee4d98c9013ccee30a4c996c42d29d9ba7fb",
+      "id": "reading-3ad17efb04b0",
+      "url": "/audio/readings/v2/reading-3ad17efb04b0.mp3",
+      "durationMs": 907,
+      "bytes": 6103,
+      "sha256": "53c7de258179efcbdee8ff5ea304281b5e7ab92c8783520f371fea60cac1dbb3",
       "reviewStatus": "pending-listening",
       "sourceFile": "0586_lǎ.m4a",
-      "sourceSha256": "1ac9b515e8b4b36f8af86233047b2cbd25980d250924ba8659a689c0359389f0",
+      "sourceSha256": "45338dbcd05545a25e1568b7334a04cbd69bf05118642c00a8280256dd0dace8",
       "sourceQuality": {
-        "meanDb": -37.1,
-        "peakDb": -13.8
+        "meanDb": -16.3,
+        "peakDb": 0
       },
       "reading": "lǎ"
     },
     {
-      "id": "reading-05aa2ca02227",
-      "url": "/audio/readings/v2/reading-05aa2ca02227.mp3",
-      "durationMs": 346,
-      "bytes": 2791,
-      "sha256": "06128f6d0f0c64eb6c2107f8cab1730b962fd6edd77a1a052754352fd432b7a9",
+      "id": "reading-9b201a61d476",
+      "url": "/audio/readings/v2/reading-9b201a61d476.mp3",
+      "durationMs": 727,
+      "bytes": 5095,
+      "sha256": "a15f80730fa32d57d3de98718db428693ba975172495cdb674c291292900b7f6",
       "reviewStatus": "pending-listening",
       "sourceFile": "0587_là.m4a",
-      "sourceSha256": "ddac1d59f43cd8f4de545dc510a5b797796fc2de1611b31246d4d7aa2b24c57d",
+      "sourceSha256": "8d1d7f31effd6e411581b62143260d1c1701bdf193ba3fe490615366c56e5cdb",
       "sourceQuality": {
-        "meanDb": -44.6,
-        "peakDb": -23.9
+        "meanDb": -14.9,
+        "peakDb": 0
       },
       "reading": "là"
     },
     {
-      "id": "reading-08c74eb4b4a5",
-      "url": "/audio/readings/v2/reading-08c74eb4b4a5.mp3",
-      "durationMs": 268,
-      "bytes": 2359,
-      "sha256": "2e2443ff4383b9cc735bf1c2722432c2cf5a27d3b3233d0f16f5d50008ee9f30",
+      "id": "reading-f43e70f7f840",
+      "url": "/audio/readings/v2/reading-f43e70f7f840.mp3",
+      "durationMs": 743,
+      "bytes": 5095,
+      "sha256": "9f5e8c0a94accbeebb545869030039d68e2120c8165ed2b404c4b3ab2767666e",
       "reviewStatus": "pending-listening",
       "sourceFile": "0588_la.m4a",
-      "sourceSha256": "2dfd2a83a369fba15930923155fb91ac7a7776bcf7ce5c73088fbdcaf47cef1b",
+      "sourceSha256": "88c837ef0b74b2fa77d94be334fa7aad00e3ae37de275ffbfeaad1474467ffec",
       "sourceQuality": {
-        "meanDb": -30.2,
-        "peakDb": -11.7
+        "meanDb": -15.1,
+        "peakDb": 0
       },
       "reading": "la"
     },
@@ -8850,17 +8957,17 @@
       "reading": "lài"
     },
     {
-      "id": "reading-c5851842d073",
-      "url": "/audio/readings/v2/reading-c5851842d073.mp3",
-      "durationMs": 811,
-      "bytes": 5527,
-      "sha256": "d0df757a01b209603d2635dbc894b7aba76b6b48f73cf0d1f4479f6745d8856c",
+      "id": "reading-9944a1ef3972",
+      "url": "/audio/readings/v2/reading-9944a1ef3972.mp3",
+      "durationMs": 1030,
+      "bytes": 6823,
+      "sha256": "8187fb5c8a722161023b16da2edc3f265fb152a28695ee9067bf0a274a58a887",
       "reviewStatus": "pending-listening",
       "sourceFile": "0592_lán.m4a",
-      "sourceSha256": "2c232a6c18eba9dfa5fe0f3c451259b0f390e95f08128823773478261c64a9d4",
+      "sourceSha256": "92928b632116fc3cd4df03ff1d003846280160dc32d892dfd6820064fe74924b",
       "sourceQuality": {
-        "meanDb": -46.5,
-        "peakDb": -25.4
+        "meanDb": -21.3,
+        "peakDb": -5.9
       },
       "reading": "lán"
     },
@@ -8895,17 +9002,17 @@
       "reading": "làn"
     },
     {
-      "id": "reading-8910d079afe0",
-      "url": "/audio/readings/v2/reading-8910d079afe0.mp3",
-      "durationMs": 473,
-      "bytes": 3511,
-      "sha256": "78c7ea638377131e7352b95cbedb5fff208adcfee6c1c515f96984b28ccd6654",
+      "id": "reading-28b750181166",
+      "url": "/audio/readings/v2/reading-28b750181166.mp3",
+      "durationMs": 934,
+      "bytes": 6247,
+      "sha256": "50a33f20eeab2ee98763d8d0a4f5a3151cfebb568de1fae4b168b9da2090326d",
       "reviewStatus": "pending-listening",
       "sourceFile": "0595_lāng.m4a",
-      "sourceSha256": "a2e3bc6753146cb5a991c3437ea95fa33141878ecc91d0b09954ae2fc6d159bb",
+      "sourceSha256": "3066c6fb9bf84445f28dcaef4d16e25f7d49ff9caecdd6e46901240d6be5476a",
       "sourceQuality": {
-        "meanDb": -30.3,
-        "peakDb": -12
+        "meanDb": -20.4,
+        "peakDb": -3.8
       },
       "reading": "lāng"
     },
@@ -9017,17 +9124,17 @@
       "reading": "lào"
     },
     {
-      "id": "reading-2430aaaa2459",
-      "url": "/audio/readings/v2/reading-2430aaaa2459.mp3",
-      "durationMs": 618,
-      "bytes": 4375,
-      "sha256": "3ab7a113f2ea0ae7cbeab08b21af03f3e5f1ca2bfcb9a1f12264ccc4e2f9c743",
+      "id": "reading-e1ce0dd09b8a",
+      "url": "/audio/readings/v2/reading-e1ce0dd09b8a.mp3",
+      "durationMs": 808,
+      "bytes": 5527,
+      "sha256": "2f1ee4bcdbd2f86b5ed5a8099b8fb45f2b9d3855a18fa3e9c529c16baa84c38d",
       "reviewStatus": "pending-listening",
       "sourceFile": "0603_lē.m4a",
-      "sourceSha256": "c156d91db551c00e91870b80821b51a3602a50ce18403731a1420fb184a73a54",
+      "sourceSha256": "6e5860d16e34080af6d680ecd51340c0d56b4714ef73dbf21befe2d83165380a",
       "sourceQuality": {
-        "meanDb": -37.7,
-        "peakDb": -21.9
+        "meanDb": -14.1,
+        "peakDb": -0.8
       },
       "reading": "lē"
     },
@@ -9278,17 +9385,17 @@
       "batch": "grade1-2"
     },
     {
-      "id": "reading-6bae48e9260e",
-      "url": "/audio/readings/v2/reading-6bae48e9260e.mp3",
-      "durationMs": 268,
-      "bytes": 2359,
-      "sha256": "5211f17de6ed8cf4d66fb5a62edcd4dc749cf74b2a359ef64d43fee89716b822",
+      "id": "reading-a68cb0e10cc4",
+      "url": "/audio/readings/v2/reading-a68cb0e10cc4.mp3",
+      "durationMs": 708,
+      "bytes": 4951,
+      "sha256": "6323f5949e44e9bd0abd44ebd655e8ffb249b864d63a2f9268a9b305302bb47a",
       "reviewStatus": "pending-listening",
       "sourceFile": "0620_li.m4a",
-      "sourceSha256": "fec9592abb149e18b606c140225ac3cc81e3b6bd2d9d36f242124c0542efaa79",
+      "sourceSha256": "442f6ebc9f710968e122af4b70c2c700b623d65e96246f9c10a8cf0991b345d7",
       "sourceQuality": {
-        "meanDb": -51,
-        "peakDb": -32.6
+        "meanDb": -21.5,
+        "peakDb": -3.3
       },
       "reading": "li"
     },
@@ -9308,47 +9415,47 @@
       "reading": "liǎ"
     },
     {
-      "id": "reading-f050977aaa60",
-      "url": "/audio/readings/v2/reading-f050977aaa60.mp3",
-      "durationMs": 946,
-      "bytes": 6391,
-      "sha256": "96ae099296c923953f4e4355c426557bb6594c27ae89c8728983c347db4f39cd",
+      "id": "reading-30634bba89a9",
+      "url": "/audio/readings/v2/reading-30634bba89a9.mp3",
+      "durationMs": 1101,
+      "bytes": 7255,
+      "sha256": "bc99389ca60efea2363798eb6bf36385bec7cda7142c8bb9a249343dc3da37b8",
       "reviewStatus": "pending-listening",
       "sourceFile": "0622_lián.m4a",
-      "sourceSha256": "c8b24d22ba72412dd7a9e03f3a0d31165a4b4559de6e0120d0f6376be838d29e",
+      "sourceSha256": "d25e0ac8e9a2ef2c6a2c6aee83458f89d3c16f006e957394ef3f84350ee6e28f",
       "sourceQuality": {
-        "meanDb": -38.2,
-        "peakDb": -21.7
+        "meanDb": -14.8,
+        "peakDb": -0.8
       },
       "reading": "lián"
     },
     {
-      "id": "reading-a146b9095685",
-      "url": "/audio/readings/v2/reading-a146b9095685.mp3",
-      "durationMs": 1116,
+      "id": "reading-4efe804d90d4",
+      "url": "/audio/readings/v2/reading-4efe804d90d4.mp3",
+      "durationMs": 1125,
       "bytes": 7399,
-      "sha256": "dceda87b9337a23c689f8cad3e4e9ede14e0cf49088399f6645dd9c710e12521",
+      "sha256": "8e6c3e9e64154e246a80385e51173c4476555b7a6055340d6988ee0bf4fb7cf2",
       "reviewStatus": "pending-listening",
       "sourceFile": "0623_liǎn.m4a",
-      "sourceSha256": "69a93e87a51c7d5c527ce6b67faa801eeebeb05799ba4a3655738d320610ab83",
+      "sourceSha256": "52bb4f5332dd2873fc62adefc9c7973ae2085c6035b62b1be7ebc8ee97d91aae",
       "sourceQuality": {
-        "meanDb": -34.4,
-        "peakDb": -16.1
+        "meanDb": -19.9,
+        "peakDb": -3.3
       },
       "reading": "liǎn"
     },
     {
-      "id": "reading-6858092ff9f5",
-      "url": "/audio/readings/v2/reading-6858092ff9f5.mp3",
-      "durationMs": 918,
-      "bytes": 6247,
-      "sha256": "448c4f64d1bc844fb52c68d9df452e590da9f4acb374c6d5a20759993a4d5540",
+      "id": "reading-ecc0e3a0fb5f",
+      "url": "/audio/readings/v2/reading-ecc0e3a0fb5f.mp3",
+      "durationMs": 1073,
+      "bytes": 7111,
+      "sha256": "6cc08cb5e010ca223a6eff5a38f60ed1739c4265be1687b814769f08e1240c29",
       "reviewStatus": "pending-listening",
       "sourceFile": "0624_liàn.m4a",
-      "sourceSha256": "59c1e61c9e3d64334b63030a3439cf32d1c07c800e2a4df16c5dbd20b2c21549",
+      "sourceSha256": "f2bb96a851e99bc7b6a69a5ed853f6132b126954f1e835a8ceaef1b178ce8785",
       "sourceQuality": {
-        "meanDb": -26.4,
-        "peakDb": -10
+        "meanDb": -17.1,
+        "peakDb": 0
       },
       "reading": "liàn"
     },
@@ -11745,77 +11852,77 @@
       "reading": "nián"
     },
     {
-      "id": "reading-a9eaa0db03bf",
-      "url": "/audio/readings/v2/reading-a9eaa0db03bf.mp3",
-      "durationMs": 753,
-      "bytes": 5239,
-      "sha256": "15cc49f2c3cc3e62c22a03c82448655bb681473230536c9fbe475607c86bd4f4",
+      "id": "reading-f9971864ff93",
+      "url": "/audio/readings/v2/reading-f9971864ff93.mp3",
+      "durationMs": 1058,
+      "bytes": 7111,
+      "sha256": "2210de3e9e7fd74a3b2ef1f6e881a7adf4ebf4c37d36ab4b83b31b6e852ae934",
       "reviewStatus": "pending-listening",
       "sourceFile": "0796_niǎn.m4a",
-      "sourceSha256": "9f3b9dd3cdef7c84e248b0e0e536bb8608eab6ac62ee3826e7b777930d63ea6d",
+      "sourceSha256": "093a663cba2d7f6388fee22172dfca07a6e95ce5d6167a9d09923cb4bf342387",
       "sourceQuality": {
-        "meanDb": -20.5,
-        "peakDb": -0.7
+        "meanDb": -20.3,
+        "peakDb": -2.5
       },
       "reading": "niǎn"
     },
     {
-      "id": "reading-72f828bb08b3",
-      "url": "/audio/readings/v2/reading-72f828bb08b3.mp3",
-      "durationMs": 1022,
+      "id": "reading-4d4c90e8e8cc",
+      "url": "/audio/readings/v2/reading-4d4c90e8e8cc.mp3",
+      "durationMs": 1031,
       "bytes": 6823,
-      "sha256": "c59dde817cc9ed0651c5c6ec31dbd7d87d6885331847b4b37ad4ffc41a405d26",
+      "sha256": "167d1f04c63967a5cd528e1042cf9d37c60b867aeea5058015d11f5fdff58191",
       "reviewStatus": "pending-listening",
       "sourceFile": "0797_niàn.m4a",
-      "sourceSha256": "f8da9e7f1465c78b0689996654f212d45147d81e7d22ee0e2be11b4a262df1b9",
+      "sourceSha256": "37cd7e07488f0522b9f57deead9c97e0282563ad0920af6420c6d2cb1675622d",
       "sourceQuality": {
-        "meanDb": -16.9,
+        "meanDb": -18,
         "peakDb": 0
       },
       "reading": "niàn"
     },
     {
-      "id": "reading-eed5bdf64699",
-      "url": "/audio/readings/v2/reading-eed5bdf64699.mp3",
-      "durationMs": 1088,
-      "bytes": 7255,
-      "sha256": "b309cceff59d700190137951b8fc79bc8e84cf91a240b460836e93f17eba656a",
+      "id": "reading-acd3e625d96f",
+      "url": "/audio/readings/v2/reading-acd3e625d96f.mp3",
+      "durationMs": 1224,
+      "bytes": 7975,
+      "sha256": "c4492df56af244875beecc53b1d5b15a5b814e7aa35338628a466ccdc92e01d4",
       "reviewStatus": "pending-listening",
       "sourceFile": "0798_niáng.m4a",
-      "sourceSha256": "3232a8bf813627fd702cc33b67b68d5208315f44c172cc2a84ec7a4810307654",
+      "sourceSha256": "a8c01b2b00f2330d5a78a20a776106770b6acedb6c03f073a7d7b0d600a0b7ec",
       "sourceQuality": {
-        "meanDb": -18.8,
-        "peakDb": -4
+        "meanDb": -20,
+        "peakDb": -3.3
       },
       "reading": "niáng"
     },
     {
-      "id": "reading-362b24d7ffab",
-      "url": "/audio/readings/v2/reading-362b24d7ffab.mp3",
-      "durationMs": 1216,
-      "bytes": 7975,
-      "sha256": "ecb75e7e8308d7e29d9df13a25d4f149a7bd7b7e2b0c7e8f52b2d26fa16884a3",
+      "id": "reading-469f4e3dcc3f",
+      "url": "/audio/readings/v2/reading-469f4e3dcc3f.mp3",
+      "durationMs": 1361,
+      "bytes": 8839,
+      "sha256": "a9d4051002b90083c4a53745172f4f4eeb4c433ffcbfe4dcc494bc671b8761d5",
       "reviewStatus": "pending-listening",
       "sourceFile": "0799_niǎng.m4a",
-      "sourceSha256": "fdd824259cf8577949c1c4934dcd926467f0411160b5ad9742d6997506c8bba7",
+      "sourceSha256": "7946123095e46cc65600bfbadf62f098a6769c7cf940206ce77cdf26e3382f88",
       "sourceQuality": {
-        "meanDb": -17.5,
-        "peakDb": -0.1
+        "meanDb": -22.6,
+        "peakDb": -6.5
       },
       "reading": "niǎng"
     },
     {
-      "id": "reading-c489abd766f1",
-      "url": "/audio/readings/v2/reading-c489abd766f1.mp3",
-      "durationMs": 838,
-      "bytes": 5671,
-      "sha256": "b0b213b47c0227d2457f20a3d91d773d531c19ea91f6024391f95130dc7f631d",
+      "id": "reading-cf251c1445e7",
+      "url": "/audio/readings/v2/reading-cf251c1445e7.mp3",
+      "durationMs": 1342,
+      "bytes": 8695,
+      "sha256": "509bc5c117f637841e009733a9a481438951e7e34ba6da073fef78831230e0e0",
       "reviewStatus": "pending-listening",
       "sourceFile": "0800_niàng.m4a",
-      "sourceSha256": "f64ea6f8263e977b44233e9a0e632311226f591d8c616d44bcc0aa3d6603341d",
+      "sourceSha256": "dc137b80693b8de7cf878757a6190b5d242c86fa11bfef4b6c6a1f62a6cf66b9",
       "sourceQuality": {
-        "meanDb": -14.1,
-        "peakDb": 0
+        "meanDb": -16.9,
+        "peakDb": -1.8
       },
       "reading": "niàng"
     },
@@ -13964,17 +14071,17 @@
       "reading": "qǐn"
     },
     {
-      "id": "reading-b963b30d7942",
-      "url": "/audio/readings/v2/reading-b963b30d7942.mp3",
-      "durationMs": 695,
-      "bytes": 4807,
-      "sha256": "ef8bb7db4b071c1273d60f8e1e828ceed93b4a07987b43521c9a208aff97f76c",
+      "id": "reading-5e018215f2d4",
+      "url": "/audio/readings/v2/reading-5e018215f2d4.mp3",
+      "durationMs": 1124,
+      "bytes": 7399,
+      "sha256": "2001ec23f3a917d7bd0ae4c8804ec1f52fafa8cfee630f3a1012155d74a1317e",
       "reviewStatus": "pending-listening",
       "sourceFile": "0943_qìn.m4a",
-      "sourceSha256": "b449824eeda8d54993a0eba80050bcdfa45ef88ab65a8baa526bbae79d4fd015",
+      "sourceSha256": "f8d3a02a8a4a462f84309351fa37918526c41319b08d5bc5167508d634d20ba6",
       "sourceQuality": {
-        "meanDb": -22.1,
-        "peakDb": -5.8
+        "meanDb": -20.9,
+        "peakDb": -5
       },
       "reading": "qìn"
     },
@@ -14287,16 +14394,16 @@
       "reading": "quǎn"
     },
     {
-      "id": "reading-ada629120737",
-      "url": "/audio/readings/v2/reading-ada629120737.mp3",
-      "durationMs": 557,
-      "bytes": 4087,
-      "sha256": "1e3b518630fbb87f73312131e1befe783602f82f2fe1f60bb6230f40e17dbaac",
+      "id": "reading-f8ae1efe438f",
+      "url": "/audio/readings/v2/reading-f8ae1efe438f.mp3",
+      "durationMs": 910,
+      "bytes": 6103,
+      "sha256": "0300b21a65d6b5e6e0f53ae7d4e7285288305f94e964221bb1fdd2d10dffa840",
       "reviewStatus": "pending-listening",
       "sourceFile": "0964_quàn.m4a",
-      "sourceSha256": "fd2d286d2b37f44812b3a04ff8394ab39990dbc70ccd848601beaace68c14739",
+      "sourceSha256": "bdbf4db3cad219b2333354bd38dc37d377032d3cb13df5cd56981da2d463123f",
       "sourceQuality": {
-        "meanDb": -14.7,
+        "meanDb": -14,
         "peakDb": 0
       },
       "reading": "quàn"
@@ -14589,17 +14696,17 @@
       "reading": "rè"
     },
     {
-      "id": "reading-240e5cef8191",
-      "url": "/audio/readings/v2/reading-240e5cef8191.mp3",
-      "durationMs": 347,
-      "bytes": 2791,
-      "sha256": "f7d8e16141d02c8c92d0f94c2956167335bacf48913151f5ede95eb80b82c3d1",
+      "id": "reading-b42f3766de57",
+      "url": "/audio/readings/v2/reading-b42f3766de57.mp3",
+      "durationMs": 957,
+      "bytes": 6391,
+      "sha256": "c0d743b53314faea4fd5dbc9f066d37cc8e9a99b366e06901fb972fed38816dd",
       "reviewStatus": "pending-listening",
       "sourceFile": "0984_rén.m4a",
-      "sourceSha256": "03ac1931e2249d7524c2fe03269cd97c480269806380ad80c2e256f85d3d295c",
+      "sourceSha256": "0001935ea9cdd0115a51fdf523c19cb5ec24f72176d4bf156a55f90c25321b41",
       "sourceQuality": {
-        "meanDb": -33.7,
-        "peakDb": -17
+        "meanDb": -13.2,
+        "peakDb": 0
       },
       "reading": "rén",
       "token": "ren2",
@@ -15047,47 +15154,47 @@
       "reading": "ruò"
     },
     {
-      "id": "reading-17ab160ac2d0",
-      "url": "/audio/readings/v2/reading-17ab160ac2d0.mp3",
-      "durationMs": 646,
-      "bytes": 4519,
-      "sha256": "a8bf0e8fe32e9674051de988f19444b858e6fdf9029a51b7abea5d849e16652c",
+      "id": "reading-c73c0188012a",
+      "url": "/audio/readings/v2/reading-c73c0188012a.mp3",
+      "durationMs": 962,
+      "bytes": 6535,
+      "sha256": "e1390553d038b9fb00c82bd37c204e724d7f2363df5c20ee70d38dfdcf20dc85",
       "reviewStatus": "pending-listening",
       "sourceFile": "1014_sā.m4a",
-      "sourceSha256": "ab898294d3ff9916020d8d26304fe8e196101443fa0e0748d8a6ad39fc842bf1",
+      "sourceSha256": "aaa0e2b1b2d1679a700f4a3d0301ee42b205e1225b233dc1f31a99a45c674899",
       "sourceQuality": {
-        "meanDb": -11,
-        "peakDb": -0.3
+        "meanDb": -14.8,
+        "peakDb": 0
       },
       "reading": "sā"
     },
     {
-      "id": "reading-798ec59419e8",
-      "url": "/audio/readings/v2/reading-798ec59419e8.mp3",
-      "durationMs": 981,
-      "bytes": 6535,
-      "sha256": "d666344ae98d08ef6ca7e061bdddb6df85ff18c3a7d16ec83c3b0783cc68ba10",
+      "id": "reading-38db0a33d421",
+      "url": "/audio/readings/v2/reading-38db0a33d421.mp3",
+      "durationMs": 923,
+      "bytes": 6247,
+      "sha256": "268531688c6f8c9febb32bc10b95567ba04e4d90d6ae97ef678a008837de94cc",
       "reviewStatus": "pending-listening",
       "sourceFile": "1015_sǎ.m4a",
-      "sourceSha256": "c5e9e5beef39447cb3117c85f745c869e3f98e26c0c267f3a0d9e1a7a42b75c5",
+      "sourceSha256": "acac1f300efe63696c75b2e4983fffee728b43879eeac9a719e12cc7e473ab64",
       "sourceQuality": {
-        "meanDb": -17,
-        "peakDb": -2.1
+        "meanDb": -15.1,
+        "peakDb": -1.1
       },
       "reading": "sǎ"
     },
     {
-      "id": "reading-224bd411675d",
-      "url": "/audio/readings/v2/reading-224bd411675d.mp3",
-      "durationMs": 1002,
-      "bytes": 6679,
-      "sha256": "09bfa8c1587c51a426410fffb04fe10500105519911cb7a11479d8b60f47af5d",
+      "id": "reading-84561f60c1b1",
+      "url": "/audio/readings/v2/reading-84561f60c1b1.mp3",
+      "durationMs": 883,
+      "bytes": 5959,
+      "sha256": "252a3bb15ee9746e02179838690435c601fc9fd8fd5d728f978eec7b9d8ae17f",
       "reviewStatus": "pending-listening",
       "sourceFile": "1016_sà.m4a",
-      "sourceSha256": "0bba4135b47cdf27c4ebd49fe1efef3cb866f688d96f0963f2873e6356949005",
+      "sourceSha256": "0513353a1d0725aa9d695db7abeace9dc62202b66ac36adb9f2a71cc7161b231",
       "sourceQuality": {
-        "meanDb": -14.1,
-        "peakDb": 0
+        "meanDb": -16,
+        "peakDb": -0.1
       },
       "reading": "sà"
     },
@@ -17988,17 +18095,17 @@
       "reading": "tuō"
     },
     {
-      "id": "reading-68b87e3a4859",
-      "url": "/audio/readings/v2/reading-68b87e3a4859.mp3",
-      "durationMs": 1091,
-      "bytes": 7255,
-      "sha256": "227a544177d17a270968a2c07539e8ed315d788b38e362a891863c9752b10be1",
+      "id": "reading-3a636dee35de",
+      "url": "/audio/readings/v2/reading-3a636dee35de.mp3",
+      "durationMs": 898,
+      "bytes": 6103,
+      "sha256": "d808cae891c4df0d04e88c61a4e4edbe870926159fcdedd7f1dfdb5d40d2366b",
       "reviewStatus": "pending-listening",
       "sourceFile": "1208_tuó.m4a",
-      "sourceSha256": "0f825326ec973602a8e0c4fcd2b520fcb3fabb09f6981d2b8c2a9ee0d52a98bd",
+      "sourceSha256": "1beca440e149f07178c74fc696784c8e598be1f2863491cc12e89e3206b172e5",
       "sourceQuality": {
-        "meanDb": -18.4,
-        "peakDb": -2.8
+        "meanDb": -11.4,
+        "peakDb": 0
       },
       "reading": "tuó"
     },
@@ -18773,17 +18880,17 @@
       "reading": "xiàn"
     },
     {
-      "id": "reading-206ed6b3073b",
-      "url": "/audio/readings/v2/reading-206ed6b3073b.mp3",
-      "durationMs": 910,
-      "bytes": 6103,
-      "sha256": "ef1e348e31e365193594e3105d526aa8811c2a934d7d5cae1d400356a10c336a",
+      "id": "reading-d24a2dbcd4a6",
+      "url": "/audio/readings/v2/reading-d24a2dbcd4a6.mp3",
+      "durationMs": 1090,
+      "bytes": 7255,
+      "sha256": "b1ce057f2e6df7bccc13699a454110271f9db66d01ce52d724d326ad5f00420a",
       "reviewStatus": "pending-listening",
       "sourceFile": "1259_xiāng.m4a",
-      "sourceSha256": "4613742ecca794c12f8e9ff6fbff8c10259109a1b1c430c134b5bdb5c3056763",
+      "sourceSha256": "66eaa7a6d9ff4f318687ca0ee6e296fd84c51253175b8b4c09543ddb217b5668",
       "sourceQuality": {
-        "meanDb": -20.8,
-        "peakDb": -2
+        "meanDb": -11.7,
+        "peakDb": 0
       },
       "reading": "xiāng"
     },
@@ -20386,6 +20493,21 @@
       "reading": "zā"
     },
     {
+      "id": "reading-0fd65713ed43",
+      "url": "/audio/readings/v2/reading-0fd65713ed43.mp3",
+      "durationMs": 842,
+      "bytes": 5815,
+      "sha256": "456c569a3332be90e0ff958251615c73807dcfe644c8d561d1032e4e5ae96a31",
+      "reviewStatus": "pending-listening",
+      "sourceFile": "1364_zá.m4a",
+      "sourceSha256": "1f05944688ec25b98b11c4023a600fb38dab74e4a3223f86f2a40cab31dd3278",
+      "sourceQuality": {
+        "meanDb": -13.7,
+        "peakDb": 0
+      },
+      "reading": "zá"
+    },
+    {
       "id": "reading-3842c28d968e",
       "url": "/audio/readings/v2/reading-3842c28d968e.mp3",
       "durationMs": 718,
@@ -20883,17 +21005,17 @@
       "reading": "zhái"
     },
     {
-      "id": "reading-0e7c127df87b",
-      "url": "/audio/readings/v2/reading-0e7c127df87b.mp3",
-      "durationMs": 538,
-      "bytes": 3943,
-      "sha256": "d59e18d83a381530fa61b8de13131489fdb922076c47fd71aee00a97f86c13a1",
+      "id": "reading-3952d4f20370",
+      "url": "/audio/readings/v2/reading-3952d4f20370.mp3",
+      "durationMs": 735,
+      "bytes": 5095,
+      "sha256": "babd55e509fce916bd7685991f8d407ffa7f16f85f84b00f28ed3989890c8101",
       "reviewStatus": "pending-listening",
       "sourceFile": "1398_zhǎi.m4a",
-      "sourceSha256": "ae7d8b8a0b5e7b6970180575bd0097bc33bfb44546acf12d79797bf4ab61163c",
+      "sourceSha256": "c00a07584cccc8839c436c0affdfa886a0ab271b45d10fd12cfeec7c1c53ccae",
       "sourceQuality": {
-        "meanDb": -23.5,
-        "peakDb": -4.7
+        "meanDb": -15.5,
+        "peakDb": 0
       },
       "reading": "zhǎi"
     },
@@ -21405,17 +21527,17 @@
       "reading": "zhōu"
     },
     {
-      "id": "reading-e51b52fd6e93",
-      "url": "/audio/readings/v2/reading-e51b52fd6e93.mp3",
-      "durationMs": 424,
-      "bytes": 3223,
-      "sha256": "fe9f39f42942a85ec0ec06fcbfa1f0f2988638c89f442d6d6501fc9af4d637bd",
+      "id": "reading-8c3afa620e4b",
+      "url": "/audio/readings/v2/reading-8c3afa620e4b.mp3",
+      "durationMs": 953,
+      "bytes": 6391,
+      "sha256": "9736bb4fdf879d96007661297b87430cda6e18cadfdce2e0e16a7d643c2d4cf7",
       "reviewStatus": "pending-listening",
       "sourceFile": "1432_zhóu.m4a",
-      "sourceSha256": "5c2431bba9591f5f44430cd8c0287569a7a028e8bd71b1ae169845eddd48db65",
+      "sourceSha256": "d3fa2089e3d76e151f9ef2888dc79ccbccc01e74766b1a636527a35663a49a98",
       "sourceQuality": {
-        "meanDb": -20.4,
-        "peakDb": -5.7
+        "meanDb": -17.2,
+        "peakDb": -1.8
       },
       "reading": "zhóu"
     },
@@ -21833,17 +21955,17 @@
       "reading": "zhuò"
     },
     {
-      "id": "reading-83d449dd737c",
-      "url": "/audio/readings/v2/reading-83d449dd737c.mp3",
-      "durationMs": 557,
-      "bytes": 4087,
-      "sha256": "41a77296489e5489aac2975596cdf5996f8a5850cd723e392b969abb420093ea",
+      "id": "reading-4ad8d3feadc6",
+      "url": "/audio/readings/v2/reading-4ad8d3feadc6.mp3",
+      "durationMs": 856,
+      "bytes": 5815,
+      "sha256": "212ab79c5656ac4f8c36fd19d2e92f0d6e7f1b4c6771a7b2494cc2f4390401e5",
       "reviewStatus": "pending-listening",
       "sourceFile": "1460_zī.m4a",
-      "sourceSha256": "8b6797f437462783e565e0eb5778a0910ada9eaf6e6180e2ea96762fd0ade1c9",
+      "sourceSha256": "20ad159ef8605f1db90606147865044690fe5f1b42447f6d0568cc5828aa17e5",
       "sourceQuality": {
-        "meanDb": -46.6,
-        "peakDb": -34.1
+        "meanDb": -17.5,
+        "peakDb": -3.3
       },
       "reading": "zī"
     },
@@ -22156,17 +22278,17 @@
       "reading": "zuǐ"
     },
     {
-      "id": "reading-647e7819de3e",
-      "url": "/audio/readings/v2/reading-647e7819de3e.mp3",
-      "durationMs": 610,
-      "bytes": 4375,
-      "sha256": "6ddc12f09c335439cc9b5e4bfc33ef2b7a1eec0b931c67dd04fe25a8a128f2ac",
+      "id": "reading-f9f46cec7734",
+      "url": "/audio/readings/v2/reading-f9f46cec7734.mp3",
+      "durationMs": 900,
+      "bytes": 6103,
+      "sha256": "06e8ab4a1cfbee141a4af1b273fc0e6f74dbf14287fe85b97330fb38001f46be",
       "reviewStatus": "pending-listening",
       "sourceFile": "1481_zuì.m4a",
-      "sourceSha256": "f7c4cdeaf749fccc476294c3bbd22169ab1ffb855196ce327f1f9cac2c8f891b",
+      "sourceSha256": "491f12a651f2f9d1fc8d4ad446360aef29e099d5968353eb5c2f263b33872eb5",
       "sourceQuality": {
-        "meanDb": -30.6,
-        "peakDb": -14.3
+        "meanDb": -15.5,
+        "peakDb": 0
       },
       "reading": "zuì"
     },
@@ -22216,32 +22338,32 @@
       "reading": "zǔn"
     },
     {
-      "id": "reading-d7da8417ed61",
-      "url": "/audio/readings/v2/reading-d7da8417ed61.mp3",
-      "durationMs": 379,
-      "bytes": 2935,
-      "sha256": "37316648f9744ff3404d34146b0c8b5025ec7c99c051d944680127101c446588",
+      "id": "reading-99a2b5dba092",
+      "url": "/audio/readings/v2/reading-99a2b5dba092.mp3",
+      "durationMs": 1017,
+      "bytes": 6823,
+      "sha256": "43f0cbd9e09530a19e3cb0a00c28449c60455d5ea0dadb7a5229101dbfdda9e4",
       "reviewStatus": "pending-listening",
       "sourceFile": "1485_zùn.m4a",
-      "sourceSha256": "571cbd224dff6b0d5ca1d614da35aec678f63bbd722de9b8d50d939bc1bb4c87",
+      "sourceSha256": "e4fc25f453233f5e4c058f7345f72b2f05e9ff6db8f57e875c7ec2b508603205",
       "sourceQuality": {
-        "meanDb": -44.5,
-        "peakDb": -26.7
+        "meanDb": -14.8,
+        "peakDb": 0
       },
       "reading": "zùn"
     },
     {
-      "id": "reading-35f5e5b840df",
-      "url": "/audio/readings/v2/reading-35f5e5b840df.mp3",
-      "durationMs": 784,
-      "bytes": 5383,
-      "sha256": "85a25baeb9871c70cb23797029aa6e01ad3a5ce82573ff12345ce762d966aef9",
+      "id": "reading-32551277617a",
+      "url": "/audio/readings/v2/reading-32551277617a.mp3",
+      "durationMs": 915,
+      "bytes": 6247,
+      "sha256": "b9a4f6402ba2c2612cc4bae198bfe1aac1cd665963a413726d333df1d74ef6f3",
       "reviewStatus": "pending-listening",
       "sourceFile": "1486_zuō.m4a",
-      "sourceSha256": "1ba411e1e96c4294de9a891cd0d85c46cfc8e757c6330db6dd18542901482ef6",
+      "sourceSha256": "78061e3fbdb16f8caa23d6b3fc7142b8c7bdf068ca33cd1ed92508b332eb174b",
       "sourceQuality": {
-        "meanDb": -18.8,
-        "peakDb": -5.2
+        "meanDb": -17.4,
+        "peakDb": -4.9
       },
       "reading": "zuō"
     },
@@ -22278,17 +22400,17 @@
       "batch": "basics"
     },
     {
-      "id": "reading-f63145a04826",
-      "url": "/audio/readings/v2/reading-f63145a04826.mp3",
-      "durationMs": 590,
-      "bytes": 4231,
-      "sha256": "f9123ba32273bafa1e4cf332f56d44d4c81946fa50a8591089e83f59caa36b93",
+      "id": "reading-4460731c6c31",
+      "url": "/audio/readings/v2/reading-4460731c6c31.mp3",
+      "durationMs": 892,
+      "bytes": 6103,
+      "sha256": "556322a18d3cafcf56d9b1f5f2aed8817657f73d04662d04bfa6aa9e60a1bb65",
       "reviewStatus": "pending-listening",
       "sourceFile": "1489_zuò.m4a",
-      "sourceSha256": "4a5e336b0d3f07119b66d9747d184325bc08a3f0bb0712db2cb0e1182e8e446d",
+      "sourceSha256": "06753474ae950912c9fc3116d86dc78c218cb099129acfe0a6ebfd3b17457640",
       "sourceQuality": {
-        "meanDb": -24.3,
-        "peakDb": -8.5
+        "meanDb": -16.9,
+        "peakDb": -2
       },
       "reading": "zuò",
       "token": "zuo4",
@@ -22372,38 +22494,6 @@
   ],
   "excluded": [
     {
-      "reading": "bèng",
-      "sourceFile": "0052_bèng.m4a",
-      "sourceSha256": "8df48ee40ba4d746ab7610def14e6ef1b561eae23549c34c740f6ac289956663",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -62.7,
-      "peakDb": -43.7
-    },
-    {
-      "reading": "cǎng",
-      "sourceFile": "0099_cǎng.m4a",
-      "sourceSha256": "7df62724ba16df080644193b37c6103559f8d2aeaa66bd9ddbc174887e20ac80",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -64.8,
-      "peakDb": -47.8
-    },
-    {
-      "reading": "huǎn",
-      "sourceFile": "0456_huǎn.m4a",
-      "sourceSha256": "b0b33d5e8e9855a295aa4e6dd12809ef0de83451a8d83894fac20c3d3df5acaa",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -62.7,
-      "peakDb": -43.6
-    },
-    {
-      "reading": "huang",
-      "sourceFile": "0462_huang.m4a",
-      "sourceSha256": "54d18edcc1e28c5b1649a775415caf74ab4a9f8c644f59d72e3d219bd59ecc14",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -74.6,
-      "peakDb": -50.8
-    },
-    {
       "reading": "jìng",
       "sourceFile": "0506_jìng.m4a",
       "sourceSha256": "097497044873e1847ee613f55c89ecde4b825fec56576efc9a3806fd85a9766a",
@@ -22418,30 +22508,6 @@
       "reason": "mean volume <= -55 dB; manual rerecording required",
       "meanDb": -59.3,
       "peakDb": -39.8
-    },
-    {
-      "reading": "kāng",
-      "sourceFile": "0537_kāng.m4a",
-      "sourceSha256": "bdbab420ffa3db3b9c152a12e3e76b7dfd3b8ecf752c22d74bf43ffd3e6c9adb",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -56.1,
-      "peakDb": -34.5
-    },
-    {
-      "reading": "kǎo",
-      "sourceFile": "0542_kǎo.m4a",
-      "sourceSha256": "dd1a8e59ca874c1024a0738b884a03e7367ea0ffa7a858bfc423fe6cb6c90bfb",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -56.8,
-      "peakDb": -35.9
-    },
-    {
-      "reading": "kú",
-      "sourceFile": "0562_kú.m4a",
-      "sourceSha256": "520436d073eb2f5d23b8d0fd306b380fb82f6debd9e4c4f8ca55455010f4886f",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -68.6,
-      "peakDb": -50.5
     },
     {
       "reading": "lu",
@@ -22498,14 +22564,6 @@
       "reason": "mean volume <= -55 dB; manual rerecording required",
       "meanDb": -55.4,
       "peakDb": -34.3
-    },
-    {
-      "reading": "zá",
-      "sourceFile": "1364_zá.m4a",
-      "sourceSha256": "11726ea4cbf58bdd490c68748e75f0b8d57b49ce10fdf2303f8931a804c7d1f2",
-      "reason": "mean volume <= -55 dB; manual rerecording required",
-      "meanDb": -55.5,
-      "peakDb": -33.5
     }
   ],
   "unrecorded": [

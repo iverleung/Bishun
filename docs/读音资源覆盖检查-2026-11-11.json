@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "scope": "12 supplied textbooks: recognition, writing and word characters",
   "dictionary": "cnchar 3.2.6",
-  "catalogSha256": "f097ac50f6d007dbe4160f455e0348d7cbc2a414011fc54c31c586ecdddf08cc",
+  "catalogSha256": "7c3fa2414095e0b6941efee292c26e30763bdb737b38a6a3056caa3cb55b570f",
   "totals": {
     "characters": 2983,
-    "full": 2940,
-    "partial": 18,
-    "noAudioCount": 25,
+    "full": 2952,
+    "partial": 16,
+    "noAudioCount": 15,
     "noDictionaryCount": 0,
-    "noAudioCharacters": "净嘛境局康慷敬朦杂橘烤砸竞竟糠纳缓考莱菊萌蹦迸镜静",
+    "noAudioCharacters": "净嘛境局敬朦橘竞竟纳莱菊萌镜静",
     "noDictionaryCharacters": "",
-    "coveredReadings": 1141,
-    "missingReadings": 17
+    "coveredReadings": 1146,
+    "missingReadings": 12
   },
   "books": [
     {
@@ -48,39 +48,39 @@
       "title": "二年级上册",
       "sourceSha256": "1536f932cedacca545656c2a5b48974e46220abc9648ce48b058c8d29c9dd76a",
       "characters": 759,
-      "full": 748,
+      "full": 749,
       "partial": 8,
-      "noAudioCount": 3,
+      "noAudioCount": 2,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "敬考镜",
+      "noAudioCharacters": "敬镜",
       "noDictionaryCharacters": "",
       "annotatedRecords": 732,
-      "annotatedWithAudio": 726
+      "annotatedWithAudio": 727
     },
     {
       "id": "g2-second",
       "title": "二年级下册",
       "sourceSha256": "cfe0d084751280e33884eae98881245c4708e07595d0ec71f37a0677e974fdc0",
       "characters": 786,
-      "full": 773,
+      "full": 775,
       "partial": 6,
-      "noAudioCount": 7,
+      "noAudioCount": 5,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "净嘛境烤竟菊蹦",
+      "noAudioCharacters": "净嘛境竟菊",
       "noDictionaryCharacters": "",
       "annotatedRecords": 465,
-      "annotatedWithAudio": 457
+      "annotatedWithAudio": 459
     },
     {
       "id": "g3-first",
       "title": "三年级上册",
       "sourceSha256": "b4149f9279460a18eade6830ba6abcc10bec6287d1ce1a947140233ad4113c91",
       "characters": 679,
-      "full": 665,
+      "full": 666,
       "partial": 7,
-      "noAudioCount": 7,
+      "noAudioCount": 6,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "净局橘考菊萌静",
+      "noAudioCharacters": "净局橘菊萌静",
       "noDictionaryCharacters": "",
       "annotatedRecords": 277,
       "annotatedWithAudio": 274
@@ -104,28 +104,28 @@
       "title": "四年级上册",
       "sourceSha256": "8e24c77e53ee3f41538fc71534a6dc0e5ed979de52acc5145df260d3fb8e3ede",
       "characters": 635,
-      "full": 626,
+      "full": 629,
       "partial": 1,
-      "noAudioCount": 8,
+      "noAudioCount": 5,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "康敬砸竞竟缓镜静",
+      "noAudioCharacters": "敬竞竟镜静",
       "noDictionaryCharacters": "",
       "annotatedRecords": 265,
-      "annotatedWithAudio": 261
+      "annotatedWithAudio": 264
     },
     {
       "id": "g4-second",
       "title": "四年级下册",
       "sourceSha256": "f519b4a56dfbe8f99f248f1282fd12a4bbaf5c3435e77bd3152c626cdf10b548",
       "characters": 652,
-      "full": 643,
+      "full": 647,
       "partial": 1,
-      "noAudioCount": 8,
+      "noAudioCount": 4,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "局康慷朦杂糠纳静",
+      "noAudioCharacters": "局朦纳静",
       "noDictionaryCharacters": "",
       "annotatedRecords": 269,
-      "annotatedWithAudio": 265
+      "annotatedWithAudio": 268
     },
     {
       "id": "g5-first",
@@ -146,25 +146,25 @@
       "title": "五年级下册",
       "sourceSha256": "66fa91c5bc7f0efcd8443cdd944501fe988702cf17c6a2d92a995d36204502ae",
       "characters": 513,
-      "full": 500,
-      "partial": 7,
-      "noAudioCount": 6,
+      "full": 503,
+      "partial": 5,
+      "noAudioCount": 5,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "局敬莱萌迸静",
+      "noAudioCharacters": "局敬莱萌静",
       "noDictionaryCharacters": "",
       "annotatedRecords": 212,
-      "annotatedWithAudio": 207
+      "annotatedWithAudio": 208
     },
     {
       "id": "g6-first",
       "title": "六年级上册",
       "sourceSha256": "b0f2e609c0e2d6dc97a5073b1597a25b98e5937e23d60e7fa15d7729ecbe0173",
       "characters": 492,
-      "full": 482,
+      "full": 484,
       "partial": 4,
-      "noAudioCount": 6,
+      "noAudioCount": 4,
       "noDictionaryCount": 0,
-      "noAudioCharacters": "嘛境敬砸蹦静",
+      "noAudioCharacters": "嘛境敬静",
       "noDictionaryCharacters": "",
       "annotatedRecords": 0,
       "annotatedWithAudio": 0
@@ -186,11 +186,6 @@
   ],
   "missingReadings": [
     {
-      "reading": "bèng",
-      "characters": "绷蚌蹦迸",
-      "characterCount": 4
-    },
-    {
       "reading": "chuo",
       "characters": "绰",
       "characterCount": 1
@@ -198,11 +193,6 @@
     {
       "reading": "dian",
       "characters": "点",
-      "characterCount": 1
-    },
-    {
-      "reading": "huǎn",
-      "characters": "缓",
       "characterCount": 1
     },
     {
@@ -214,16 +204,6 @@
       "reading": "jú",
       "characters": "局橘菊",
       "characterCount": 3
-    },
-    {
-      "reading": "kāng",
-      "characters": "康慷糠",
-      "characterCount": 3
-    },
-    {
-      "reading": "kǎo",
-      "characters": "烤考",
-      "characterCount": 2
     },
     {
       "reading": "luo",
@@ -264,11 +244,6 @@
       "reading": "zhuái",
       "characters": "转",
       "characterCount": 1
-    },
-    {
-      "reading": "zá",
-      "characters": "杂砸",
-      "characterCount": 2
     }
   ]
 }
