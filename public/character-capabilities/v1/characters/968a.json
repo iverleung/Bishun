@@ -1,0 +1,108 @@
+{
+  "glyphSha256": "0b0f3bdd6a17a6a51423fa6ababb2e1c252a1c9acc17df3e6ca04c00e9efff8e",
+  "strokeCount": 11,
+  "strokeNames": [
+    "横撇弯钩",
+    "竖",
+    "点",
+    "撇",
+    "横",
+    "撇",
+    "弯钩",
+    "撇",
+    "撇",
+    "撇",
+    "捺"
+  ],
+  "strokeNameStatus": "complete",
+  "strokeNameMeta": [
+    {
+      "index": 0,
+      "raw": "横折折折钩|横撇弯钩",
+      "normalized": "横撇弯钩",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 1,
+      "raw": "竖",
+      "normalized": "竖",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 2,
+      "raw": "点",
+      "normalized": "点",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 3,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 4,
+      "raw": "横",
+      "normalized": "横",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 5,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 6,
+      "raw": "弯钩",
+      "normalized": "弯钩",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 7,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 8,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 9,
+      "raw": "撇",
+      "normalized": "撇",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    },
+    {
+      "index": 10,
+      "raw": "捺",
+      "normalized": "捺",
+      "decision": "provisional",
+      "source": "cnchar-trad-order",
+      "review": "T-0015-cnchar-trad-3.2.6-medians-review"
+    }
+  ]
+}

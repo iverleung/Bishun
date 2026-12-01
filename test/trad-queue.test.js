@@ -78,6 +78,20 @@ test('generated queue removes all T-0012 Top 20 characters with complete baselin
     }
 });
 
+test('generated queue removes all T-0015 batch 3 characters with complete baseline names and resolved readings', () => {
+    const baseline = readBaseline();
+    const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
+    const queued = new Set(queue.queue.map(item => item.character));
+    for (const character of Array.from('頭見給兒聲員論義幾認變總結場計資區隊聽達強難設記類據邊規覺術領傳師讓識導爭運聯濟')) {
+        assert.equal(baseline.characters[character].strokeAvailability, 'complete', character);
+        assert.ok(baseline.characters[character].strokeDetails.every(detail => detail.name && detail.review === 'provisional'), character);
+        assert.equal(baseline.characters[character].readingState, 'resolved', character);
+        assert.equal(queued.has(character), false, `${character} 不应继续入队`);
+    }
+    assert.equal(queue.summary.queued, 210);
+    assert.equal(queue.summary.missingStrokeSlots, 3055);
+});
+
 test('generated queue removes all T-0014 batch 2 characters with complete baseline names and resolved readings', () => {
     const baseline = readBaseline();
     const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));

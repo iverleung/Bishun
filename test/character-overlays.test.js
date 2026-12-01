@@ -34,8 +34,8 @@ function playbackHarness({ fetchImpl = diskFetch, overlays } = {}) {
 
 test('target overlays bind the current glyph hash and stay provisional', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.3.0');
-    assert.equal(characters.length, 53);
+    assert.equal(manifest.version, '1.4.0');
+    assert.equal(characters.length, 93);
 
     const xue = loadOverlay('學');
     assert.equal(xue.strokeCount, 16);
@@ -77,8 +77,8 @@ test('target overlays bind the current glyph hash and stay provisional', () => {
 
 test('膽 overlay binds the current glyph hash and stays provisional', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.3.0');
-    assert.equal(characters.length, 53);
+    assert.equal(manifest.version, '1.4.0');
+    assert.equal(characters.length, 93);
     const overlay = loadOverlay('膽');
     assert.equal(overlay.strokeCount, 17);
     assert.equal(overlay.strokeNameStatus, 'complete');
@@ -102,11 +102,12 @@ test('膽 overlay binds the current glyph hash and stays provisional', () => {
 
 const tradTop20 = Array.from('愛語書門馬魚車東飛雲電龍龜鬱簡筆鳥長風國');
 const tradBatch2 = Array.from('說時來會對這們發後裡麼沒動開現當進點業將間問從實軍無與機應戰');
+const tradBatch3 = Array.from('頭見給兒聲員論義幾認變總結場計資區隊聽達強難設記類據邊規覺術領傳師讓識導爭運聯濟');
 
 test('T-0012 Top 20 overlays are complete, provisional, glyph-bound and audio-resolvable', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.3.0');
-    assert.equal(characters.length, 53);
+    assert.equal(manifest.version, '1.4.0');
+    assert.equal(characters.length, 93);
     assert.ok(manifest.datasets.some(dataset => dataset.id === 'tw-moe-18stroke-derived' && dataset.status === 'provisional'));
     const checksums = readJson('public/characters/2.0.1/checksums.json');
     const audioV1 = new Set(readJson('resources/stroke-audio-catalog.json').items.map(item => item.text));
@@ -161,8 +162,8 @@ test('T-0012 Top 20 overlays are complete, provisional, glyph-bound and audio-re
 
 test('T-0014 batch 2 overlays are complete, provisional, glyph-bound and audio-resolvable', () => {
     const { manifest, characters } = validateOverlayPackage();
-    assert.equal(manifest.version, '1.3.0');
-    assert.equal(characters.length, 53);
+    assert.equal(manifest.version, '1.4.0');
+    assert.equal(characters.length, 93);
     const checksums = readJson('public/characters/2.0.1/checksums.json');
     const audioV1 = new Set(readJson('resources/stroke-audio-catalog.json').items.map(item => item.text));
     const audioV2 = new Set(readJson('resources/stroke-audio-v2-catalog.json').items.map(item => item.text));
@@ -211,6 +212,63 @@ test('T-0014 batch 2 overlays are complete, provisional, glyph-bound and audio-r
     assert.equal(loadOverlay('機').strokeNames[13], '斜钩');
     assert.equal(loadOverlay('應').strokeNames[14], '卧钩');
     assert.equal(loadOverlay('戰').strokeNames[13], '斜钩');
+});
+
+test('T-0015 batch 3 overlays are complete, provisional, glyph-bound and audio-resolvable', () => {
+    const { manifest, characters } = validateOverlayPackage();
+    assert.equal(manifest.version, '1.4.0');
+    assert.equal(characters.length, 93);
+    const checksums = readJson('public/characters/2.0.1/checksums.json');
+    const audioV1 = new Set(readJson('resources/stroke-audio-catalog.json').items.map(item => item.text));
+    const audioV2 = new Set(readJson('resources/stroke-audio-v2-catalog.json').items.map(item => item.text));
+    let strokeSlots = 0;
+
+    for (const character of tradBatch3) {
+        const glyph = readJson(`public/characters/2.0.1/${character}.json`);
+        const entry = manifest.characters[character];
+        const overlay = loadOverlay(character);
+        assert.ok(entry, `${character} 必须登记到 manifest`);
+        assert.equal(entry.dataset, 'cnchar-trad-order', character);
+        assert.equal(entry.glyphSha256, checksums[`${character}.json`], character);
+        assert.equal(entry.strokeCount, glyph.strokes.length, character);
+        assert.equal(entry.strokeCount, glyph.medians.length, character);
+        assert.equal(overlay.glyphSha256, entry.glyphSha256, character);
+        assert.equal(overlay.strokeCount, entry.strokeCount, character);
+        assert.equal(overlay.strokeNameStatus, 'complete', character);
+        assert.equal(overlay.strokeNames.length, overlay.strokeCount, character);
+        assert.equal(overlay.strokeNameMeta.length, overlay.strokeCount, character);
+        assert.ok(overlay.strokeNames.every(name => typeof name === 'string' && name.length > 0 && !name.includes('|')), character);
+        assert.ok(overlay.strokeNameMeta.every((meta, index) => meta.index === index
+            && typeof meta.raw === 'string' && meta.raw.length > 0
+            && meta.normalized === overlay.strokeNames[index]
+            && meta.decision === 'provisional'
+            && meta.source === 'cnchar-trad-order'
+            && meta.review === 'T-0015-cnchar-trad-3.2.6-medians-review'), character);
+        for (const name of overlay.strokeNames) {
+            assert.ok(audioV1.has(name), `${character}: v1 缺少 ${name}`);
+            assert.ok(audioV2.has(name), `${character}: v2 缺少 ${name}`);
+        }
+        strokeSlots += overlay.strokeCount;
+    }
+    assert.equal(strokeSlots, 561);
+
+    assert.deepEqual(loadOverlay('聲').strokeNames.slice(8, 10), ['横折弯', '横撇']);
+    assert.equal(loadOverlay('義').strokeNames[10], '斜钩');
+    assert.equal(loadOverlay('幾').strokeNames[9], '斜钩');
+    assert.equal(loadOverlay('認').strokeNames[11], '卧钩');
+    assert.deepEqual(loadOverlay('總').strokeNames.slice(10, 15), ['横撇', '点', '横', '点', '卧钩']);
+    assert.equal(loadOverlay('資').strokeNames[3], '横撇');
+    assert.equal(loadOverlay('隊').strokeNames[0], '横撇弯钩');
+    assert.equal(loadOverlay('聽').strokeNames[19], '卧钩');
+    assert.deepEqual(loadOverlay('設').strokeNames.slice(8, 10), ['横折弯', '横撇']);
+    assert.equal(loadOverlay('據').strokeNames[5], '横撇');
+    assert.equal(loadOverlay('邊').strokeNames[8], '横钩');
+    assert.equal(loadOverlay('覺').strokeNames[12], '横钩');
+    assert.equal(loadOverlay('領').strokeNames[3], '横撇');
+    assert.equal(loadOverlay('識').strokeNames[16], '斜钩');
+    assert.equal(loadOverlay('運').strokeNames[1], '横钩');
+    assert.equal(loadOverlay('給').strokeNameMeta[3].raw, '点2');
+    assert.deepEqual(loadOverlay('認').strokeNameMeta.slice(9, 11).map(meta => meta.raw), ['点2', '点2']);
 });
 
 test('CharacterStore consumes the packaged overlay without upgrading review status', async () => {
@@ -310,6 +368,24 @@ test('CharacterStore.load consumes every T-0014 batch 2 overlay from real disk r
     const overlays = new CapabilityOverlays({ fetchImpl: diskFetch });
     const store = new CharacterStore({ fetchImpl: diskFetch, overlays });
     for (const character of tradBatch2) {
+        const expected = loadOverlay(character);
+        const record = await store.load(character);
+        assert.equal(record.glyphSha256, expected.glyphSha256, character);
+        assert.equal(record.data.strokes.length, expected.strokeCount, character);
+        assert.deepEqual(record.strokeNames, expected.strokeNames, character);
+        assert.equal(record.capability.strokeAvailability, 'complete', character);
+        assert.equal(record.capability.strokeDetails.length, expected.strokeCount, character);
+        assert.ok(record.capability.strokeDetails.every(detail => detail.review === 'provisional'), character);
+        assert.equal(record.capability.readingState, 'resolved', character);
+        assert.equal(record.contentReviewed, false, character);
+        assert.ok(record.overlaySignature, character);
+    }
+});
+
+test('CharacterStore.load consumes every T-0015 batch 3 overlay from real disk resources', async () => {
+    const overlays = new CapabilityOverlays({ fetchImpl: diskFetch });
+    const store = new CharacterStore({ fetchImpl: diskFetch, overlays });
+    for (const character of tradBatch3) {
         const expected = loadOverlay(character);
         const record = await store.load(character);
         assert.equal(record.glyphSha256, expected.glyphSha256, character);

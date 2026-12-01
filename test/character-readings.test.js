@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { characterReadingCandidates, fallbackReadingCandidates } from '../src/web/character-info.js';
 import { validateReadingCatalog } from '../tools/character-capabilities/check-readings.mjs';
 
-test('readings fallback upgrades to v1.3.0 while retaining every existing character', () => {
+test('readings fallback upgrades to v1.4.0 while retaining every existing character', () => {
     const { catalog, count } = validateReadingCatalog();
-    assert.equal(count, 731);
+    assert.equal(count, 764);
     assert.equal(catalog.schemaVersion, 1);
-    assert.equal(catalog.version, '1.3.0');
+    assert.equal(catalog.version, '1.4.0');
     assert.equal(catalog.source, 'canonical-example');
     assert.equal(catalog.review, 'provisional');
     assert.equal(catalog.entries['膽'], 'dǎn');
@@ -71,6 +71,31 @@ test('T-0014 resolves exactly the 18 previously unresolved batch 2 readings with
         assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
     }
     for (const character of Array.from('說時來會對這們發後裡麼沒動開現當進點業將間問從實軍無與機應戰')) {
+        assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
+    }
+});
+
+test('T-0015 resolves exactly the 33 previously unresolved batch 3 readings with complete common polyphones', () => {
+    const { catalog } = validateReadingCatalog();
+    const additions = {
+        '頭': ['tóu'], '見': ['jiàn', 'xiàn'], '兒': ['ér'], '聲': ['shēng'],
+        '員': ['yuán', 'yún', 'yùn'], '義': ['yì'], '幾': ['jī', 'jǐ'], '認': ['rèn'],
+        '變': ['biàn'], '總': ['zǒng'], '結': ['jié', 'jiē'], '場': ['chǎng', 'cháng'],
+        '計': ['jì'], '資': ['zī'], '區': ['qū', 'ōu'], '隊': ['duì', 'zhuì'],
+        '聽': ['tīng', 'tìng'], '達': ['dá', 'tà'], '強': ['qiáng', 'qiǎng', 'jiàng'],
+        '設': ['shè'], '記': ['jì'], '類': ['lèi'], '據': ['jù', 'jū'], '規': ['guī'],
+        '覺': ['jué', 'jiào'], '術': ['shù', 'zhú'], '師': ['shī'], '識': ['shí', 'zhì'],
+        '導': ['dǎo'], '爭': ['zhēng'], '運': ['yùn'], '聯': ['lián'], '濟': ['jì', 'jǐ'],
+    };
+    assert.equal(Object.keys(additions).length, 33);
+    assert.equal(Object.values(additions).flat().length, 50);
+    for (const [character, readings] of Object.entries(additions)) {
+        const stored = catalog.entries[character];
+        assert.deepEqual(Array.isArray(stored) ? stored : [stored], readings, character);
+        assert.equal(catalog.entrySources[character], 'moe-2021', character);
+        assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
+    }
+    for (const character of Array.from('頭見給兒聲員論義幾認變總結場計資區隊聽達強難設記類據邊規覺術領傳師讓識導爭運聯濟')) {
         assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
     }
 });
