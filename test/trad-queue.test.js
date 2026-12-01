@@ -88,8 +88,22 @@ test('generated queue removes all T-0015 batch 3 characters with complete baseli
         assert.equal(baseline.characters[character].readingState, 'resolved', character);
         assert.equal(queued.has(character), false, `${character} 不应继续入队`);
     }
-    assert.equal(queue.summary.queued, 210);
-    assert.equal(queue.summary.missingStrokeSlots, 3055);
+    assert.equal(queue.summary.queued, 160);
+    assert.equal(queue.summary.missingStrokeSlots, 2341);
+});
+
+test('generated queue removes all T-0016 batch 4 characters with complete baseline names and resolved readings', () => {
+    const baseline = readBaseline();
+    const queue = JSON.parse(fs.readFileSync(new URL('../docs/验收记录/trad-stroke-review-queue.json', import.meta.url), 'utf8'));
+    const queued = new Set(queue.queue.map(item => item.character));
+    for (const character of Array.from('親議證轉準遠單羅擊連調團價黨級離請際復線滿視須寫稱醫專費盡較僅選紅響雖參眾構節維劃敵陳態興驗責營夠續')) {
+        assert.equal(baseline.characters[character].strokeAvailability, 'complete', character);
+        assert.ok(baseline.characters[character].strokeDetails.every(detail => detail.name && detail.review === 'provisional'), character);
+        assert.equal(baseline.characters[character].readingState, 'resolved', character);
+        assert.equal(queued.has(character), false, `${character} 不应继续入队`);
+    }
+    assert.equal(queue.summary.queued, 160);
+    assert.equal(queue.summary.missingStrokeSlots, 2341);
 });
 
 test('generated queue removes all T-0014 batch 2 characters with complete baseline names and resolved readings', () => {
