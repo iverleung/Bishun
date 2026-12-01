@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "glyph": {
     "version": "2.0.1",
     "resourceSetSha256": "e6e8b67a4937133e114c72a658e20a12a132739e6ebfcc124a5e8e9d3adad041"
@@ -172,6 +172,186 @@
       "file": "characters/570b.json",
       "strokeCount": 11,
       "glyphSha256": "44bda532edf156094aaa540354d907826cdcf32a5011c42b6a665816e14b7dde",
+      "dataset": "cnchar-trad-order"
+    },
+    "說": {
+      "file": "characters/8aaa.json",
+      "strokeCount": 14,
+      "glyphSha256": "d1e1609e49de2e5e5760d2f8f8ca31eb45cffe515d4a5e9d1ca4ef1dfb3b5a8d",
+      "dataset": "cnchar-trad-order"
+    },
+    "時": {
+      "file": "characters/6642.json",
+      "strokeCount": 10,
+      "glyphSha256": "7bf841429ed2648a06a9c6965b936c4c79437a89da692229206b71b5b054a643",
+      "dataset": "cnchar-trad-order"
+    },
+    "來": {
+      "file": "characters/4f86.json",
+      "strokeCount": 8,
+      "glyphSha256": "d5e4aba4c3d6a4cac89a54ace08d7e5d0bf3e5f7d9833e8a5fae9f4164a042c9",
+      "dataset": "cnchar-trad-order"
+    },
+    "會": {
+      "file": "characters/6703.json",
+      "strokeCount": 13,
+      "glyphSha256": "fc2c7b8718dc4883b54e3a3a491faa05ff7798d3d521c2ffc043fd70ba4f405f",
+      "dataset": "cnchar-trad-order"
+    },
+    "對": {
+      "file": "characters/5c0d.json",
+      "strokeCount": 14,
+      "glyphSha256": "f5d4861fecc2f0404ae9e24b9ae5a70a3aada75a2fdd77ca9567b1a455db3563",
+      "dataset": "cnchar-trad-order"
+    },
+    "這": {
+      "file": "characters/9019.json",
+      "strokeCount": 10,
+      "glyphSha256": "f8ff266ff4af62b01bceb0187e0bc6cc0d1bedc24fbb2ee89e32647acc9b648b",
+      "dataset": "cnchar-trad-order"
+    },
+    "們": {
+      "file": "characters/5011.json",
+      "strokeCount": 10,
+      "glyphSha256": "7e3488e884ac89b1f35fa57e7e5d94782f38c57ac8a5b0ec9f1c11ffdac98207",
+      "dataset": "cnchar-trad-order"
+    },
+    "發": {
+      "file": "characters/767c.json",
+      "strokeCount": 12,
+      "glyphSha256": "e492eb340a54a65937e2c73cb9d444254ee824314aa0e1862c3c766760f30638",
+      "dataset": "cnchar-trad-order"
+    },
+    "後": {
+      "file": "characters/5f8c.json",
+      "strokeCount": 9,
+      "glyphSha256": "ba5273ed06711b9f8b94f5af8dd3aef174c07dd7b62a2d73ac171e749b47dbef",
+      "dataset": "cnchar-trad-order"
+    },
+    "裡": {
+      "file": "characters/88e1.json",
+      "strokeCount": 12,
+      "glyphSha256": "c9ae7c02ca1fd9efd34401173f912846462717c999ca3e587ace9b6cd62c0d87",
+      "dataset": "cnchar-trad-order"
+    },
+    "麼": {
+      "file": "characters/9ebc.json",
+      "strokeCount": 14,
+      "glyphSha256": "5c0d3668da819869fadee601e28ec4f2e408f875c24d43cd5b0c0b7458f8350a",
+      "dataset": "cnchar-trad-order"
+    },
+    "沒": {
+      "file": "characters/6c92.json",
+      "strokeCount": 7,
+      "glyphSha256": "434f0dbca19422052146d78858e054e23a50f5c786d8a65e89710a66f5ba41e9",
+      "dataset": "cnchar-trad-order"
+    },
+    "動": {
+      "file": "characters/52d5.json",
+      "strokeCount": 11,
+      "glyphSha256": "76f3a4da8859042316427360c00c658b9c7fe83d2a89d1d452a47860ad97f3b2",
+      "dataset": "cnchar-trad-order"
+    },
+    "開": {
+      "file": "characters/958b.json",
+      "strokeCount": 12,
+      "glyphSha256": "52c3bd395af7dfd259b7924c5d20de72254e06e57a19ac0096fbbd6dd5686217",
+      "dataset": "cnchar-trad-order"
+    },
+    "現": {
+      "file": "characters/73fe.json",
+      "strokeCount": 11,
+      "glyphSha256": "0f27db6c73a1d081e5637a26396ac52cf8015a6986319db2d0ba5b187c1de034",
+      "dataset": "cnchar-trad-order"
+    },
+    "當": {
+      "file": "characters/7576.json",
+      "strokeCount": 13,
+      "glyphSha256": "5ddf16db40377fcdb9eb3d79edf57f0116b2b37a266b3a4c25046d5f747ffdc3",
+      "dataset": "cnchar-trad-order"
+    },
+    "進": {
+      "file": "characters/9032.json",
+      "strokeCount": 11,
+      "glyphSha256": "843b2dcfc8c53ee13bb535ff3c4a1d7797f25e698f2e391fa94672ac441314cf",
+      "dataset": "cnchar-trad-order"
+    },
+    "點": {
+      "file": "characters/9ede.json",
+      "strokeCount": 17,
+      "glyphSha256": "1a356d2a556f75e1295936ad0e26fe64f1181899e3539b5e696b8053e127c932",
+      "dataset": "cnchar-trad-order"
+    },
+    "業": {
+      "file": "characters/696d.json",
+      "strokeCount": 13,
+      "glyphSha256": "2bd077340ad0aea6e69dd0fb71963d61a678efed542124ddd106ed33abcfe91d",
+      "dataset": "cnchar-trad-order"
+    },
+    "將": {
+      "file": "characters/5c07.json",
+      "strokeCount": 11,
+      "glyphSha256": "29e999d2a2cb9571f49020484e581d1d704c38d94764a4a5677a3a579a97de3e",
+      "dataset": "cnchar-trad-order"
+    },
+    "間": {
+      "file": "characters/9593.json",
+      "strokeCount": 12,
+      "glyphSha256": "d29c42f16303ff9d210bbc367967b23b6ffacb00b68f3e4a98e0be4416719a43",
+      "dataset": "cnchar-trad-order"
+    },
+    "問": {
+      "file": "characters/554f.json",
+      "strokeCount": 11,
+      "glyphSha256": "4e7b13cc3135e205ff2b917bf2c558f58910c3d708391b0e947e1f98d590953a",
+      "dataset": "cnchar-trad-order"
+    },
+    "從": {
+      "file": "characters/5f9e.json",
+      "strokeCount": 11,
+      "glyphSha256": "1761e57b79358524364d1968d1a920ae1adeeb35bb05a805c0a8b5a48993c08a",
+      "dataset": "cnchar-trad-order"
+    },
+    "實": {
+      "file": "characters/5be6.json",
+      "strokeCount": 14,
+      "glyphSha256": "bfaea305a8513455e74d1e147c3d3e488871d344a6326ba43d5bcdee8bed5f03",
+      "dataset": "cnchar-trad-order"
+    },
+    "軍": {
+      "file": "characters/8ecd.json",
+      "strokeCount": 9,
+      "glyphSha256": "8712be42788260e3cbc15af9d00b0b5ab2f33d2c69c5b9548fb9dacc8ef9a06c",
+      "dataset": "cnchar-trad-order"
+    },
+    "無": {
+      "file": "characters/7121.json",
+      "strokeCount": 12,
+      "glyphSha256": "245f5c9c71e89fb6e9ae0f828a3a6b5a38b17de5f2467176c8464ef17499420c",
+      "dataset": "cnchar-trad-order"
+    },
+    "與": {
+      "file": "characters/8207.json",
+      "strokeCount": 13,
+      "glyphSha256": "6e7ed574cb67b099ba87d269ce1892b9ddddcf059588c1d5a5a93165ff70713f",
+      "dataset": "cnchar-trad-order"
+    },
+    "機": {
+      "file": "characters/6a5f.json",
+      "strokeCount": 16,
+      "glyphSha256": "d28e545c27ae218503f606defd3ef5d886b0cd5366cd6e48e99ba4e9a017d24c",
+      "dataset": "cnchar-trad-order"
+    },
+    "應": {
+      "file": "characters/61c9.json",
+      "strokeCount": 17,
+      "glyphSha256": "51d6b4ca50516e2918c7d71f0bdf0f80d4278e3394530f434fc42d596443203a",
+      "dataset": "cnchar-trad-order"
+    },
+    "戰": {
+      "file": "characters/6230.json",
+      "strokeCount": 16,
+      "glyphSha256": "dde34434ad6f9de68193777a717355f3ac77d8a8616918865dbe781d2f1608e6",
       "dataset": "cnchar-trad-order"
     }
   }

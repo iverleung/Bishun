@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { characterReadingCandidates, fallbackReadingCandidates } from '../src/web/character-info.js';
 import { validateReadingCatalog } from '../tools/character-capabilities/check-readings.mjs';
 
-test('readings fallback upgrades to v1.2.0 while retaining every existing character', () => {
+test('readings fallback upgrades to v1.3.0 while retaining every existing character', () => {
     const { catalog, count } = validateReadingCatalog();
-    assert.equal(count, 713);
+    assert.equal(count, 731);
     assert.equal(catalog.schemaVersion, 1);
-    assert.equal(catalog.version, '1.2.0');
+    assert.equal(catalog.version, '1.3.0');
     assert.equal(catalog.source, 'canonical-example');
     assert.equal(catalog.review, 'provisional');
     assert.equal(catalog.entries['膽'], 'dǎn');
@@ -51,6 +51,27 @@ test('new common traditional readings are single values with a verifiable provis
         assert.equal(catalog.entries[character], reading);
         assert.equal(catalog.entrySources[character], 'moe-2021');
         assert.deepEqual(characterReadingCandidates(character), [{ value: reading, source: 'moe-2021' }]);
+    }
+});
+
+test('T-0014 resolves exactly the 18 previously unresolved batch 2 readings with complete common polyphones', () => {
+    const { catalog } = validateReadingCatalog();
+    const additions = {
+        '時': ['shí'], '來': ['lái'], '會': ['huì', 'kuài'], '裡': ['lǐ'],
+        '現': ['xiàn'], '進': ['jìn'], '點': ['diǎn'], '業': ['yè'],
+        '將': ['jiāng', 'jiàng', 'qiāng'], '間': ['jiān', 'jiàn'],
+        '從': ['cóng', 'zòng'], '實': ['shí'], '軍': ['jūn'],
+        '無': ['wú', 'mó'], '與': ['yǔ', 'yù', 'yú'], '機': ['jī'],
+        '應': ['yīng', 'yìng'], '戰': ['zhàn'],
+    };
+    for (const [character, readings] of Object.entries(additions)) {
+        const stored = catalog.entries[character];
+        assert.deepEqual(Array.isArray(stored) ? stored : [stored], readings, character);
+        assert.equal(catalog.entrySources[character], 'moe-2021', character);
+        assert.deepEqual(characterReadingCandidates(character), readings.map(value => ({ value, source: 'moe-2021' })), character);
+    }
+    for (const character of Array.from('說時來會對這們發後裡麼沒動開現當進點業將間問從實軍無與機應戰')) {
+        assert.ok(characterReadingCandidates(character).length > 0, `${character} 必须有读音`);
     }
 });
 
