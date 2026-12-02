@@ -104,7 +104,7 @@ input[type="radio"], input[type="checkbox"] { width: 18px; height: 18px; }
     .site-header { padding: max(20px, env(safe-area-inset-top)) 20px 20px; }
     .workspace { padding: 0 16px; }
     .search-field input { font-size: 20px; padding: 12px 6px; }
-    .search-field .primary span { display: none; }
+    .search-field .primary span[aria-hidden="true"] { display: none; }
     .search-field > .primary { padding: 12px 16px; }
     .character-lane { gap: 12px; width: calc(100% + 32px); margin-left: -16px; -webkit-mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
     .character-queue { gap: 10px; padding: 6px 2px; }
