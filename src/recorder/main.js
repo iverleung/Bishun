@@ -1,7 +1,7 @@
 import { createZip } from './archive.js';
 import { openRecordingStore } from './store.js';
 import { analyzeRecording, QUALITY_FLAGS, recordingIdentity } from './quality.js';
-import { exportManifestEntry, exportRecordingName, recordingTasks } from './tasks.js';
+import { exportManifestEntry, exportManifestMetadata, exportRecordingName, recordingTasks } from './tasks.js';
 
 const MAX_RECORDING_MS = 10000;
 const MIN_RECORDING_MS = 300;
@@ -109,7 +109,9 @@ function render() {
   const isRecording = state === 'recording';
   elements.recordingTitle.textContent = task.title;
   document.title = task.title;
-  elements.recordHint.textContent = `按住下方按钮，读完当前${task.noun}后松开`;
+  elements.recordHint.textContent = task.language === 'yue'
+    ? '按住下方按钮，用粤语读出当前笔画名称后松开'
+    : `按住下方按钮，读完当前${task.noun}后松开`;
   elements.recordingFilterLabel.textContent = `筛选${task.noun}`;
   elements.readingSelectLabel.textContent = `跳转到${task.noun}`;
   elements.recordingNavigation.setAttribute('aria-label', `切换${task.noun}`);
@@ -603,7 +605,7 @@ async function exportRecordings() {
     records.sort((left, right) => byReading.get(left.reading).position - byReading.get(right.reading).position);
     const manifest = records.map(record => exportManifestEntry(mode, byReading.get(record.reading), record));
     const archive = await createZip([
-      { name: 'manifest.json', data: JSON.stringify({ schemaVersion: 1, ...(mode === 'strokes' ? { kind: 'strokes' } : {}), recordings: manifest }, null, 2) },
+      { name: 'manifest.json', data: JSON.stringify({ ...exportManifestMetadata(mode), recordings: manifest }, null, 2) },
       ...records.map(record => ({
         name: exportRecordingName(mode, byReading.get(record.reading), record),
         data: record.blob,

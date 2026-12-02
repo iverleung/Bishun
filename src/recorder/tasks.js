@@ -18,22 +18,35 @@ const strokeItems = strokeCatalog.items.map((entry, index) => ({
 
 export const recordingTasks = Object.freeze({
   pinyin: {
-    title: '拼音录音', noun: '拼音', databaseMode: 'pinyin',
+    title: '拼音录音', noun: '拼音', databaseMode: 'pinyin', kind: 'pinyin',
     storageKey: 'bishun-pinyin-recorder-current', archiveName: 'bishun-pinyin', items: pinyinItems,
   },
   strokes: {
-    title: '笔画录音', noun: '笔画', databaseMode: 'strokes',
+    title: '笔画录音', noun: '笔画', databaseMode: 'strokes', kind: 'strokes', language: 'cmn',
     storageKey: 'bishun-stroke-recorder-current', archiveName: 'bishun-strokes', items: strokeItems,
+  },
+  'strokes-yue': {
+    title: '粤语笔画录音', noun: '粤语笔画', databaseMode: 'strokes-yue', kind: 'strokes', language: 'yue',
+    storageKey: 'bishun-stroke-yue-recorder-current', archiveName: 'bishun-strokes-yue', items: strokeItems,
   },
 });
 
 export function exportRecordingName(mode, item, record) {
-  const identity = mode === 'strokes' ? `${item.reading}_${item.label}` : item.reading;
+  const identity = recordingTasks[mode].kind === 'strokes' ? `${item.reading}_${item.label}` : item.reading;
   return recordingFileName(identity, item.position, record.mimeType);
 }
 
+export function exportManifestMetadata(mode) {
+  const task = recordingTasks[mode];
+  return {
+    schemaVersion: 1,
+    ...(task.kind === 'strokes' ? { kind: 'strokes' } : {}),
+    ...(task.language === 'yue' ? { language: 'yue' } : {}),
+  };
+}
+
 export function exportManifestEntry(mode, item, record) {
-  const identity = mode === 'strokes'
+  const identity = recordingTasks[mode].kind === 'strokes'
     ? { id: item.reading, text: item.label }
     : { reading: item.reading };
   return {

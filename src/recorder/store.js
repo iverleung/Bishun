@@ -1,4 +1,9 @@
 const DATABASE_NAME = 'bishun-pinyin-recorder';
+const DATABASE_NAMES = Object.freeze({
+  pinyin: DATABASE_NAME,
+  strokes: 'bishun-stroke-recorder',
+  'strokes-yue': 'bishun-stroke-yue-recorder',
+});
 const STORE_NAME = 'recordings';
 const REVIEW_STORE_NAME = 'reviews';
 
@@ -18,7 +23,7 @@ function transactionDone(transaction) {
 }
 
 export async function openRecordingStore(mode = 'pinyin') {
-  const databaseName = mode === 'strokes' ? 'bishun-stroke-recorder' : DATABASE_NAME;
+  const databaseName = DATABASE_NAMES[mode] || DATABASE_NAME;
   const database = await new Promise((resolve, reject) => {
     const request = indexedDB.open(databaseName, 2);
     request.onupgradeneeded = () => {

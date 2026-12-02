@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { crc32 } from 'node:zlib';
 import { audioExtension, createZip, recordingFileName } from '../src/recorder/archive.js';
 import { analyzePcm, analyzeRecording, recordingIdentity } from '../src/recorder/quality.js';
-import { exportManifestEntry, recordingTasks } from '../src/recorder/tasks.js';
+import { exportManifestEntry, exportManifestMetadata, recordingTasks } from '../src/recorder/tasks.js';
 
 const viewOf = bytes => new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
 
@@ -77,10 +77,28 @@ test('analysis failures stay attached to the original recording identity', async
 test('stroke tasks use canonical IDs without changing pinyin identities', () => {
   assert.equal(recordingTasks.pinyin.items.length, 1494);
   assert.equal(recordingTasks.strokes.items.length, 31);
+  assert.equal(recordingTasks['strokes-yue'].items.length, 31);
   assert.equal(recordingTasks.pinyin.items[0].reading, 'ā');
   assert.equal(recordingTasks.pinyin.items[0].label, 'ā');
   assert.ok(recordingTasks.strokes.items.every(item => /^stroke-[a-f0-9]{12}$/.test(item.reading)));
   assert.equal(recordingTasks.strokes.items.find(item => item.label === '横').reading, 'stroke-f8c6e3e86baa');
+  assert.deepEqual(recordingTasks['strokes-yue'].items, recordingTasks.strokes.items);
+  assert.equal(recordingTasks.strokes.databaseMode, 'strokes');
+  assert.equal(recordingTasks['strokes-yue'].databaseMode, 'strokes-yue');
+  assert.notEqual(recordingTasks.strokes.storageKey, recordingTasks['strokes-yue'].storageKey);
+  assert.notEqual(recordingTasks.strokes.archiveName, recordingTasks['strokes-yue'].archiveName);
+});
+
+test('Cantonese stroke exports keep stable IDs with an explicit language and separate archive', () => {
+  const record = { reading: 'stroke-f8c6e3e86baa', mimeType: 'audio/mp4', durationMs: 1300, createdAt: '2026-12-02T00:00:00.000Z' };
+  const item = recordingTasks['strokes-yue'].items.find(item => item.reading === record.reading);
+  assert.deepEqual(exportManifestMetadata('strokes-yue'), { schemaVersion: 1, kind: 'strokes', language: 'yue' });
+  assert.deepEqual(exportManifestMetadata('strokes'), { schemaVersion: 1, kind: 'strokes' });
+  assert.deepEqual(exportManifestMetadata('pinyin'), { schemaVersion: 1 });
+  assert.deepEqual(exportManifestEntry('strokes-yue', item, record), {
+    id: 'stroke-f8c6e3e86baa', text: '横', file: '0009_stroke-f8c6e3e86baa_横.m4a',
+    durationMs: 1300, mimeType: 'audio/mp4', createdAt: '2026-12-02T00:00:00.000Z',
+  });
 });
 
 test('stroke exports bind IDs and names while pinyin export fields stay compatible', () => {
