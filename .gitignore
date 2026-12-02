@@ -46,6 +46,7 @@ ios/DerivedData/
 ios/App/App/public/
 ios/App/App/capacitor.config.json
 android/.gradle/
+android/app/.cxx/
 android/app/build/
 android/local.properties
 android/app/src/main/assets/public/
@@ -56,6 +57,7 @@ ios/App/App/SecureAudio/
 ios/App/App/NativeAudioKey.swift
 android/app/src/main/assets/secure-audio/
 android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java
+android/app/src/main/cpp/native_audio_key_material.cpp
 
 # Local verification artifacts (logs, xcresult, scripts)
 tmp/

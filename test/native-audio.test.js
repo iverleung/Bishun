@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './app-audio-package.test.js';
 import { NativeAudio } from '../src/platform/audio/native-audio.js';
 import { createAudioChannel } from '../src/platform/audio/create-audio-channel.js';
 import { StrokeAudio } from '../src/playback/stroke-audio.js';

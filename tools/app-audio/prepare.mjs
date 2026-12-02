@@ -14,7 +14,7 @@ const key = crypto.randomBytes(32);
 const mask = crypto.randomBytes(32);
 const obfuscated = Buffer.from(key.map((value, index) => value ^ mask[index]));
 const swiftBytes = bytes => bytes.map(value => `0x${value.toString(16).padStart(2, '0')}`).join(', ');
-const javaBytes = bytes => Array.from(bytes, value => `(byte) 0x${value.toString(16).padStart(2, '0')}`).join(', ');
+const cppBytes = bytes => Array.from(bytes, value => `0x${value.toString(16).padStart(2, '0')}`).join(', ');
 
 for (const directory of [
   path.join(root, 'ios/App/App/SecureAudio'),
@@ -37,5 +37,9 @@ for (const directory of [
 }
 
 fs.writeFileSync(path.join(root, 'ios/App/App/NativeAudioKey.swift'), `// Generated locally; never commit key material.\nimport Foundation\n\nenum NativeAudioKey {\n    static let masked: [UInt8] = [${swiftBytes(obfuscated)}]\n    static let mask: [UInt8] = [${swiftBytes(mask)}]\n    static var value: Data { Data(masked.enumerated().map { $0.element ^ mask[$0.offset] }) }\n}\n`);
-fs.writeFileSync(path.join(root, 'android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java'), `// Generated locally; never commit key material.\npackage net.icomes.bishun;\n\nfinal class NativeAudioKey {\n    private static final byte[] MASKED = { ${javaBytes(obfuscated)} };\n    private static final byte[] MASK = { ${javaBytes(mask)} };\n    private NativeAudioKey() {}\n    static byte[] value() {\n        byte[] value = new byte[MASKED.length];\n        for (int i = 0; i < value.length; i++) value[i] = (byte) (MASKED[i] ^ MASK[i]);\n        return value;\n    }\n}\n`);
+const androidCppDirectory = path.join(root, 'android/app/src/main/cpp');
+fs.mkdirSync(androidCppDirectory, { recursive: true });
+fs.writeFileSync(path.join(androidCppDirectory, 'native_audio_key_material.cpp'), `// Generated locally; never commit key material.\n#include <array>\n#include <cstdint>\n\nnamespace bishun::audio {\nextern const std::array<std::uint8_t, 32> maskedKey = { ${cppBytes(obfuscated)} };\nextern const std::array<std::uint8_t, 32> keyMask = { ${cppBytes(mask)} };\n}  // namespace bishun::audio\n`);
+// Remove the legacy DEX key source so Debug builds cannot retain the old key material.
+fs.rmSync(path.join(root, 'android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java'), { force: true });
 console.log(`Prepared ${items.length} AES-256-GCM recordings; generated key files are ignored by Git.`);
