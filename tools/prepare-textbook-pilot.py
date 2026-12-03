@@ -15,14 +15,17 @@ spec.loader.exec_module(proof)
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description='Prepare the 12 textbook volumes from local, source-checked files.')
 parser.add_argument('--refs-dir', help='Directory holding the 12 PDFs and the workbook; defaults to <repo>/refs.')
-args, _unknown = parser.parse_known_args()
+args = parser.parse_args()  # 写脚本不接受未知参数：拼错的 --refs-dir 必须显式失败
 if args.refs_dir:
     candidate = Path(args.refs_dir).expanduser()
     proof.REFS_DIR = candidate if candidate.is_absolute() else ROOT / candidate
 SOURCE = ROOT / 'resources/textbooks/proofread-corrections.json'
 corrections = json.loads(SOURCE.read_text(encoding='utf-8'))
 for path, expected in corrections['sourceHashes'].items():
-    if proof.file_hash(proof.REFS_DIR / Path(path).name) != expected:
+    logical = Path(path)
+    if logical.parts[:1] != ('refs',):
+        raise ValueError(f'Unexpected source ID (must start with refs/): {path}')
+    if proof.file_hash(proof.REFS_DIR / Path(*logical.parts[1:])) != expected:
         raise ValueError(f'Source changed; re-proofread before preparing: {path}')
 results = proof.proofread()
 workbook = openpyxl.load_workbook(proof.REFS_DIR / proof.WORKBOOK_NAME, read_only=True, data_only=True)

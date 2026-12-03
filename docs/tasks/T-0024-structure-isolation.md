@@ -3,7 +3,7 @@ id: T-0024
 title: 重写前仓库结构隔离（A0/A1/A2/A4/A5）
 status: in-review
 owner: "Doubao/doubao"
-reviewer: "待独立会话复核"
+reviewer: "Claude Code（R1/R2 独立会话，见 docs/reviews/20261204-claude-T-0024-review.md 与 -r2.md）"
 depends: []
 scope:
   - .gitignore
@@ -18,11 +18,15 @@ scope:
   - docs/tasks/T-0024-structure-isolation.md
   - docs/handoffs/20261204-doubao-T-0024.md
   - docs/issues/ISS-0005-readme-ahead-of-dependencies.md
+  - docs/issues/ISS-0004-proofread-check-source-mismatch.md
+  - docs/Flutter重写方案.md
+  - docs/reviews/20261204-claude-T-0024-review.md
+  - docs/reviews/20261204-claude-T-0024-review-r2.md
 ---
 
 ## 目标
 
-按 `docs/仓库结构评估.md` v0.2（已并入 Claude 结构评审）执行阶段 A 的隔离动作，为 Flutter 重写腾出干净边界。**不做目录搬家，不提交 Git。**
+按 `docs/仓库结构评估.md` v0.2（已并入 Claude 结构评审）执行阶段 A 的隔离动作，为 Flutter 重写腾出干净边界。**不做目录搬家。**
 
 ## 范围与不做
 
@@ -40,11 +44,12 @@ scope:
 - [x] `refs/` 备份 14 个文件全部 SHA-256 校验通过；`pinyin-record/` 备份 3,005 个文件全部校验通过。
 - [x] `proofread-textbooks.py` 与 `prepare-textbook-pilot.py` 都支持 `--refs-dir`；`WORKBOOK` 逻辑 ID 恢复为 `refs/<xlsx>`，实测该键存在于 corrections 且本地/备份两处哈希都与记录一致（见交接 R1）。
 - [x] `npm run docs:check` 通过。
-- [x] 独立会话复核：`docs/reviews/20261204-claude-T-0024-review.md`（R1 的 B1 已修）。
+- [x] 独立评审 R1：`docs/reviews/20261204-claude-T-0024-review.md`（B1 已修）。
+- [x] 二次评审 R2：`docs/reviews/20261204-claude-T-0024-review-r2.md`（有条件通过：B1 静态闭合，可进 M0；pack 量化与文档同步项按 R2 优先级处理）。
 - [x] R1 的 B2（README 先于依赖提交）已决策为“保留现状、待 T-0022/T-0023 提交时消解”，记录为 `ISS-0005`。
-- [ ] `proofread-textbooks.py --check` 当前在任何路径下都失败（HEAD 原版同样失败，见 ISS-0004），不属本任务回归。
+- [x] `proofread-textbooks.py --check` 在当前已测的默认与备份输入下均于 row 49 失败（HEAD 原版同样失败）；按 ISS-0004 跟踪，不属本任务回归。
 
 ## 备注
 
-- 已提交 `efdff51`（结构）与 `3a0ef0b`（方案），后续 R1 修复另起提交；`public/` 源/产物分离推迟到阶段 B，前置是干净环境可生成或不可变备份方案。
+- 已提交 `efdff51`（结构）、`3a0ef0b`（方案）、`0c59a4a`（R1 修复）、`80a3a7f`（B2 决策）；`public/` 源/产物分离推迟到阶段 B，前置是干净环境可生成或不可变备份方案。
 - `refs/` 物理目录仍留在工作区（只做外部备份 + 参数化），避免打断 `sourceHashes` 哈希链。

@@ -23,7 +23,7 @@ python3 tools/proofread-textbooks.py --check --refs-dir /Users/iver/Backups/bish
 失败点相同：
 
 ```text
-File "tools/proofread-textbooks.py", line 215, in proofread
+File "tools/proofread-textbooks.py", line 217, in proofread   # R1 前为 215
     raise ValueError(f"{name} row {x['row']}: source lesson/type mismatch")
 ValueError: 一年级上册 row 49: source lesson/type mismatch
 ```

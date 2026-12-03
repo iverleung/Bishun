@@ -66,12 +66,12 @@ glyphs.pack（≈10.4 MB，按需随机读）
   每条记录（逐条 deflate 压缩）:
     u16 strokeCount | u16 medianCount
     strokes:  strokeCount × { u16 opCount, ops[opCount] }
-              op = u8（0=Z, 1=M, 2=L, 3=Q, 4=C）+ int16 坐标（1024 网格整数）
+              op = u8（0=Z, 1=M, 2=L, 3=Q, 4=C）+ int16 坐标（1/4 源单位定点）
     medians:  medianCount × { u16 pointCount, points[pointCount][2] int16 }
 ```
 
 **取舍说明**
-- 坐标量化到 1024 网格整数（E1：全库 9,574 字里 32 字含非整数坐标，其中 30 字只有 .25/.5/.75 刻度，在 1024 网格下**精确无损**；仅 `斃`、`瀉` 两个字共 4 个值带 1/9 类尾数，取整偏差 < 0.001 字符单位）。打包期对每个坐标做 `|scaled − round(scaled)| ≤ 0.5` 断言，超限**报错中止**，并在报告里列出被取整的字，不静默跳过。
+- 坐标用 **1/4 源单位定点**：`v_enc = round(4 × v_src)`，int16（源坐标上限 1024×4 = 4096，远低于 32767）。这样 `.25/.5/.75` 全部精确，不额外占字节。全量实测（E1）：medians 共 **1,258,516 个坐标值、9,574 字**，其中 **9,572 字完全无损**；仅 `斃`、`瀉` 共 **4 个值**需要取整，最大偏差 **0.1111 源单位**（< 半个编码步长 0.125）。打包期校验：① 值域必须在 `[0, 1024]`；② `|v_src − v_enc/4| ≤ 0.125`，超限报错中止；③ 报告最大偏差与 4 个被取整值，不静默跳过。
 - `radStrokes` 一期不打包（当前 UI 未使用部首笔顺标记），但保留其读取位置，避免二期改格式。
 - 不做曲线展平：保留 `Q/C` 原命令，渲染用 `Path.quadraticBezierTo/cubicTo`，视觉最接近现状。
 
@@ -118,7 +118,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 
 **前置条件（必须先做，否则第一天就脏）**
 
-1. **先补 `.gitignore` 再 `flutter create`**：`app/.dart_tool/`、`app/build/`、`app/assets/pack/`、`app/ios/Pods/`、Flutter ephemeral/generated 文件当前均未覆盖（`git check-ignore` 无命中）。顺序反了，第一次 `git status` 就会混入几十个构建产物目录。
+1. **先补 `.gitignore` 再 `flutter create`**：`app/.dart_tool/`、`app/build/`、`app/assets/pack/`、`app/ios/Pods/`、`.symlinks/`、嵌套 `.cxx/` 与签名材料已由 T-0024 补进根 `.gitignore`（合成路径探针命中）；`flutter create` 后必须对真实工程复测正反例，并检查模板自带的 `app/android/.gitignore` 是否额外忽略 wrapper jar。
 2. **原生音频不能“直接复用”**：`NativeAudioPlugin.swift/.java` 直接依赖 `CAPPlugin/@CapacitorPlugin`，Android 侧还牵 `JNI + CMakeLists + NDK + R8`。正确做法是**把 AES-GCM 解密与播放核心从 Capacitor 插件里剥出来**，Flutter 只暴露 `prepare/play/cancel` 三个方法，**解密后的字节不穿过 MethodChannel**。
 3. **构建脚本路径参数化**：`tools/app-audio/prepare.mjs` 与 `check-package.mjs` 目前硬编码根 `ios/`、`android/`，且 archive 模式不覆盖最终 `.aab`；需支持 `app/ios`、`app/android` 与 IPA/AAB 校验。
 4. **应用 ID 与并存**：两端现均为 `com.forceorigin.bishun`（Android namespace 仍是 `net.icomes.bishun`，套模板时不可误改）。新旧同 ID 不能同机共存，若要并排对照需用 dev suffix——但 suffix 会牵动 widget App Group、deep link 与音频配置，release 必须切回正式 ID。
@@ -163,7 +163,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 
 ### M1（1 周）二进制 pack 管线
 - 产出：`tools/app-pack/build-pack.mjs` 生成 `glyphs.pack/.idx`；`app/` 骨架可读字；`app/tool/verify_pack.dart`。
-- 验收（机器可判）：① 9,574 条全部入包，4 个非字形文件按 schema 跳过并**把许可文件 `ARPHICPL.TXT`/`SOURCE.txt` 随包保留**；② pack ≤ 10.6 MB、idx ≤ 120 KB；③ **全量 9,574 条逐字段往返等价（opcode、medians 点数与坐标），坐标允许 ≤1/1024 字符单位的量化误差**，不做抽样；④ 量化断言必须覆盖已实测的 32 个非整数坐标字（`薰`、`犁`、`斃`、`瀉` 等）；`斃`/`瀉` 的取整偏差要单独列在报告里，任何超过 1 个 1024 网格单位的偏差即失败；⑤ 性能在真机测（目标机 iPhone 12 级 + 中端 Android），报告冷读/热读/解压/对象构造四段耗时。
+- 验收（机器可判）：① 9,574 条全部入包，4 个非字形文件按 schema 跳过并**把许可文件 `ARPHICPL.TXT`/`SOURCE.txt` 随包保留**；② pack ≤ 10.6 MB、idx ≤ 120 KB；③ **全量 9,574 条逐字段往返等价**：解码值必须与“量化后的预期记录”逐字段完全相等（opcode、点数、每个坐标），不做抽样；原始 JSON 与解码值的比较另设容差 `|Δ| ≤ 0.125 源单位`，并输出偏差清单。④ 量化报告须含全库统计（值数、偏差为 0 的比例、最大偏差、被取整清单），`斃`/`瀉` 的 4 个值必须出现；任何值与 `round(4v)/4` 不等即失败。⑤ 性能在真机测（目标机 iPhone 12 级 + 中端 Android），报告冷读/热读/解压/对象构造四段耗时。
 
 ### M2（1.5–2 周）渲染核心
 - 产出：笔画渲染、单字动画、笔锋观感。
