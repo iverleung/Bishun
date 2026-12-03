@@ -2,6 +2,18 @@
 
 面向小朋友的汉字笔顺动画 Web 工具，支持多字顺序播放和笔画名称播报。项目使用 Vite、原生 JavaScript ES Modules 和 CSS，目前没有 UI 框架或动态后端。
 
+## 目录归属（重写期必须遵守）
+
+| 目录 | 归属 | 说明 |
+| --- | --- | --- |
+| 根 `ios/`、`android/` | 旧 Capacitor 壳 | 只服务现有 Web 打包上架；`npm run cap:sync`、`npm run cap:open:*` 默认操作这里。 |
+| `app/` | Flutter 重写工程 | 平台工程为 `app/ios`、`app/android`。**Flutter 构建一律在 `app/` 内进行。** |
+| `src/`、`public/`、`index.html`、`preview/`、`print/`、`record/`、`legacy/`、`vite.config.js` | Web 应用 | 构建输出 `dist/`；App 用的是同源的 `dist-app/`。 |
+| `resources/` | 教材等内容源 | 已是源数据；`public/textbooks/` 是生成产物。 |
+| `refs/` | 教材原件（不入 Git 的 PDF 与在册 xlsx） | 已外部备份；脚本可用 `--refs-dir` 指向备份。 |
+
+两侧构建不要互相借用路径：Xcode 打开工程时显式指定 `-project`／`-workspace`、`-scheme`、`-derivedDataPath`；Gradle 用 `-p` 指定工程根。清理 DerivedData 前先确认它属于哪一侧。
+
 ## 访问入口
 
 - `/`：新版默认首页（本地候选版，尚未部署）。
@@ -72,17 +84,23 @@ npm run preview
 
 新版运行时只请求同源字形与录音，不依赖浏览器语音合成或公共数据 CDN。教材范围外仍存在缺字／名称缺口，未知名称显示“暂缺”并提示无法播报，继续后面可用笔画；当前 31 段自录笔画 v2 均待试听，v1 的历史试听记录见 [试听清单与生成命令](docs/archive/audio-v1/笔画录音试听清单.md)。离线字单已按用户要求移除，停止注册离线 Service Worker；保留旧缓存和个人数据，不承诺断网刷新。读音来源入口不再显示，资源许可及署名文件仍随站点分发。开发验证、行为约定与待验收项见 [W3 播放重构记录](docs/Web播放重构.md)；原型阶段记录见 [W1 交付记录](docs/archive/prototypes/Web交互原型.md)。
 
-## Capacitor App Pilot
+## Capacitor App
 
-已批准的范围见 [App 产品范围](docs/product/capacitor-app.md) 与 [ADR-0001](docs/adr/ADR-0001-capacitor-native-audio.md)。当前仅建立原生壳和两段音频（mù／横）的加密播放 Pilot，**不是全量 App 或可发布版本**。App 不包含录音页或麦克风权限。
+已批准的范围见 [App 产品范围](docs/product/capacitor-app.md)、[ADR-0001](docs/adr/ADR-0001-capacitor-native-audio.md)、[ADR-0002](docs/adr/ADR-0002-full-native-audio.md) 与 [ADR-0003](docs/adr/ADR-0003-optional-app-reading-audio.md)。App 不包含录音页或麦克风权限。
+
+**单字读音点播与生字本都是编译期可选功能，App 默认关闭。** 默认构建只打包 31 条笔画音频，不打包任何拼音读音音频；界面拼音仍显示为文字，但不可点击试听。同时不显示“我的生字本”“收藏”入口，也不加载生字本模块（本机既有数据保留但不展示）。需要时显式构建开启版本。
 
 ```bash
-npm run app:build         # 构建 dist-app，生成 AES-GCM 密文和本机原生密钥源
-npm run app:audio:check   # 检查无明文音频、无录音页、密文不可直接解码
+npm run app:build            # 默认关闭读音与生字本
+npm run app:audio:check      # 按关闭状态核对包内密文集合
+npm run app:build:readings   # 只开启读音点播：1,507 条密文
+npm run app:audio:check:readings
+npm run app:build:saved      # 只开启生字本
+npm run app:build:full       # 两者同时开启
 npx cap sync
 ```
 
-`dist-app/`、同步后的 native public、密文和 `NativeAudioKey.*` 均不提交。密钥不进入 JavaScript、JSON 或 Git；完全离线方案只能提高提取门槛，不能抵御专业内存逆向。Web 的明文音频与录音功能保持独立，原生 Pilot 不提供 Web Audio 明文回退。
+两个开关分别为 `VITE_APP_READING_AUDIO`、`VITE_APP_SAVED_LIBRARY`（`0`／`1`），Web 构建默认均为 `1`，行为不变；构建时还会把读音目录与生字本模块从 App 主包裁掉。`dist-app/`、同步后的 native public、密文和 `NativeAudioKey.*` 均不提交。密钥不进入 JavaScript、JSON 或 Git；完全离线方案只能提高提取门槛，不能抵御专业内存逆向。Web 的明文音频与录音功能保持独立，App 不提供 Web Audio 明文回退。
 
 ## Ark 拼音候选音频
 

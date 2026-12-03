@@ -14,7 +14,10 @@ import fitz
 import openpyxl
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-WORKBOOK = 'refs/统编版小学语文生字词表_1-6年级全12册.xlsx'
+WORKBOOK = '统编版小学语文生字词表_1-6年级全12册.xlsx'
+# 课件原件目录可外置（--refs-dir）。逻辑来源 ID 始终写成 refs/<书名>.pdf，
+# 保证 corrections 的 sourceHashes 键不随物理位置变化，不触发 12 册重生成。
+REFS_DIR = ROOT / 'refs'
 VISUAL_PINYIN = {('三年级下册', 117, '略'): ('lüè', 'af911d41b10c46908fd82610ecb0ec0f2c62fa8f609947b9748d00ab0d58e141')}
 
 def file_hash(path):
@@ -119,14 +122,14 @@ def contexts(items, ss, name, typ, page, previous):
     return previous
 
 def proofread():
-    book = openpyxl.load_workbook(ROOT / WORKBOOK, read_only=True, data_only=True)
+    book = openpyxl.load_workbook(REFS_DIR / WORKBOOK, read_only=True, data_only=True)
     summary = list(book['汇总与质检'].values)
     results = []
     for sr in summary[4:16]:
         name = sr[0]
-        doc = fitz.open(ROOT / 'refs' / f'{name}.pdf')
+        doc = fitz.open(REFS_DIR / f'{name}.pdf')
         courses = toc(doc, name)
-        r = {'book': name, 'source': {'file': f'refs/{name}.pdf', 'sha256': file_hash(ROOT / 'refs' / f'{name}.pdf'), 'pdfPages': len(doc)}, 'toc': courses, 'tables': {}}
+        r = {'book': name, 'source': {'file': f'refs/{name}.pdf', 'sha256': file_hash(REFS_DIR / f'{name}.pdf'), 'pdfPages': len(doc)}, 'toc': courses, 'tables': {}}
         for (typ, rg) in zip(['识字表', '写字表', '词语表'], sr[6:9]):
             if not isinstance(rg, str) or '–' not in rg:
                 continue
@@ -327,9 +330,16 @@ def build_outputs(results):
     return {'resources/textbooks/proofread-corrections.json': corrections, 'docs/教材原件校对记录-2026-11-10.json': audit}
 
 def main():
-    parser = argparse.ArgumentParser(description='Compare the 12 supplied textbook PDFs with the original XLSX. No downloads; never edits refs/.')
+    global REFS_DIR
+    parser = argparse.ArgumentParser(description='Compare the 12 supplied textbook PDFs with the original XLSX. No downloads; never edits the textbook sources.')
     parser.add_argument('--check', action='store_true', help='Compare generated JSON with committed outputs without writing them')
+    parser.add_argument('--refs-dir', help='Directory holding the 12 PDFs and the workbook; defaults to <repo>/refs. Source IDs stay refs/<name>.pdf.')
     args = parser.parse_args()
+    if args.refs_dir:
+        candidate = Path(args.refs_dir).expanduser()
+        REFS_DIR = candidate if candidate.is_absolute() else ROOT / candidate
+    if not (REFS_DIR / WORKBOOK).exists():
+        raise SystemExit(f'Textbook workbook not found in {REFS_DIR}')
     outputs = build_outputs(proofread())
     for (filename, value) in outputs.items():
         path = ROOT / filename

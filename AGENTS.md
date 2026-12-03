@@ -11,6 +11,13 @@
 - 产品需求仅以 docs/product/ 中标记 `status: approved` 的文档为准。既有 docs 根目录及 archive 中的规划、探索和历史记录只作背景，未获批准不得当作既定需求或当前行为。
 - Web 范围参考 docs/Web重构计划.md；docs/K12产品设计与Web重构规划.md 和 docs/App封装方案.md 仍是方案而非实现 backlog。
 
+## 目录归属（重写期）
+
+- 根 `ios/`、`android/` 属旧 Capacitor 壳，只服务现有 Web 打包；`cap sync`／`cap open` 默认只操作这里。
+- Flutter 重写固定在 `app/`，平台工程为 `app/ios`、`app/android`；Flutter 构建、`flutter clean`、Dart 测试都只在 `app/` 内执行。
+- 两侧构建必须显式指定工程与缓存路径（Xcode `-project`／`-scheme`／`-derivedDataPath`，Gradle `-p`），`tmp/` 前缀分开，避免清理或写回错目录。
+- 迁移期同一 App ID 会覆盖安装，不能并排安装两版；不要为新工程生成新的发布签名，也不要把 `applicationId` 与 Android `namespace` 混改。
+
 ## 流程与评审
 
 - 先检查当前源码、Git 状态和任务 scope，优先最小正确修改，保留用户改动，避免无关重构和依赖。

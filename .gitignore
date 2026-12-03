@@ -64,3 +64,26 @@ tmp/
 
 # Local agent tooling state
 .workbuddy/
+
+# Flutter app (app/) — generated state, build output, local signing material
+app/.dart_tool/
+app/build/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/android/.gradle/
+app/android/.cxx/
+app/android/**/build/
+app/android/local.properties
+app/android/key.properties
+app/android/*.jks
+app/android/*.keystore
+app/ios/build/
+app/ios/Flutter/ephemeral/
+app/ios/Flutter/Generated.xcconfig
+app/ios/Flutter/flutter_export_environment.sh
+app/.idea/
+app/.vscode/
+
+# Generated glyph pack (rebuildable from assets; keep large binaries out of Git)
+app/assets/pack/
