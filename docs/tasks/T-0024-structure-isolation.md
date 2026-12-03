@@ -1,7 +1,7 @@
 ---
 id: T-0024
 title: 重写前仓库结构隔离（A0/A1/A2/A4/A5）
-status: in-progress
+status: in-review
 owner: "Doubao/doubao"
 reviewer: "待独立会话复核"
 depends: []
@@ -10,6 +10,7 @@ scope:
   - README.md
   - AGENTS.md
   - tools/proofread-textbooks.py
+  - tools/prepare-textbook-pilot.py
   - docs/仓库结构评估.md
   - docs/仓库结构说明.md
   - docs/README.md
@@ -33,15 +34,15 @@ scope:
 
 ## 验收标准
 
-- [x] `git check-ignore` 对 `app/` 生成态、`local.properties`、`Generated.xcconfig`、`app/assets/pack/` 均命中。
+- [x] `git check-ignore` 对 `app/` 生成态、`local.properties`、`Generated.xcconfig`、`app/assets/pack/`、`app/ios/Pods/`、`app/ios/.symlinks/`、`app/android/app/.cxx/`、`app/android/app/release.jks` 均命中；`pubspec.lock`、`Podfile.lock`、`gradle-wrapper.jar`、`project.pbxproj` 不命中。
 - [x] `tmp/` 清空，`du -sh tmp` 归零。
 - [x] `refs/` 备份 14 个文件全部 SHA-256 校验通过；`pinyin-record/` 备份 3,005 个文件全部校验通过。
-- [x] `proofread-textbooks.py --refs-dir <外部备份>` 的参数解析与路径生效；`sourceHashes` 键仍为字面 `refs/...`。
+- [x] `proofread-textbooks.py` 与 `prepare-textbook-pilot.py` 都支持 `--refs-dir`；`WORKBOOK` 逻辑 ID 恢复为 `refs/<xlsx>`，实测该键存在于 corrections 且本地/备份两处哈希都与记录一致（见交接 R1）。
 - [x] `npm run docs:check` 通过。
-- [ ] 独立会话复核 diff（待办）。
+- [x] 独立会话复核：`docs/reviews/20261204-claude-T-0024-review.md`（R1 的 B1 已修，README 混入项待决策）。
 - [ ] `proofread-textbooks.py --check` 当前在任何路径下都失败（HEAD 原版同样失败，见 ISS-0004），不属本任务回归。
 
 ## 备注
 
-- 当前不提交；`public/` 源/产物分离推迟到阶段 B，前置是干净环境可生成或不可变备份方案。
+- 已提交 `efdff51`（结构）与 `3a0ef0b`（方案），后续 R1 修复另起提交；`public/` 源/产物分离推迟到阶段 B，前置是干净环境可生成或不可变备份方案。
 - `refs/` 物理目录仍留在工作区（只做外部备份 + 参数化），避免打断 `sourceHashes` 哈希链。

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Explicitly prepare the supported textbook volumes from local, source-checked files."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -12,13 +13,19 @@ proof = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(proof)
 
 ROOT = Path(__file__).resolve().parents[1]
+parser = argparse.ArgumentParser(description='Prepare the 12 textbook volumes from local, source-checked files.')
+parser.add_argument('--refs-dir', help='Directory holding the 12 PDFs and the workbook; defaults to <repo>/refs.')
+args, _unknown = parser.parse_known_args()
+if args.refs_dir:
+    candidate = Path(args.refs_dir).expanduser()
+    proof.REFS_DIR = candidate if candidate.is_absolute() else ROOT / candidate
 SOURCE = ROOT / 'resources/textbooks/proofread-corrections.json'
 corrections = json.loads(SOURCE.read_text(encoding='utf-8'))
 for path, expected in corrections['sourceHashes'].items():
-    if proof.file_hash(ROOT / path) != expected:
+    if proof.file_hash(proof.REFS_DIR / Path(path).name) != expected:
         raise ValueError(f'Source changed; re-proofread before preparing: {path}')
 results = proof.proofread()
-workbook = openpyxl.load_workbook(ROOT / proof.WORKBOOK, read_only=True, data_only=True)
+workbook = openpyxl.load_workbook(proof.REFS_DIR / proof.WORKBOOK_NAME, read_only=True, data_only=True)
 def prepare_book(book_title, book_id):
     pilot = next(book for book in results if book['book'] == book_title)
     rows = [list(row) for row in workbook[book_title].values]

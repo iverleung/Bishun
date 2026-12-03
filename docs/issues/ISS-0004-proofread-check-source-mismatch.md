@@ -1,6 +1,6 @@
 ---
 id: ISS-0004
-title: proofread-textbooks.py --check 任何路径下都失败（一年级上册 row 49）
+title: proofread-textbooks.py --check 在默认与备份路径下均失败（一年级上册 row 49）
 status: open
 severity: major
 affected:
@@ -40,5 +40,5 @@ ValueError: 一年级上册 row 49: source lesson/type mismatch
 
 ## 后续 (Next)
 
-- 需先确认 XLSX「汇总与质检」行 49 与 `resources/textbooks/proofread-corrections.json` 的期望是否已漂移（可能是 XLSX 被重存或教材源书版本变化）。
-- 定根因后再决定是修脚本比对逻辑，还是重生成 corrections（后者会连带 12 册哈希与公开 JSON）。
+- 该阶段 `expected` 直接读当前 XLSX、`src` 来自 PDF，**不读 corrections**；应先做两件事：① 比对当前 XLSX/PDF 的 SHA-256 与 corrections 的历史 `sourceHashes`，区分“源文件变化”与“解析回归”；② 最小复现 row 49 的 `sourceType`/`sourceLesson` 与页码范围差异。
+- 定根因后再决定修解析逻辑或更新源数据；若改源，才需要重生成 corrections 与 12 册公开 JSON。

@@ -14,9 +14,11 @@ import fitz
 import openpyxl
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-WORKBOOK = '统编版小学语文生字词表_1-6年级全12册.xlsx'
-# 课件原件目录可外置（--refs-dir）。逻辑来源 ID 始终写成 refs/<书名>.pdf，
-# 保证 corrections 的 sourceHashes 键不随物理位置变化，不触发 12 册重生成。
+WORKBOOK_NAME = '统编版小学语文生字词表_1-6年级全12册.xlsx'
+# 逻辑来源 ID 永远写作 refs/<文件名>，与物理位置无关：
+# sourceHashes 的键、corrections 历史哈希与 12 册公开 JSON 都依赖它。
+WORKBOOK = f'refs/{WORKBOOK_NAME}'
+# 物理目录可用 --refs-dir 外置；所有真实读写都走 REFS_DIR。
 REFS_DIR = ROOT / 'refs'
 VISUAL_PINYIN = {('三年级下册', 117, '略'): ('lüè', 'af911d41b10c46908fd82610ecb0ec0f2c62fa8f609947b9748d00ab0d58e141')}
 
@@ -122,7 +124,7 @@ def contexts(items, ss, name, typ, page, previous):
     return previous
 
 def proofread():
-    book = openpyxl.load_workbook(REFS_DIR / WORKBOOK, read_only=True, data_only=True)
+    book = openpyxl.load_workbook(REFS_DIR / WORKBOOK_NAME, read_only=True, data_only=True)
     summary = list(book['汇总与质检'].values)
     results = []
     for sr in summary[4:16]:
@@ -247,7 +249,7 @@ def build_outputs(results):
     changed_rows = set()
     fields = collections.Counter()
     pinyin_kinds = collections.Counter()
-    source_hashes = {WORKBOOK: file_hash(ROOT / WORKBOOK)}
+    source_hashes = {WORKBOOK: file_hash(REFS_DIR / WORKBOOK_NAME)}
 
     def add(sheet, row, field, before, after, evidence):
         if before == after:
@@ -265,7 +267,7 @@ def build_outputs(results):
         source = result['source']
         source_hashes[source['file']] = source['sha256']
         table_checks = {}
-        document = fitz.open(ROOT / source['file'])
+        document = fitz.open(REFS_DIR / f'{name}.pdf')
         for (table_name, table) in result['tables'].items():
             page_labels = {}
             for page_number in range(table['pdfRange'][0], table['pdfRange'][1] + 1):
@@ -311,7 +313,7 @@ def build_outputs(results):
             add(name, change['row'], '课题', change['oldTitle'], change['newTitle'], evidence)
         summaries.append(dict(book=name, source=source, tocLessonCount=len(result['toc']), unresolvedCourseKeys=result['tocMissing'], metadataChangedRows=len(result['tocChanges']), tables=table_checks))
     patches = list(grouped.values())
-    workbook = openpyxl.load_workbook(ROOT / WORKBOOK, read_only=True, data_only=True)
+    workbook = openpyxl.load_workbook(REFS_DIR / WORKBOOK_NAME, read_only=True, data_only=True)
     columns = {'课序': 1, '单元': 2, '课题': 3, '拼音': 6}
     originals = {sheet.title: list(sheet.values) for sheet in workbook if sheet.title != '汇总与质检'}
     seen = set()
@@ -338,7 +340,7 @@ def main():
     if args.refs_dir:
         candidate = Path(args.refs_dir).expanduser()
         REFS_DIR = candidate if candidate.is_absolute() else ROOT / candidate
-    if not (REFS_DIR / WORKBOOK).exists():
+    if not (REFS_DIR / WORKBOOK_NAME).exists():
         raise SystemExit(f'Textbook workbook not found in {REFS_DIR}')
     outputs = build_outputs(proofread())
     for (filename, value) in outputs.items():

@@ -6,7 +6,7 @@
 
 | 目录 | 归属 | 说明 |
 | --- | --- | --- |
-| 根 `ios/`、`android/` | 旧 Capacitor 壳 | 只服务现有 Web 打包上架；`npm run cap:sync`、`npm run cap:open:*` 默认操作这里。 |
+| 根 `ios/`、`android/` | 旧 Capacitor 壳 | 只服务现有 Web 打包上架；`npm run app:sync`、`npm run app:ios`／`npm run app:android` 默认操作这里；也可直接用 `npx cap sync`、`npx cap open ios|android`。 |
 | `app/` | Flutter 重写工程 | 平台工程为 `app/ios`、`app/android`。**Flutter 构建一律在 `app/` 内进行。** |
 | `src/`、`public/`、`index.html`、`preview/`、`print/`、`record/`、`legacy/`、`vite.config.js` | Web 应用 | 构建输出 `dist/`；App 用的是同源的 `dist-app/`。 |
 | `resources/` | 教材等内容源 | 已是源数据；`public/textbooks/` 是生成产物。 |

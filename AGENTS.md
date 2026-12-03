@@ -13,7 +13,7 @@
 
 ## 目录归属（重写期）
 
-- 根 `ios/`、`android/` 属旧 Capacitor 壳，只服务现有 Web 打包；`cap sync`／`cap open` 默认只操作这里。
+- 根 `ios/`、`android/` 属旧 Capacitor 壳，只服务现有 Web 打包；`npx cap sync`／`npx cap open ios|android`（或 `npm run app:sync`／`app:ios`／`app:android`）默认只操作这里。
 - Flutter 重写固定在 `app/`，平台工程为 `app/ios`、`app/android`；Flutter 构建、`flutter clean`、Dart 测试都只在 `app/` 内执行。
 - 两侧构建必须显式指定工程与缓存路径（Xcode `-project`／`-scheme`／`-derivedDataPath`，Gradle `-p`），`tmp/` 前缀分开，避免清理或写回错目录。
 - 迁移期同一 App ID 会覆盖安装，不能并排安装两版；不要为新工程生成新的发布签名，也不要把 `applicationId` 与 Android `namespace` 混改。
