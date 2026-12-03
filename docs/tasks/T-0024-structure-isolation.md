@@ -17,6 +17,7 @@ scope:
   - docs/reviews/20261204-claude-structure-review.md
   - docs/tasks/T-0024-structure-isolation.md
   - docs/handoffs/20261204-doubao-T-0024.md
+  - docs/issues/ISS-0005-readme-ahead-of-dependencies.md
 ---
 
 ## 目标
@@ -39,7 +40,8 @@ scope:
 - [x] `refs/` 备份 14 个文件全部 SHA-256 校验通过；`pinyin-record/` 备份 3,005 个文件全部校验通过。
 - [x] `proofread-textbooks.py` 与 `prepare-textbook-pilot.py` 都支持 `--refs-dir`；`WORKBOOK` 逻辑 ID 恢复为 `refs/<xlsx>`，实测该键存在于 corrections 且本地/备份两处哈希都与记录一致（见交接 R1）。
 - [x] `npm run docs:check` 通过。
-- [x] 独立会话复核：`docs/reviews/20261204-claude-T-0024-review.md`（R1 的 B1 已修，README 混入项待决策）。
+- [x] 独立会话复核：`docs/reviews/20261204-claude-T-0024-review.md`（R1 的 B1 已修）。
+- [x] R1 的 B2（README 先于依赖提交）已决策为“保留现状、待 T-0022/T-0023 提交时消解”，记录为 `ISS-0005`。
 - [ ] `proofread-textbooks.py --check` 当前在任何路径下都失败（HEAD 原版同样失败，见 ISS-0004），不属本任务回归。
 
 ## 备注
