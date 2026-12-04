@@ -41,9 +41,14 @@ flutter build ios --release      # iOS（需 Xcode 已登录 Apple ID）
 ```
 
 Android 构建依赖 Maven 访问，如果所在网络拉 `dl.google.com` 很慢，需自行配置
-`GRADLE_USER_HOME`（仓库镜像与缓存）。**`app/android/gradle.properties` 里不能同时写
-`android.newDsl=false` 与 `android.builtInKotlin=false`**——这对组合在 AGP 9 下会让
-Gradle 停在配置阶段静默挂住，不报错也不输出。
+`GRADLE_USER_HOME`（仓库镜像与缓存）。AGP / Gradle / KGP 版本须与当前 Flutter 的
+模板下限对齐——AGP 低于下限时 Flutter 会直接拒绝构建（如 9.1.0 报
+`lower than Flutter's minimum supported version of 9.1.1`）。
+
+`app/android/gradle.properties` 里的 `android.newDsl=false` 与
+`android.builtInKotlin=false` 是 Flutter migrator 写入的，**保持原样即可，不是挂起原因**
+（实测保留这两行，`assembleDebug` 15 s 成功）。此前记录的「配置阶段静默挂住」未能复现到
+确切机制，见 `docs/issues/` 与 handoff；遇到挂住先停 daemon 重试，而不是改这两行。
 
 ## 性能验收口径
 
