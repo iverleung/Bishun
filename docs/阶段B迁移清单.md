@@ -2,6 +2,7 @@
 
 > 配套文档：`docs/仓库结构评估.md` 第五节（目标树与时机）、`docs/Flutter重写方案.md` 第 8 节。
 > v0.3 变更：按 `920e289`（T-0022/T-0023 已落地）补四条编译期开关脚本的委托写法；路径基数复核仍为 107/128/53。基线见 `tmp/baseline-before-stageb.txt`（`920e289` 上 build/test 253·pass/resources:check 全绿）。
+> **实施状态（2026-12-04）**：已执行完毕，提交 `2161e43`（主体）与 `5cc3ab3`（原生侧修复）。三项 E4 已实测关闭、`test/data/` 口径已修正，逐项证据见 `docs/仓库结构评估.md` 第十节。
 > 本清单由 2026-12-04 独立评审（`docs/reviews/20261204-claude-stageb-review.md`）的 R1 blocker/major 与 R2 复核意见逐条改写而来。
 > 证据口径：E1 已实测 / E2 官方文档或依赖源码 / E3 推断 / E4 未验证。
 

@@ -4,13 +4,18 @@
 
 ## 目录归属（重写期必须遵守）
 
+仓库根只放 npm workspaces、命令入口和跨侧文档；其余按职责归位。
+
 | 目录 | 归属 | 说明 |
 | --- | --- | --- |
-| 根 `ios/`、`android/` | 旧 Capacitor 壳 | 只服务现有 Web 打包上架；`npm run app:sync`、`npm run app:ios`／`npm run app:android` 默认操作这里；也可直接用 `npx cap sync`、`npx cap open ios|android`。 |
+| `web/` | Web 应用 | `src/`、`public/`、`index.html`、`preview/`、`print/`、`record/`、`legacy/`、`test/`、`web/tools/`、`vite.config.js`；构建输出 `web/dist/`，App 用同源 `web/dist-app/`。 |
+| `capacitor/` | 旧 Capacitor 壳 | `ios/`、`android/`、`capacitor.config.json`（`webDir` 指向 `../web/dist-app`）。`npm run app:sync`、`npm run app:ios`／`npm run app:android` 默认操作这里；也可在 `capacitor/` 内直接用 `npx cap sync`、`npx cap open ios|android`。 |
 | `app/` | Flutter 重写工程 | 平台工程为 `app/ios`、`app/android`。**Flutter 构建一律在 `app/` 内进行。** |
-| `src/`、`public/`、`index.html`、`preview/`、`print/`、`record/`、`legacy/`、`vite.config.js` | Web 应用 | 构建输出 `dist/`；App 用的是同源的 `dist-app/`。 |
-| `resources/` | 教材等内容源 | 已是源数据；`public/textbooks/` 是生成产物。 |
-| `refs/` | 教材原件（不入 Git 的 PDF 与在册 xlsx） | 已外部备份；脚本可用 `--refs-dir` 指向备份。 |
+| `data/` | 源数据 | `data/resources/`（教材与音频目录）、`data/refs/`（教材原件，PDF 不入 Git）、`data/tts/`、`data/pinyin-record/`；逻辑 ID 仍是 `refs/<文件名>`。 |
+| `archive/` | 归档 | `archive/backup_static/`、`archive/STROKE_REFERENCE.md`、规范 PDF。 |
+| `docs/` | 文档与任务卡 | 含 `docs/archive/` 历史归档。 |
+
+根命令是唯一入口：`npm run build`／`test`／`resources:check` 等都委托到 `web` workspace，`app:sync`／`app:ios`／`app:android` 委托到 `capacitor`。**不要从 `web/` 内直接拼 `ios/`、`android/` 路径**，原生侧只认 `capacitor/`。
 
 两侧构建不要互相借用路径：Xcode 打开工程时显式指定 `-project`／`-workspace`、`-scheme`、`-derivedDataPath`；Gradle 用 `-p` 指定工程根。清理 DerivedData 前先确认它属于哪一侧。
 
@@ -40,7 +45,7 @@ npm run build
 npm run preview
 ```
 
-子路径部署使用同一构建入口，例如 `node tools/build.mjs /bishun/`（首次或资源变化时先运行 `npm run prebuild`）。运行时字库、单字 JSON、音频、教材和打印许可通过 `import.meta.env.BASE_URL` 加部署前缀；Node 单元测试回退到 `/`。清单中的 canonical URL、文件内容和哈希不变，不需要父项目把根路径重写到本产物。
+子路径部署使用同一构建入口，例如 `node web/tools/build.mjs /bishun/`（首次或资源变化时先运行 `npm run prebuild`）。运行时字库、单字 JSON、音频、教材和打印许可通过 `import.meta.env.BASE_URL` 加部署前缀；Node 单元测试回退到 `/`。清单中的 canonical URL、文件内容和哈希不变，不需要父项目把根路径重写到本产物。
 
 `predev`／`prebuild` 会从锁定的 `hanzi-writer-data@2.0.1` 开发依赖生成全量候选字形，需安装开发依赖后启动或构建。构建输出为 `dist/`，可部署到静态托管服务；不再构建离线资源包；`offline-sw.js` 仅为旧安装的退出兼容端点，不提供缓存服务。`public/` 中的字形资源会复制到构建输出。构建脚本先清理生成目录 `dist/`，对暂时性目录占用最多重试 3 次，失败会中止构建。预览命令需要先构建；未构建的源代码依赖 Vite 解析 npm 导入，不能直接用普通静态文件服务器运行。目前根目录没有 `deploy.sh`。
 
@@ -104,7 +109,7 @@ npx cap sync
 
 ## Ark 拼音候选音频
 
-`tools/generate-ark-reading-audio.py` 使用 Ark `seed-tts-2.0` 的 HTTP 单向接口，从 [拼音音节合成列表](docs/拼音音节合成列表.json) 生成待试听的 MP3；默认只取前 10 项，输出到 `tts/ark/`，不修改网站现有录音。密钥从进程环境的 `ARK_API_KEY` 或项目 `.env` 读取，工具不会打印密钥。已有文件默认拒绝覆盖，`--overwrite` 需显式指定。
+`web/web/tools/generate-ark-reading-audio.py` 使用 Ark `seed-tts-2.0` 的 HTTP 单向接口，从 [拼音音节合成列表](docs/拼音音节合成列表.json) 生成待试听的 MP3；默认只取前 10 项，输出到 `data/tts/ark/`，不修改网站现有录音。密钥从进程环境的 `ARK_API_KEY` 或项目 `.env` 读取，工具不会打印密钥。已有文件默认拒绝覆盖，`--overwrite` 需显式指定。
 
 ```bash
 npm run audio:ark -- --dry-run                         # 只预览前 10 项，不读取密钥、不联网
@@ -114,15 +119,15 @@ npm run audio:ark -- --limit 5 --normalize            # 同时归一化到 -16 L
 npm run audio:ark -- --all --output-dir tts/ark-all    # 显式生成完整清单
 ```
 
-可用 `--speaker`、`--speech-rate`、`--sample-rate` 和 `--timeout` 调整合成参数，完整选项见 `python3 tools/generate-ark-reading-audio.py --help`。未指定 `--text` 时使用对应 `characters` 的第一项，**不代表读音已验证**；多音字和轻声应先人工确定文本并用 dry-run 核对。`--normalize` 可写为目标值，例如 `--normalize -18`。生成成功仍需逐段核听声母、韵母、声调、轻声及尾音。
+可用 `--speaker`、`--speech-rate`、`--sample-rate` 和 `--timeout` 调整合成参数，完整选项见 `python3 web/web/tools/generate-ark-reading-audio.py --help`。未指定 `--text` 时使用对应 `characters` 的第一项，**不代表读音已验证**；多音字和轻声应先人工确定文本并用 dry-run 核对。`--normalize` 可写为目标值，例如 `--normalize -18`。生成成功仍需逐段核听声母、韵母、声调、轻声及尾音。
 
 CLI 单元测试不访问密钥或网络：`python3 -m unittest discover -s test -p 'test_ark_reading_audio.py'`。
 
 ## 阿里云拼音候选音频
 
-`tools/generate-aliyun-reading-audio.py` 使用智能语音交互的 `NlsSpeechSynthesizer` 和 [SSML 拼音音素标记](https://help.aliyun.com/zh/isi/developer-reference/ssml-overview)，把清单的调号转换为 `1—4` 声及轻声 `5`，例如 `ǎ → a3`，默认生成前 5 项到 `tts/aliyun/`。例字只作为 SSML 承载文本，读音由 `<phoneme alphabet="py" ph="...">` 显式指定；生成结果仍需试听，不自动替换网站录音。
+`web/web/tools/generate-aliyun-reading-audio.py` 使用智能语音交互的 `NlsSpeechSynthesizer` 和 [SSML 拼音音素标记](https://help.aliyun.com/zh/isi/developer-reference/ssml-overview)，把清单的调号转换为 `1—4` 声及轻声 `5`，例如 `ǎ → a3`，默认生成前 5 项到 `data/tts/aliyun/`。例字只作为 SSML 承载文本，读音由 `<phoneme alphabet="py" ph="...">` 显式指定；生成结果仍需试听，不自动替换网站录音。
 
-Python 依赖安装到项目 `.venv`，官方 SDK 固定提交记录在 `tools/aliyun-audio-requirements.txt`：
+Python 依赖安装到项目 `.venv`，官方 SDK 固定提交记录在 `web/tools/aliyun-audio-requirements.txt`：
 
 ```bash
 python3 -m venv .venv

@@ -13,7 +13,9 @@
 
 ## 目录归属（重写期）
 
-- 根 `ios/`、`android/` 属旧 Capacitor 壳，只服务现有 Web 打包；`npx cap sync`／`npx cap open ios|android`（或 `npm run app:sync`／`app:ios`／`app:android`）默认只操作这里。
+- `web/` 是 Web 应用（`src/`、`public/`、`test/`、`tools/`、`vite.config.js`，产物 `web/dist`、`web/dist-app`）；根命令委托到该 workspace，不要从根直接拼 `src/`、`tools/` 路径。
+- `capacitor/` 是旧 Capacitor 壳（`ios/`、`android/`、`capacitor.config.json`），只服务现有 Web 打包；`npx cap sync`／`npx cap open ios|android`（或 `npm run app:sync`／`app:ios`／`app:android`）默认只操作这里。
+- `data/` 是源数据（`resources/`、`refs/`、`tts/`、`pinyin-record/`）；`archive/` 是归档。逻辑来源 ID 仍是 `refs/<文件名>`，与物理位置无关。
 - Flutter 重写固定在 `app/`，平台工程为 `app/ios`、`app/android`；Flutter 构建、`flutter clean`、Dart 测试都只在 `app/` 内执行。
 - 两侧构建必须显式指定工程与缓存路径（Xcode 按实际工程选 `-project` 或 `-workspace`，配 `-scheme`／`-derivedDataPath`；Gradle 用 `-p`），`tmp/` 前缀分开，避免清理或写回错目录。
 - 迁移期同一 App ID **且签名/Team 兼容**时才会覆盖升级，不能并排安装两版；签名不一致会导致更新失败，卸载又会清掉沙盒数据。不要为新工程生成新的发布签名，也不要把 `applicationId` 与 Android `namespace` 混改。
