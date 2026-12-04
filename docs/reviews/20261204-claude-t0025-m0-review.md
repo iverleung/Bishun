@@ -1,6 +1,8 @@
-最终结论：不通过
+最终结论：有条件通过
 
 # T-0025 M0 + Flutter 工程骨架独立评审
+
+> R1 首轮结论：**不通过**。以下保留首轮原文；R2 复审记录追加在文末，为首行当前结论的依据。
 
 - 评审者：Claude/ark-code-latest（独立会话，非 Owner `Doubao/doubao`）
 - 日期：2026-12-04
@@ -103,3 +105,58 @@
 3. parity 三类差异的负例 E1，或将“自证”改为与证据相符的静态说明。
 4. wrapper 的显式跟踪决定，或干净克隆 Flutter 构建成功的 E1。
 5. 补齐交接、reviewer、tmp/进程清理记录；提交前检查 staged diff 与 whitespace。
+
+---
+
+# R2 复审（2026-12-04）
+
+依据：`tmp/m0-review-facts-r2.txt`、最新 T-0025/T-0026、handoff、parity 脚本及测试。仍未执行测试、构建或调查命令；本轮结论基于所给 E1/E2 与项目内源码静态核对。
+
+## 首轮必须修正项核对
+
+| 项 | 结论 | 证据与判断 |
+| --- | --- | --- |
+| 1. Android namespace / MainActivity / 产物验证 | **已闭环** | `app/android/app/build.gradle.kts:8` 已恢复 `net.icomes.bishun`，`:19` 的 applicationId 仍为 `com.forceorigin.bishun`；`MainActivity.kt` 已移至 `net/icomes/` 且 package 同步。`flutter build apk --debug` 退出 0；`aapt2 dump badging` 给出 `package='com.forceorigin.bishun'`、`launchable-activity='net.icomes.bishun.MainActivity'`、compile/target 36（E1）。这比单纯改 Gradle 文本更充分。未在设备上启动 App，因此不把 badging 当作运行时验证。 |
+| 2. T-0025 表述、T-0026 验收②、handoff | **主要问题已闭环** | T-0025 `:22` 已把 SDK 未知限定为开工时情况，`:51-58` 补齐 `--refs-dir` 复核及未跑真实校对的边界。T-0026 `:33,46` 已如实记录首轮误设、恢复 namespace 和 APK 验证，验收②可通过。缺失的 handoff 已存在，包含未提交文件、测试、构建、环境问题、进程清理和 tmp 保留项。handoff 当前状态仍需在提交后更新，见下。 |
+| 3. parity 负例与边界口径 | **已基本闭环** | `web/test/app-sync-parity.test.js` 共 10 个 test，覆盖三类差异、类型、空文件、大小写、目录缺失和 fingerprint；材料记录 `npm test` 263/263（E1）。T-0025 `:70-72` 明确比较存在性、字节和 symlink 类型，不比较 mode、空目录、链接目标路径，并说明两个根级注入文件不校验内容。真实产物未被测试修改。 |
+| 4. Gradle wrapper | **ignore 阻断已解除，待实际入库** | `app/android/.gitignore` 已删除 `gradlew`、`gradlew.bat`、`gradle-wrapper.jar` 三条；check-ignore 证据显示四项 wrapper 均未命中。当前 Git 状态仍把 `app/` 整体列为未跟踪，因此严格说是“可跟踪”，还不能说已经被 Git 索引跟踪。Owner 按明确路径 `git add` 后，应在 staged diff 中确认这三项确实出现。干净克隆构建仍为 E4，T-0026 `:52` 已如实保留。 |
+
+## 新发现 / 仍需小修的问题
+
+以下不推翻 namespace、M0 差异检测和 APK 验证结论，但应在本轮最终提交前处理，因此结论为**有条件通过**。
+
+### N1. `--report` 仍未处理缺失的 dist-app
+
+`web/tools/check-app-sync-parity.mjs:87-99` 已能在普通比较路径捕获 `ENOENT_DIR`，但 `:110-113` 在 `--report` 下仍无条件调用 `fingerprint(DIST)`。当 `web/dist-app` 不存在且带 `--report` 时，仍会抛出未捕获的 `ENOENT`，没有统一的缺失目录诊断。
+
+这不会造成假绿（进程仍非零退出），也不影响当前已有产物的基线；只是首轮指出的“dist 缺失诊断”只修了一半。请在 report 分支检查 `DIST` 存在并输出同样的可操作错误，或在缺失时跳过 report、保留 failed=1；补一个 CLI/分支测试或明确记录为不阻塞的已知限制均可。
+
+### N2. parity 测试没有清理 `mkdtemp` 临时目录
+
+`web/test/app-sync-parity.test.js:8-16` 为每个 fixture 创建独立临时目录，但全部 10 个 test 均未注册 `after`/`t.after` 清理，也没有 `rmSync(root, { recursive: true, force: true })`。测试通过后目录会残留，与 `AGENTS.md:43` 的“临时文件和测试进程须清理”不符。
+
+建议统一收集 fixture root，并在 top-level `after` 或每个 test 的 `t.after` 中递归删除；失败路径也应清理。修改后重跑该测试及 `npm test`，确认仍为 263/263（若新增测试则使用新的实际计数）。这是测试卫生问题，不影响已测断言的有效性。
+
+### N3. 任务 scope 与文件计数有少量滞后
+
+- T-0025 `:8-13` 的 scope 仍未列新增的 `web/test/app-sync-parity.test.js`；提交前应补上，确保测试文件有明确任务归属。`docs/issues/ISS-0006-flutter-test-does-not-exit.md` 也应在 T-0026 或相关 scope/handoff 的提交路径中明确列出。
+- T-0026 `:31` 的“模板默认值恰好符合方案，无需改”与 `:33` 的 namespace 纠正相矛盾，应改为“iOS/Android SDK 默认值符合；namespace 经纠正后符合”。
+- T-0026 `:35` 与 handoff `:14,24` 仍写“跟踪 67 / app/ 67 个新文件”。解除三项 wrapper 忽略后，若原先的 67 是排除 wrapper 的口径，拟提交数量应相应变为 70；若 67 是其他统计口径，应写明“原有模板源码 67，另加 wrapper 3”，避免提交清单与实际不一致。
+- handoff `:8` 的“10 条负例”不够准确：其中含一致、空文件一致和 fingerprint 等正向/边界测试，改为“10 条测试（含负例与边界）”即可。
+
+这些属于记录一致性问题，不需要改变技术方案。
+
+## 可保留的非阻断后续
+
+- handoff `:23-25` 仍是复审前快照：`aa6cb02` 是功能改动的起算点，不是当前最新提交；评审提交 `5925991` 已存在，且本文件首行结论将随 R2 更新。Owner 应在最终提交前更新评审结论，并在 T-0025 提交后补记最终基线提交哈希。
+- `flutter test` 仍不得记为 CI 通过；ISS-0006 的限制和进程清理记录已如实保留。
+- iOS 原生构建、模拟器/真机运行、Android 干净克隆构建均仍为 E4；本轮 APK 成功不覆盖这些范围。
+- 未发现新的密钥入库、Web 业务源码越界或 applicationId 被改动问题。
+
+## R2 放行条件
+
+1. 处理 N1 的 `--report` 缺目录行为，或明确将其记录为已知非阻断限制。
+2. 为 parity fixture 增加可靠清理并重跑相关测试。
+3. 补齐 T-0025/T-0026 的 scope、文件计数和 handoff 状态口径；实际 `git add` 后核对 wrapper 三项及所有 staged 路径。
+
+上述均为局部修正，不需要重新评审 namespace 或 APK 结论；若 N1 的改动扩大到比较语义，则需再次核对。
