@@ -14,8 +14,8 @@ const swiftBytes = bytes => bytes.map(value => `0x${value.toString(16).padStart(
 const cppBytes = bytes => Array.from(bytes, value => `0x${value.toString(16).padStart(2, '0')}`).join(', ');
 
 for (const directory of [
-  path.join(root, 'ios/App/App/SecureAudio'),
-  path.join(root, 'android/app/src/main/assets/secure-audio'),
+  path.join(CAPACITOR, 'ios/App/App/SecureAudio'),
+  path.join(CAPACITOR, 'android/app/src/main/assets/secure-audio'),
 ]) {
   fs.rmSync(directory, { recursive: true, force: true });
   fs.mkdirSync(directory, { recursive: true });

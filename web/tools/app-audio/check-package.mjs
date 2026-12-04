@@ -113,8 +113,8 @@ function checkGeneratedKeySources(failures) {
       failures.push(`Generated key source is not ignored: ${relative}`);
     }
   }
-  if (fs.existsSync(path.join(root, 'android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java'))) {
-    failures.push('Legacy Java key source must be removed: android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java');
+  if (fs.existsSync(path.join(ROOT, 'capacitor/android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java'))) {
+    failures.push('Legacy Java key source must be removed: capacitor/android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java');
   }
 }
 
