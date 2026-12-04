@@ -46,7 +46,9 @@
     "app:parity": "npm run app:parity -w web",
     "app:ios": "npm run ios -w capacitor",
     "app:android": "npm run android -w capacitor",
-    "docs:check": "node web/tools/check-doc-links.mjs --root . && git diff --check"
+    "docs:check": "node web/tools/check-doc-links.mjs --root . && git diff --check",
+    "pack:glyphs": "npm run pack:glyphs -w web",
+    "pack:quantize": "npm run pack:quantize -w web"
   },
   "keywords": [],
   "author": "",

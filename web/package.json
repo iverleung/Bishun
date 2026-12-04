@@ -36,7 +36,9 @@
     "audio:strokes:coverage": "node tools/check-stroke-coverage.mjs",
     "audio:strokes:check": "node tools/prepare-stroke-corrections.mjs --check && node tools/check-stroke-coverage.mjs --strict",
     "strokes:prepare": "node tools/prepare-stroke-corrections.mjs",
-    "app:parity": "node tools/check-app-sync-parity.mjs"
+    "app:parity": "node tools/check-app-sync-parity.mjs",
+    "pack:glyphs": "node tools/app-pack/build-pack.mjs",
+    "pack:quantize": "node tools/app-pack/build-pack.mjs --quantize-only"
   },
   "devDependencies": {
     "cnchar-trad": "3.2.6",

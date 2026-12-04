@@ -34,14 +34,17 @@ regression_test: ""
 - 工程侧配置（最小工程同样复现）。
 - 沙箱无 PTY（`script -q /dev/null flutter test` 同样挂起）。
 - Dart 编译链整体（`dart compile exe` 正常）。
+- **Flutter 版本本身**（E1，2026-12-04 复测）：SDK 由 3.47.2 / Dart 3.13.2 升到 **3.50.1 / Dart 3.14.0** 后，同样的挂起仍复现（`tmp/app-test-350.log` 停在 `All tests passed!`，无 `EXIT=` 行）。故排除「3.47.2 特有缺陷」。
 
-可疑方向（E4，未验证）：Flutter 3.47.2（2026-08-26）与 macOS 27.0.1 的兼容性；test harness 关闭 socket server 时的阻塞。
+可疑方向（E4，未验证）：macOS 27.0.1 与 flutter_tools test harness 的兼容性；harness 关闭 socket server 时的阻塞。
 
 ## 决策与处置 (Resolution)
 
 暂不处理，先记录。M1 期间的临时验收方式：`flutter test --reporter expanded > tmp/app-test.log 2>&1 &` + 读日志确认 `All tests passed!` + `pkill -9 -f "flutter_tools.snapshot test"`。
 
-若后续需要正式 CI 门禁，候选方案：升级 Flutter 到当时最新的 stable（需用户同意，因为 `~/dev/flutter` 是用户共享 SDK，可能影响其他项目）；或改用 `flutter test --machine` 并在测试结束后主动终止进程。
+若后续需要正式 CI 门禁，候选方案：改用 `flutter test --machine` 并在测试结束后主动终止进程；或把可在纯 Dart 下跑的断言移到 `dart run tool/*.dart`（E1：`dart run` 正常退出，T-0027 的 `verify_pack.dart` 与 `self_check_reader.dart` 均按此方式验收）。
+
+~~升级 Flutter 到最新 stable~~ 已执行且无效（3.50.1 仍挂起），该候选作废。
 
 ## 备注
 
