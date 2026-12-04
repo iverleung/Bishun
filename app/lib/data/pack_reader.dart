@@ -16,8 +16,38 @@ import 'glyph.dart';
 /// 索引按 docs/Flutter重写方案.md 2.4 的要求**原样常驻 ByteData**（约 115 KB），
 /// 按码位二分查找，不解析成 `Map`——否则 9,574 个条目要多分配数千个对象，
 /// 冷启动白付一次全量分配。
+/// 一次取字的分段耗时（微秒），对应方案第 5 节验收⑤的四段。
+///
+/// - [seekMicros]：`setPosition` 定位
+/// - [readMicros]：`read(length)` 把该记录读进内存；同一记录第二次读会命中
+///   OS 页缓存，这一段的冷热差异就是「冷读 / 热读」的差值
+/// - [inflateMicros]：`deflateRaw` 解压
+/// - [decodeMicros]：反序列化成 [Glyph] 对象
+///
+/// 排队等待（[PackReader._serialized] 前置的调用）不计入任何一段，
+/// 四段之和是该次读取真正占用的时间。
+class GlyphReadTiming {
+  const GlyphReadTiming({
+    required this.seekMicros,
+    required this.readMicros,
+    required this.inflateMicros,
+    required this.decodeMicros,
+  });
+
+  final int seekMicros;
+  final int readMicros;
+  final int inflateMicros;
+  final int decodeMicros;
+
+  int get totalMicros => seekMicros + readMicros + inflateMicros + decodeMicros;
+
+  @override
+  String toString() =>
+      'seek=$seekMicrosµs read=$readMicrosµs inflate=$inflateMicrosµs decode=$decodeMicrosµs';
+}
+
 class PackReader {
-  PackReader._(this._pack, this._idx, this._count);
+  PackReader._(this._pack, this._idx, this._count, this._onTiming);
 
   static const String magic = 'BIX2';
   static const int supportedVersion = 1;
@@ -27,6 +57,9 @@ class PackReader {
   final RandomAccessFile _pack;
   final ByteData _idx;
   final int _count;
+
+  /// 分段计时回调。为 null 时不做任何额外计时，生产路径零开销。
+  final void Function(GlyphReadTiming timing)? _onTiming;
 
   /// 串行化「定位 + 读取」的链尾。
   ///
@@ -38,7 +71,13 @@ class PackReader {
   int get glyphCount => _count;
 
   /// 打开 pack 与 idx。目录级错误（缺文件、magic 不符、版本不符）抛出 [PackFormatException]。
-  static Future<PackReader> open({required String idxPath, required String packPath}) async {
+  ///
+  /// [onTiming] 仅用于验收取证，传入后每次取字回传四段耗时。
+  static Future<PackReader> open({
+    required String idxPath,
+    required String packPath,
+    void Function(GlyphReadTiming timing)? onTiming,
+  }) async {
     final idxBytes = await File(idxPath).readAsBytes();
     if (idxBytes.length < headerBytes) {
       throw const PackFormatException('idx 长度不足 10 字节，无法读取头部');
@@ -58,7 +97,7 @@ class PackReader {
       throw PackFormatException('idx 长度 ${idxBytes.length} 与条目数 $count 不符（期望 $expectedBytes）');
     }
     final pack = await File(packPath).open();
-    return PackReader._(pack, idx, count);
+    return PackReader._(pack, idx, count, onTiming);
   }
 
   int _codepointAt(int i) => _idx.getUint32(headerBytes + i * entryBytes, Endian.little);
@@ -106,8 +145,15 @@ class PackReader {
     final offset = _idx.getUint32(base + 4, Endian.little);
     final length = _idx.getUint32(base + 8, Endian.little);
     return _serialized(() async {
+      // 只有传了回调才付计时的代价；生产路径不建 Stopwatch。
+      final onTiming = _onTiming;
+      final watch = onTiming == null ? null : (Stopwatch()..start());
+
       await _pack.setPosition(offset);
+      final atSeek = watch?.elapsedMicroseconds;
       final raw = await _pack.read(length);
+      final atRead = watch?.elapsedMicroseconds;
+
       if (raw.length != length) {
         throw PackFormatException('U+${codepoint.toRadixString(16)} 记录读到 ${raw.length} 字节，索引声明 $length');
       }
@@ -117,7 +163,19 @@ class PackReader {
       } on FormatException catch (error) {
         throw PackFormatException('U+${codepoint.toRadixString(16)} deflate 解压失败：$error');
       }
-      return _decodeGlyph(codepoint, ByteData.sublistView(plain));
+      final atInflate = watch?.elapsedMicroseconds;
+
+      final glyph = _decodeGlyph(codepoint, ByteData.sublistView(plain));
+
+      if (onTiming != null) {
+        onTiming(GlyphReadTiming(
+          seekMicros: atSeek!,
+          readMicros: atRead! - atSeek,
+          inflateMicros: atInflate! - atRead,
+          decodeMicros: watch!.elapsedMicroseconds - atInflate,
+        ));
+      }
+      return glyph;
     });
   }
 

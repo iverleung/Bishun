@@ -65,7 +65,8 @@ class PackStore {
   /// 打开 pack；首次或校验不通过时从 assets 复制。
   ///
   /// 返回读取器与被复制/校验的结果，供启动页展示。
-  Future<PackOpenResult> open() async {
+  /// [onTiming] 透传给 [PackReader.open]，仅用于验收取证。
+  Future<PackOpenResult> open({void Function(GlyphReadTiming timing)? onTiming}) async {
     final watch = Stopwatch()..start();
     final meta = await _loadMeta();
     await directory.create(recursive: true);
@@ -78,7 +79,11 @@ class PackStore {
     final installMs = watch.elapsedMilliseconds;
 
     final readWatch = Stopwatch()..start();
-    final reader = await PackReader.open(idxPath: _idxFile.path, packPath: _packFile.path);
+    final reader = await PackReader.open(
+      idxPath: _idxFile.path,
+      packPath: _packFile.path,
+      onTiming: onTiming,
+    );
     final openMs = readWatch.elapsedMilliseconds;
 
     return PackOpenResult(reader: reader, meta: meta, copied: copied, installMs: installMs, openMs: openMs);
