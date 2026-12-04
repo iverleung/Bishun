@@ -47,3 +47,18 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// 字形包是构建产物、不入库（根 .gitignore 的 app/assets/pack/）。缺它时 Flutter 只打印
+// "unable to find directory entry in pubspec.yaml" 却继续构建，产出的 APK 没有 pack，
+// 装到设备上首启才报错。这里在 preBuild 前硬失败，把问题留在构建期。
+// 只查文件存在性，不调 node，避免给构建引入额外的 PATH 依赖。
+tasks.matching { it.name == "preBuild" }.configureEach {
+    doFirst {
+        val pack = rootProject.projectDir.parentFile.resolve("assets/pack/glyphs.pack")
+        if (!pack.exists()) {
+            throw GradleException(
+                "缺少字形包 ${pack.path}。先在仓库根执行 npm run app:pack 生成后再构建。"
+            )
+        }
+    }
+}

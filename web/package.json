@@ -38,7 +38,9 @@
     "strokes:prepare": "node tools/prepare-stroke-corrections.mjs",
     "app:parity": "node tools/check-app-sync-parity.mjs",
     "pack:glyphs": "node tools/app-pack/build-pack.mjs",
-    "pack:quantize": "node tools/app-pack/build-pack.mjs --quantize-only"
+    "pack:quantize": "node tools/app-pack/build-pack.mjs --quantize-only",
+    "app:pack": "node tools/app-pack/ensure-pack.mjs",
+    "app:pack:check": "node tools/app-pack/ensure-pack.mjs --check"
   },
   "devDependencies": {
     "cnchar-trad": "3.2.6",

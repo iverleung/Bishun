@@ -48,7 +48,9 @@
     "app:android": "npm run android -w capacitor",
     "docs:check": "node web/tools/check-doc-links.mjs --root . && git diff --check",
     "pack:glyphs": "npm run pack:glyphs -w web",
-    "pack:quantize": "npm run pack:quantize -w web"
+    "pack:quantize": "npm run pack:quantize -w web",
+    "app:pack": "npm run app:pack -w web",
+    "app:pack:check": "npm run app:pack:check -w web"
   },
   "keywords": [],
   "author": "",
