@@ -1,0 +1,18 @@
+{
+  "name": "bishun-capacitor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "淇淇笔顺原生壳：iOS 与 Android 平台工程，由 Capacitor CLI 同步 web/dist-app。",
+  "type": "module",
+  "scripts": {
+    "sync": "cap sync",
+    "ios": "cap open ios",
+    "android": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2",
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2",
+    "@capacitor/ios": "^8.6.2"
+  }
+}

@@ -13,8 +13,7 @@ dist-app/
 dist-ssr/
 *.local
 
-# 测试数据
-test/data/
+# 测试数据（web/test/data 下的 48 个 fixture 受版本控制，不要整体忽略）
 
 # 日志
 npm-debug.log*
@@ -30,34 +29,13 @@ yarn-error.log*
 *.sln
 *.sw?
 
-# Generated from the pinned hanzi-writer-data dependency
-public/characters/
-
 pinyin-record/
 tts/
 
 # 本地 PDF 参考资料，不纳入 Git
 *.pdf
 
-# Native generated dependencies and build output
-ios/App/Pods/
-ios/App/build/
-ios/DerivedData/
-ios/App/App/public/
-ios/App/App/capacitor.config.json
-android/.gradle/
-android/app/.cxx/
-android/app/build/
-android/local.properties
-android/app/src/main/assets/public/
-android/app/src/main/assets/capacitor.config.json
-
-# Generated native audio ciphertext and local key material
-ios/App/App/SecureAudio/
-ios/App/App/NativeAudioKey.swift
-android/app/src/main/assets/secure-audio/
-android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java
-android/app/src/main/cpp/native_audio_key_material.cpp
+# 阶段 B：原生壳与字形数据已迁到 capacitor/ 与 web/，旧根路径规则一并删除
 
 # Local verification artifacts (logs, xcresult, scripts)
 tmp/
@@ -90,3 +68,23 @@ app/.vscode/
 
 # Generated glyph pack (rebuildable from assets; keep large binaries out of Git)
 app/assets/pack/
+app/ios/DerivedData/
+
+# web/ 与 capacitor/：生成产物与本地密钥材料（与 app/ 同一口径）
+web/public/characters/
+capacitor/ios/App/Pods/
+capacitor/ios/App/build/
+capacitor/ios/DerivedData/
+capacitor/ios/App/App/public/
+capacitor/ios/App/App/capacitor.config.json
+capacitor/ios/App/App/SecureAudio/
+capacitor/ios/App/App/NativeAudioKey.swift
+capacitor/android/.gradle/
+capacitor/android/app/.cxx/
+capacitor/android/app/build/
+capacitor/android/local.properties
+capacitor/android/app/src/main/assets/public/
+capacitor/android/app/src/main/assets/capacitor.config.json
+capacitor/android/app/src/main/assets/secure-audio/
+capacitor/android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java
+capacitor/android/app/src/main/cpp/native_audio_key_material.cpp

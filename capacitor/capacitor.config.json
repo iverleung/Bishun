@@ -1,0 +1,9 @@
+{
+  "appId": "com.forceorigin.bishun",
+  "appName": "淇淇笔顺",
+  "webDir": "../web/dist-app",
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "capacitor"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "bishun-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "淇淇笔顺 Web 端：Vite 原生 JS，含字符数据、音频、教材与笔顺动画。",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "node tools/character-capabilities/check-baseline.mjs && node tools/character-capabilities/check-overlays.mjs && node tools/character-capabilities/check-readings.mjs && node tools/build.mjs",
+    "app:build": "npm run prebuild && node tools/build.mjs --app && node tools/app-audio/prepare.mjs",
+    "app:audio:check": "node tools/app-audio/check-package.mjs",
+    "preview": "vite preview",
+    "capabilities:baseline": "node tools/character-capabilities/build-baseline.mjs",
+    "capabilities:check": "node tools/character-capabilities/check-baseline.mjs",
+    "capabilities:overlays:check": "node tools/character-capabilities/check-overlays.mjs",
+    "capabilities:readings:check": "node tools/character-capabilities/check-readings.mjs",
+    "capabilities:package:check": "node tools/character-capabilities/check-package.mjs",
+    "capabilities:queue": "node tools/character-capabilities/build-trad-queue.mjs",
+    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/native-audio.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js test/character-capability.test.js test/character-overlays.test.js test/character-readings.test.js test/trad-queue.test.js test/character-fixtures.test.js test/character-package.test.js test/i18n.test.js",
+    "test:fixtures": "node --test test/character-fixtures.test.js",
+    "test:preview": "node --test test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js",
+    "predev": "npm run resources:prepare && npm run textbooks:check && npm run audio:strokes:check",
+    "prebuild": "npm run resources:prepare && npm run audio:check && npm run audio:readings:check && npm run audio:user:check && npm run textbooks:check && npm run audio:strokes:check && npm run capabilities:check && npm run capabilities:overlays:check && npm run capabilities:readings:check",
+    "resources:prepare": "node tools/prepare-character-data.mjs",
+    "resources:check": "node tools/prepare-character-data.mjs --check",
+    "audio:catalog": "node tools/create-audio-catalog.mjs",
+    "audio:generate": "python3 tools/generate-stroke-audio.py",
+    "audio:ark": "python3 tools/generate-ark-reading-audio.py",
+    "audio:aliyun": "../.venv/bin/python tools/generate-aliyun-reading-audio.py",
+    "audio:check": "node tools/check-audio.mjs",
+    "audio:readings:check": "node tools/check-reading-audio.mjs",
+    "audio:user:check": "node tools/check-user-audio.mjs",
+    "textbooks:check": "node tools/check-textbooks.mjs",
+    "textbooks:prepare": "python3 tools/prepare-textbook-pilot.py",
+    "audio:readings:coverage": "node tools/check-reading-coverage.mjs",
+    "audio:strokes:coverage": "node tools/check-stroke-coverage.mjs",
+    "audio:strokes:check": "node tools/prepare-stroke-corrections.mjs --check && node tools/check-stroke-coverage.mjs --strict",
+    "strokes:prepare": "node tools/prepare-stroke-corrections.mjs"
+  },
+  "devDependencies": {
+    "cnchar-trad": "3.2.6",
+    "hanzi-writer-data": "2.0.1",
+    "vite": "^6.4.1"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.6.2",
+    "cnchar": "^3.2.6",
+    "cnchar-order": "^3.2.6",
+    "cnchar-radical": "3.2.6",
+    "hanzi-writer": "^3.7.3"
+  }
+}
