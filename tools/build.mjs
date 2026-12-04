@@ -4,6 +4,9 @@ import { build } from 'vite'
 
 // Retry transient directory cleanup failures; never keep stale build artifacts.
 const app = process.argv.includes('--app');
+// Single-character reading playback and the saved vocabulary list are optional at compile time; App builds default both off.
+process.env.VITE_APP_READING_AUDIO ??= app ? '0' : '1';
+process.env.VITE_APP_SAVED_LIBRARY ??= app ? '0' : '1';
 const outDir = fileURLToPath(new URL(app ? '../dist-app/' : '../dist/', import.meta.url));
 rmSync(outDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 const baseArg = process.argv.slice(2).find(value => !value.startsWith('--'));

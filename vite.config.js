@@ -29,6 +29,9 @@ export default defineConfig(() => {
     const srcHash = getDirHash(path.resolve(__dirname, 'src'));
     const buildTime = new Date().toLocaleString('zh-CN', { timeZoneName: 'short' });
     const buildInfo = `${srcHash} (${buildTime})`;
+    // Compiled out of Web/App bundles independently; App builds default it off in tools/build.mjs.
+    const readingAudio = process.env.VITE_APP_READING_AUDIO !== '0';
+    const savedLibrary = process.env.VITE_APP_SAVED_LIBRARY !== '0';
 
     return {
         build: {
@@ -43,7 +46,9 @@ export default defineConfig(() => {
             }
         },
         define: {
-            __BUILD_INFO__: JSON.stringify(buildInfo)
+            __BUILD_INFO__: JSON.stringify(buildInfo),
+            __READING_AUDIO__: JSON.stringify(readingAudio),
+            __SAVED_LIBRARY__: JSON.stringify(savedLibrary)
         }
     };
 });

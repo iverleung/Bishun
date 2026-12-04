@@ -65,11 +65,11 @@ function inspectPublicTree(root, relative, required, failures) {
   }, failures, relative);
 }
 
-function loadCatalog(root, failures) {
+function loadCatalog(root, failures, { readings = true } = {}) {
   try {
     const reading = JSON.parse(fs.readFileSync(path.join(root, 'resources/reading-audio-v2-catalog.json'), 'utf8'));
     const stroke = JSON.parse(fs.readFileSync(path.join(root, 'resources/stroke-audio-v2-catalog.json'), 'utf8'));
-    const items = [...reading.items, ...stroke.items];
+    const items = [...(readings ? reading.items : []), ...stroke.items];
     const catalog = new Map(items.map(item => [item.id, item]));
     if (catalog.size !== items.length) failures.push('Duplicate catalog audio IDs');
     return catalog;
@@ -187,9 +187,9 @@ function checkArchive(archivePath, catalog, failures) {
   }
 }
 
-export function checkPackage({ root = projectRoot, strictSync = false, archivePath = null, workspace = true, generatedKeys = true } = {}) {
+export function checkPackage({ root = projectRoot, strictSync = false, archivePath = null, workspace = true, generatedKeys = true, readings = true } = {}) {
   const failures = [];
-  const catalog = loadCatalog(root, failures);
+  const catalog = loadCatalog(root, failures, { readings });
   if (workspace) {
     inspectPublicTree(root, 'dist-app', false, failures);
     inspectPublicTree(root, 'ios/App/App/public', strictSync, failures);
@@ -199,7 +199,7 @@ export function checkPackage({ root = projectRoot, strictSync = false, archivePa
     if (generatedKeys) checkGeneratedKeySources(root, failures);
   }
   if (archivePath) checkArchive(path.resolve(archivePath), catalog, failures);
-  return { failures, catalogCount: catalog.size };
+  return { failures, catalogCount: catalog.size, readings };
 }
 
 function parseArguments(arguments_) {
@@ -217,12 +217,13 @@ function parseArguments(arguments_) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const options = parseArguments(process.argv.slice(2));
-    const { failures, catalogCount } = checkPackage(options);
+    const readings = process.env.VITE_APP_READING_AUDIO === '1';
+    const { failures, catalogCount } = checkPackage({ ...options, readings });
     if (failures.length) {
       console.error(failures.join('\n'));
       process.exitCode = 1;
     } else {
-      console.log(`PASS: app public trees and ${catalogCount} encrypted resources per platform match the catalogs; generated key sources are ignored${options.archivePath ? '; archive contents and native libraries passed' : ''}.`);
+      console.log(`PASS: app public trees and ${catalogCount} encrypted resources per platform match the catalogs (readings ${readings ? 'on' : 'off'}); generated key sources are ignored${options.archivePath ? '; archive contents and native libraries passed' : ''}.`);
     }
   } catch (error) {
     console.error(error.message);

@@ -1,15 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { loadNativeAudioItems } from './catalog.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const readingCatalog = JSON.parse(fs.readFileSync(path.join(root, 'resources/reading-audio-v2-catalog.json'), 'utf8'));
-const strokeCatalog = JSON.parse(fs.readFileSync(path.join(root, 'resources/stroke-audio-v2-catalog.json'), 'utf8'));
-const items = [
-  ...readingCatalog.items.map(item => ({ id: item.id, url: item.url })),
-  ...strokeCatalog.items.map(item => ({ id: item.id, url: item.url })),
-];
-if (new Set(items.map(item => item.id)).size !== items.length) throw new Error('Duplicate native audio IDs');
+const { items: catalogItems, readings } = loadNativeAudioItems(root);
+const items = catalogItems.map(item => ({ id: item.id, url: item.url }));
 const key = crypto.randomBytes(32);
 const mask = crypto.randomBytes(32);
 const obfuscated = Buffer.from(key.map((value, index) => value ^ mask[index]));
@@ -42,4 +38,4 @@ fs.mkdirSync(androidCppDirectory, { recursive: true });
 fs.writeFileSync(path.join(androidCppDirectory, 'native_audio_key_material.cpp'), `// Generated locally; never commit key material.\n#include <array>\n#include <cstdint>\n\nnamespace bishun::audio {\nextern const std::array<std::uint8_t, 32> maskedKey = { ${cppBytes(obfuscated)} };\nextern const std::array<std::uint8_t, 32> keyMask = { ${cppBytes(mask)} };\n}  // namespace bishun::audio\n`);
 // Remove the legacy DEX key source so Debug builds cannot retain the old key material.
 fs.rmSync(path.join(root, 'android/app/src/main/java/net/icomes/bishun/NativeAudioKey.java'), { force: true });
-console.log(`Prepared ${items.length} AES-256-GCM recordings; generated key files are ignored by Git.`);
+console.log(`Prepared ${items.length} AES-256-GCM recordings (readings ${readings ? 'on' : 'off'}); generated key files are ignored by Git.`);

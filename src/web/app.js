@@ -4,7 +4,7 @@ import { Capacitor } from '@capacitor/core';
 import { PlaybackController } from '../playback/controller.js';
 import { HanziAnimation } from '../playback/hanzi-animation.js';
 import { ReadingPlayer } from '../playback/reading-player.js';
-import { readingRecording } from '../data/reading-audio.js';
+import { readingRecording, readingAudioEnabled } from '../data/reading-audio.js';
 import { createAudioChannel } from '../platform/audio/create-audio-channel.js';
 import { QueryHistory } from './history.js';
 import { defaultPreferences, loadPreferences, savePreferences } from './preferences.js';
@@ -41,7 +41,9 @@ let queueAnimations = [];
 let historyStorage = null;
 try { historyStorage = window.localStorage; } catch { /* Private/restricted storage may throw. */ }
 const history = new QueryHistory(historyStorage);
-const savedQueries = new SavedQueries(historyStorage);
+// Compile-time feature switch. Absent in Node tests and plain source reads, where the saved list stays on.
+const savedLibraryEnabled = typeof __SAVED_LIBRARY__ === 'undefined' ? true : __SAVED_LIBRARY__;
+const savedQueries = savedLibraryEnabled ? new SavedQueries(historyStorage) : null;
 
 // 覆盖层按需加载；打印页（print.js）不消费笔画名称，本轮不接入，避免无收益请求。
 const overlays = new CapabilityOverlays();
@@ -52,7 +54,7 @@ let readingPlayer = null;
 let lastNativeAudioState = null;
 const player = new PlaybackController({ store, audio, animation, onChange: render, onInterrupt: () => readingPlayer?.cancel() });
 audio.onState = renderNativeAudioState;
-readingPlayer = new ReadingPlayer({ audio, lookup: readingRecording, onChange: renderReadingPlayback });
+readingPlayer = new ReadingPlayer({ audio, lookup: readingAudioEnabled ? readingRecording : () => null, onChange: renderReadingPlayback });
 const practiceAdapter = new HanziPractice(dom.practiceLayer);
 const practice = new PracticeController({ adapter: practiceAdapter, onChange: () => {
     if (practice.status === 'complete' && practiceRun && !practiceRun.pending) practiceRun.completed.add(player.index);
@@ -103,7 +105,7 @@ function refreshLocalizedUI() {
     for (const target of [dom.savedFeedback, dom.saveActionFeedback, dom.queryNotice, dom.searchError]) {
         target.textContent = tr(target.dataset.i18nMessage || '');
     }
-    library.render();
+    library?.render();
     textbooks?.render();
     sharing?.render();
     renderNativeAudioState(lastNativeAudioState);
@@ -273,15 +275,21 @@ function openManagedQuery(value) {
     });
 }
 
-const library = createSavedLibrary({
+const library = savedLibraryEnabled ? createSavedLibrary({
     dom, savedQueries, openQuery: openManagedQuery,
     feedback: savedFeedback, getLocale: () => currentLocale,
     changed() { savedFeedback('', false, dom.saveActionFeedback); player.notify(); }
-});
+}) : null;
 
-function renderSavedQueries() { library.render(); }
+function renderSavedQueries() { library?.render(); }
+
+if (!savedLibraryEnabled) {
+    dom.savedQueries.hidden = true;
+    dom.saveBtn.hidden = true;
+}
 
 function saveQuery(value) {
+    if (!savedQueries) return;
     const result = savedQueries.save(value);
     if (result.status === 'saved') {
         renderSavedQueries();
@@ -423,7 +431,7 @@ function renderBasicInformation(state) {
         dom.characterReadings.replaceChildren();
         readings.forEach((reading, index) => {
             if (index) dom.characterReadings.append(' / ');
-            const recording = readingRecording(reading);
+            const recording = readingAudioEnabled ? readingRecording(reading) : null;
             const element = document.createElement(recording ? 'button' : 'span');
             element.textContent = reading;
             if (recording) {
@@ -432,7 +440,7 @@ function renderBasicInformation(state) {
                 element.dataset.reading = reading;
                 element.setAttribute('aria-label', `${tr('播放读音')} ${reading}`);
                 element.title = tr('点击听读音');
-            } else element.title = tr('该读音录音暂缺');
+            } else if (readingAudioEnabled) element.title = tr('该读音录音暂缺');
             dom.characterReadings.append(element);
         });
     }
@@ -504,14 +512,16 @@ function render(state) {
     dom.nextCharBtn.disabled = state.entries.length === 0 || state.index >= state.entries.length - 1;
     dom.groupMode.checked = state.group;
     dom.speechToggle.checked = state.speechEnabled;
-    const savedCharacter = savedQueries.items.includes(state.entry);
-    const savedQuery = savedQueries.items.includes(state.entries.join(''));
-    dom.saveCharacterBtn.disabled = !available || savedCharacter;
-    dom.saveCharacterBtn.textContent = tr(savedCharacter ? '当前字已收藏' : '当前字');
-    dom.saveQueryBtn.disabled = !state.entries.length || savedQuery;
-    dom.saveQueryBtn.textContent = tr(savedQuery ? '这组字已收藏' : '这组字');
-    dom.saveBtn.disabled = !state.entries.length || (state.entries.length === 1 && savedQuery);
-    dom.saveBtn.textContent = tr(state.entries.length === 1 && savedQuery ? '已收藏' : '收藏');
+    if (savedLibraryEnabled) {
+        const savedCharacter = savedQueries.items.includes(state.entry);
+        const savedQuery = savedQueries.items.includes(state.entries.join(''));
+        dom.saveCharacterBtn.disabled = !available || savedCharacter;
+        dom.saveCharacterBtn.textContent = tr(savedCharacter ? '当前字已收藏' : '当前字');
+        dom.saveQueryBtn.disabled = !state.entries.length || savedQuery;
+        dom.saveQueryBtn.textContent = tr(savedQuery ? '这组字已收藏' : '这组字');
+        dom.saveBtn.disabled = !state.entries.length || (state.entries.length === 1 && savedQuery);
+        dom.saveBtn.textContent = tr(state.entries.length === 1 && savedQuery ? '已收藏' : '收藏');
+    }
     dom.practiceBtn.hidden = practice.visible;
     updateQueue(state);
     const statuses = {
@@ -604,14 +614,14 @@ dom.speedSlider.addEventListener('change', () => { player.speed = Number(dom.spe
 dom.localeSelect.addEventListener('change', () => applyLocalePreference(dom.localeSelect.value));
 dom.speechToggle.addEventListener('change', () => { player.setSpeech(dom.speechToggle.checked); if (player.speechEnabled) unlockAudio(); });
 dom.retryBtn.addEventListener('click', () => player.select(player.index));
-dom.saveBtn.addEventListener('click', () => {
+if (savedLibraryEnabled) dom.saveBtn.addEventListener('click', () => {
     if (player.entries.length === 1) saveQuery(player.entry);
     else dom.saveScopeDialog.showModal();
 });
-dom.closeSaveScopeBtn.addEventListener('click', () => dom.saveScopeDialog.close());
-dom.saveScopeDialog.addEventListener('close', () => { if (dom.settings.open && !dom.saveBtn.disabled) dom.saveBtn.focus({preventScroll:true}); });
-dom.saveCharacterBtn.addEventListener('click', () => { dom.saveScopeDialog.close(); saveQuery(player.entry); });
-dom.saveQueryBtn.addEventListener('click', () => { dom.saveScopeDialog.close(); saveQuery(player.entries.join('')); });
+if (savedLibraryEnabled) dom.closeSaveScopeBtn.addEventListener('click', () => dom.saveScopeDialog.close());
+if (savedLibraryEnabled) dom.saveScopeDialog.addEventListener('close', () => { if (dom.settings.open && !dom.saveBtn.disabled) dom.saveBtn.focus({preventScroll:true}); });
+if (savedLibraryEnabled) dom.saveCharacterBtn.addEventListener('click', () => { dom.saveScopeDialog.close(); saveQuery(player.entry); });
+if (savedLibraryEnabled) dom.saveQueryBtn.addEventListener('click', () => { dom.saveScopeDialog.close(); saveQuery(player.entries.join('')); });
 dom.printQueryBtn.addEventListener('click', () => {
     if (!player.entries.length) return;
     player.pause();

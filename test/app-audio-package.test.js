@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { checkPackage } from '../tools/app-audio/check-package.mjs';
+import { loadNativeAudioItems } from '../tools/app-audio/catalog.mjs';
 
 const items = [
   { id: 'reading-aaaaaaaaaaaa', bytes: 3 },
@@ -129,4 +130,31 @@ test('strict sync requires both native public trees and rejects stale content', 
   assert.ok(stale.failures.some(message => message.includes('Excluded app directory: dist-app/record')));
   assert.ok(stale.failures.some(message => message.includes('hanzi-writer-data')));
   assert.ok(stale.failures.some(message => message.includes('Plaintext app audio') && message.includes('stale.ogg')));
+});
+
+test('native audio inventory follows the compile-time reading switch', () => {
+  const root = path.resolve(import.meta.dirname, '..');
+  const off = loadNativeAudioItems(root, { readings: false });
+  assert.ok(off.items.length > 0);
+  assert.ok(off.items.every(item => item.id.startsWith('stroke-')));
+  assert.equal(off.readings, false);
+  const on = loadNativeAudioItems(root, { readings: true });
+  assert.ok(on.items.some(item => item.id.startsWith('reading-')));
+  assert.ok(on.items.length > off.items.length);
+  assert.equal(on.readings, true);
+});
+
+test('package gate can compile readings out of the app and rejects stale reading ciphertext', t => {
+  const root = makeFixture(t);
+  for (const directory of ['ios/App/App/SecureAudio', 'android/app/src/main/assets/secure-audio']) {
+    writeFile(root, path.join(directory, `${items[1].id}.bin`), Buffer.alloc(items[1].bytes + 28));
+  }
+  const result = checkPackage({ root, workspace: true, generatedKeys: false, readings: false });
+  assert.deepEqual(result.failures, []);
+  assert.equal(result.catalogCount, 1);
+  assert.equal(result.readings, false);
+
+  writeFile(root, 'ios/App/App/SecureAudio/reading-aaaaaaaaaaaa.bin', Buffer.alloc(items[0].bytes + 28));
+  const stale = checkPackage({ root, workspace: true, generatedKeys: false, readings: false });
+  assert.ok(stale.failures.some(message => message.includes('Unexpected encrypted resource')));
 });

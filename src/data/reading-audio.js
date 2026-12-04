@@ -1,5 +1,8 @@
 import catalog from '../../resources/reading-audio-v2-catalog.json' with { type: 'json' };
 
+// Compile-time feature switch. Absent in Node tests and plain source reads, where playback stays on.
+export const readingAudioEnabled = typeof __READING_AUDIO__ === 'undefined' ? true : __READING_AUDIO__;
+
 export function indexReadings(manifest) {
     if (manifest.schemaVersion !== 1 || !['v1', 'v2'].includes(manifest.version) || !Array.isArray(manifest.items)) throw new Error('读音清单版本无效');
     const entries = new Map();
@@ -13,7 +16,8 @@ export function indexReadings(manifest) {
     }
     return entries;
 }
-const entries = indexReadings(catalog);
+const entries = readingAudioEnabled ? indexReadings(catalog) : null;
 export function readingRecording(reading) {
+    if (!entries) return null;
     return typeof reading === 'string' ? entries.get(reading.normalize('NFC')) || null : null;
 }
