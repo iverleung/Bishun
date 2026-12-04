@@ -12,6 +12,10 @@ import 'package:bishun/data/quantize.dart';
 ///
 /// 用法（在 `app/` 下）：`dart run tool/self_check_reader.dart`
 /// 任一用例未按预期通过即退出码 1。
+///
+/// 覆盖范围：原 10 条（正例 + 9 条记录/头部异常）、无序索引样本 1 条、
+/// 量化 tie / 容差边界 / 门禁注入 3 条、并发读 1 条。这是「所列」分支，
+/// 不代表全部可能的损坏形态（缺文件、非法 ordinal 等仍未覆盖）。
 Future<void> main() async {
   final tmp = Directory('../tmp/self-check-reader');
   if (tmp.existsSync()) tmp.deleteSync(recursive: true);
@@ -30,7 +34,7 @@ Future<void> main() async {
     exitCode = 1;
     return;
   }
-  stdout.writeln('✓ ${harness.passed} 条自检通过（含全部异常分支）');
+  stdout.writeln('✓ ${harness.passed} 条自检通过（覆盖所列分支，非全部损坏形态）');
 }
 
 const int _sampleCodepoint = 0x6C38; // 永
@@ -168,7 +172,8 @@ class _Harness {
             if (actual != expectedX) {
               throw '并发串位：ordinal $ordinal 读到 x=$actual，期望 $expectedX';
             }
-            if (glyph.codepoint != 0x4E00 + ordinal) throw '并发串位：codepoint ${glyph.codepoint}';
+                  // codepoint 来自 idx 条目而非记录内容，这条只交叉检查索引映射，不能证明没读错记录。
+            if (glyph.codepoint != 0x4E00 + ordinal) throw '索引映射异常：codepoint ${glyph.codepoint}';
           }));
         }
       }

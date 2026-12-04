@@ -90,7 +90,14 @@ class PackStore {
   }
 
   /// 已安装判定：标记文件内容与当前 meta 完全一致，且两个文件字节数相符。
+  ///
   /// 只看 mtime 不可靠（App 更新会重写 assets 但沙盒 mtime 不变）。
+  ///
+  /// **安全边界**：marker 只证明「上次安装成功且校验通过」，不证明「此刻沙盒内容
+  /// 与 assets 逐字节一致」。因此这里不重算 10.4 MiB sha256——每次冷启动重算会把
+  /// 方案 2.4「首启校验后直接随机读」的性能取舍抵掉。若将来开启 Documents 文件共享、
+  /// 把目录移到外部存储，或需要防篡改/云备份恢复校验，此处必须改为重算哈希
+  /// （或读取失败即触发重装）。
   Future<bool> _isInstalled(PackMeta meta) async {
     if (!await _markerFile.exists() || !await _packFile.exists() || !await _idxFile.exists()) {
       return false;
