@@ -231,7 +231,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 
 1. **停跟踪三个生成目录：不做。** 评审给出硬证据——`prebuild` 的检查脚本直接读 `public/audio`、`public/textbooks`、`public/character-capabilities`，`git rm --cached` 会让干净克隆构建失败；且 v2 录音、教材 PDF 均无 Git 副本，不可当作可重建缓存；仓库也不会因此变轻（`.git/objects` 仍约 40 MB）。要真正源/产物分离，前置是先有“干净环境可生成或有不可变备份”的方案。
 2. `refs/`：**阶段 A 内不搬目录**（阶段 B 迁至 `data/refs/`，见 [`阶段B迁移清单.md`](阶段B迁移清单.md) 第七节），给 `tools/proofread-textbooks.py` 与 `tools/prepare-textbook-pilot.py` 加 `--refs-dir` 指向外部备份，`sourceHashes` 的逻辑 ID 保持 `refs/...`，避免 corrections 哈希链连锁要求重生成 12 册。
-3. 阶段 B（`web/` 收拢）时机：不再受“用户数据/发版顺序”约束——旧壳从未上架，回滚只需退回一次 git 提交，不需要商店层面配合。因此阶段 B 可以排在 M0 基线冻结之后、M1 写业务代码之前，趁 `data/` 布局尚未被 Dart 侧依赖时一次做完。搬家前**必须先迁 `.gitignore` 并复测密钥材料忽略规则**——评审实测目标路径下 `NativeAudioKey.swift`、`secure-audio/`、`native_audio_key_material.cpp` 全部 `git check-ignore` 无命中。可执行清单（拓扑、181 处路径、ignore 映射、验收矩阵）见 [`阶段B迁移清单.md`](阶段B迁移清单.md)。
+3. 阶段 B（`web/` 收拢）时机：不再受“用户数据/发版顺序”约束——旧壳从未上架，回滚只需退回一次 git 提交，不需要商店层面配合。因此阶段 B 可以排在 M0 基线冻结之后、M1 写业务代码之前，趁 `data/` 布局尚未被 Dart 侧依赖时一次做完。搬家前**必须先迁 `.gitignore` 并复测密钥材料忽略规则**——评审实测目标路径下 `NativeAudioKey.swift`、`secure-audio/`、`native_audio_key_material.cpp` 全部 `git check-ignore` 无命中。可执行清单（拓扑、235 处路径、ignore 映射、验收矩阵）见 [`阶段B迁移清单.md`](阶段B迁移清单.md)。
 
 ## 9. 评审采纳记录（Claude Code，2026-12-04）
 
