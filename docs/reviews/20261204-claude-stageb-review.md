@@ -1,5 +1,7 @@
 # 独立评审：阶段 B 目录归拢方案（160c45a）
 
+最终结论：通过（R5）；下方 R1“不通过”为初审结论，R2–R5 记录逐项复核与闭环过程。
+
 - Reviewer：Claude Code（独立会话，非 Owner）
 - 日期：2026-12-04
 - 对象：`160c45a` 的 `docs/Flutter重写方案.md`、`docs/仓库结构评估.md` 改动
@@ -303,3 +305,53 @@ R1 的 **B1 blocker 已解除，没有发现新的拓扑 blocker**。workspaces�
 
 5. **将 `.venv` 与数据目录由建议改为决定。**
    可直接确定：`.venv` 留仓库根，`tts/`、`pinyin-record/` 迁至 `data/`；Web workspace 中的 `audio:aliyun` 用相对 `web/` cwd 的 `../.venv/bin/python`（或实施时验证后的等价明确入口），Python 根路径统一由 `paths.py` 推导。若 Owner 实际选择 `.venv` 进 `web/`，则删除另一方案并同步全部命令。外部备份边界也应随最终位置保持一致。
+
+## R4 复核
+
+- 对象：`fdfbd8d`、v0.2 清单及结构评估第三、五节；另核对了仍链接该清单的 `docs/README.md` 与 Flutter 方案。
+- 方式：仅静态阅读，**未运行 Bash、Git、grep、测试或构建，也未实际执行计数命令**。表格求和与行数为人工核算；命令的实际输出仍按 E1-Owner 记录。
+
+### 结论
+
+**有条件通过。**
+
+R3 五项在《阶段B迁移清单》自身中均已得到处理，没有新的拓扑 blocker。但“废弃数字只作为演进说明保留”尚未在主动文档范围内成立，且结构评估第三节仍保留 R2 已判定错误的 `src` 统一改写公式。因此本轮不能判定为全部闭合；下列内容仅是少量文档同步修正，不需要重新讨论 workspaces 或目录拓扑。
+
+### 逐项闭合
+
+| R3 项 | 状态 | 复核结果 |
+|---|---|---|
+| **1. 计数口径** | **清单内闭合；主动文档同步未闭合** | 第 44–58 行已使用同一组 `PP`／`RR` 正则和明确范围，不再混用旧前缀正则；181／208 只出现在“口径演进说明”中。第 62–114 行正好 53 个文件行，人工累加为 public **107**、resources **128**，与 235 处及公布分项一致。未执行 grep，故不把实际扫描结果冒充为本评审实测。但 `docs/README.md:8` 与 `docs/Flutter重写方案.md:234` 仍把 **181** 当作当前路径数量，不是演进说明。 |
+| **2. 验收 cwd** | **闭合** | 第六节验收第 7 项已改为仓库根 `npm run sync -w capacitor`，并禁止从根裸跑 `cap sync`；第 11 项已明确 `cd web && node tools/build.mjs /bishun/`，且说明 cwd 必须为 `web/`。 |
+| **3. docs 排除规则** | **闭合** | 第 5 节已识别当前 walker 按目录名命中即跳过，给出统一目录名排除和相对路径前缀两种可实现方案；推荐方案包含 `build`、`Pods`、`DerivedData`、`.gradle` 等，因此覆盖 capacitor 侧的 Android build/Gradle 与 iOS Pods/DerivedData，另含 `.symlinks`、`ephemeral`。 |
+| **4. refs 交叉引用** | **闭合** | `docs/仓库结构评估.md:93` 已改为第七节；同文件 `:171` 与 Flutter 方案 `:233` 也指向第七节，阶段 A/B 限定和逻辑 ID 表述一致。 |
+| **5. `.venv`／数据位置与备份** | **闭合** | 第 5 节标题已写“已定”：`.venv` 留仓库根，从 `web/` 用 `../.venv/bin/python`；`tts/`、`pinyin-record/` 迁入 `data/`，refs 迁入 `data/refs`。refs 备份路径与第七节一致，并新增一致的 pinyin-record 备份路径。 |
+
+### 仍存缺口
+
+1. **Major（活动文档中的 `src` 改写公式仍错误）：** `docs/仓库结构评估.md:72` 仍写“`src/` 6 处 `../../resources/...` … 变成 `../../../data/resources/...`”。这既不符合三处较深 import 的当前深度，也漏掉 `recorder/tasks.js:1` 的 docs JSON。应改为引用清单第 2.1 节，或明确列出：三个浅层 resources import → `../../../data/resources`；native/corrections 三个深层 resources import → `../../../../data/resources`；docs import → `../../../docs`。否则详细清单正确，而结构评估的“结论级事实”仍会误导实施。
+
+2. **Minor（废弃计数未完全退出当前说明）：** `docs/README.md:8` 和 `docs/Flutter重写方案.md:234` 的“181 处路径清单”应改为 **235 处／53 文件**，或直接改成“路径影响清单”而不重复易过期数字。历史评审、handoff 及清单中的演进说明可保留旧数。
+
+3. **Minor（结构评估第五节的 public 成本概括不准确）：** `docs/仓库结构评估.md:127` 仍写“31 个脚本”，并把不搬 `public/characters` 的理由接到“改 235 处路径”。按新表，含 public 匹配的文件为 **36 个**；235 是 public＋resources 的总保守上界，并非移动 `public/characters` 单独涉及的 characters 路径数。建议改为“多个 tools/test 文件读取 `public/`；完整 public/resources 盘点见清单”，避免把总量误当成该目录的迁移成本。
+
+## R5 复核
+
+- 对象：`0bfc839` 及结构评估第三、五节、`docs/README.md:8`、Flutter 方案 `:234`、迁移清单 2.1 节。
+- 方式：仅静态阅读；未运行 Bash、Git、grep、测试或构建。
+
+### 结论
+
+**通过。**
+
+R4 的 1 项 Major、2 项 Minor 均已闭合，未发现新的 blocker 或文档矛盾。
+
+| R4 项 | 状态 | 核对结果 |
+|---|---|---|
+| **Major：`src` 改法按深度分列** | **闭合** | `docs/仓库结构评估.md:72` 已明确：3 个浅层 resources import 改为 `../../../data/resources/...`；native 与 corrections 两个深层文件中的 3 处 import 改为 `../../../../data/resources/...`；`tasks.js:1` 的 docs JSON 改为 `../../../docs/...`。文件、数量和深度均与清单 2.1 一致。 |
+| **Minor：README／Flutter 的废弃计数** | **闭合** | `docs/README.md:8` 与 `docs/Flutter重写方案.md:234` 均已从 181 改为 235，不再把废弃数字作为当前清单规模。 |
+| **Minor：public 文件数与迁移成本** | **闭合** | `docs/仓库结构评估.md:127` 已改为 **36 个文件**读取 `public/...`，并明确 235 是 public＋resources 的整体上界，不是移动 `public/characters` 单独的迁移量。 |
+
+**可进入阶段 B 实施；E4 项须按清单第六节实测关闭。**
+
+本结论仅表示文档方案可作为实施依据，不代表依赖安装、Capacitor sync、Vite dev、ignore、构建、Python 测试或双端真机行为已经通过。实施后仍须保存实际命令与结果；未测项不得写成“阶段 B 验证通过”。
