@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../data/glyph.dart';
@@ -25,6 +27,10 @@ class _PackProbePageState extends State<PackProbePage> {
   Glyph? _glyph;
   int _readMicros = 0;
 
+  /// 选字请求代次。连续点几个字时，先发起的请求可能后返回；
+  /// 只有代次仍是自己时才允许写状态，否则会让界面回退到旧字。
+  int _selectToken = 0;
+
   @override
   void initState() {
     super.initState();
@@ -33,7 +39,8 @@ class _PackProbePageState extends State<PackProbePage> {
 
   @override
   void dispose() {
-    _reader?.close();
+    _selectToken++; // 让在途响应全部失效
+    unawaited(_reader?.close());
     super.dispose();
   }
 
@@ -58,10 +65,18 @@ class _PackProbePageState extends State<PackProbePage> {
   Future<void> _select(String character) async {
     final reader = _reader;
     if (reader == null) return;
+    final token = ++_selectToken;
     final watch = Stopwatch()..start();
-    final glyph = await loadSampleGlyph(reader, character);
+    final Glyph? glyph;
+    try {
+      glyph = await loadSampleGlyph(reader, character);
+    } on PackFormatException catch (error) {
+      if (!mounted || token != _selectToken) return;
+      setState(() => _error = error);
+      return;
+    }
     final micros = watch.elapsedMicroseconds;
-    if (!mounted) return;
+    if (!mounted || token != _selectToken) return; // 过期响应丢弃
     setState(() {
       _current = character;
       _glyph = glyph;

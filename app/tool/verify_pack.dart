@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:bishun/data/glyph.dart';
 import 'package:bishun/data/pack_reader.dart';
+import 'package:bishun/data/quantize.dart';
 
 /// 校验 `glyphs.pack` / `glyphs.idx` 与源 JSON 是否逐字段往返等价。
 ///
@@ -45,6 +46,23 @@ Future<void> main(List<String> argv) async {
   var maxDeviation = 0.0;
   var rounded = 0;
   final probe = <String, Object?>{};
+
+  // 单坐标判定：偏差与「量化相等」是两件独立的事，偏差必须先无条件算出来。
+  // 之前把偏差计算放在「量化相等才继续」之后，超差既进不了清单、也不会让程序失败（评审 H1）。
+  void checkCoord(double actual, double src, String where, String kind) {
+    coordCount++;
+    final deviation = (actual - src).abs();
+    if (deviation > maxDeviation) maxDeviation = deviation;
+    if (deviation > 1e-9) rounded++;
+    final violation = Quantize.describeViolation(actual, src);
+    if (violation != null) {
+      failures.add('$where：$violation');
+      if (!Quantize.withinTolerance(actual, src)) {
+        tolerances.add({'where': where, 'kind': kind, 'src': src, 'got': actual, 'deviation': deviation});
+      }
+    }
+    _recordProbe(probe, where, src, actual);
+  }
 
   // 分开计时：读源 JSON 是校验成本，不属于 pack 读取性能。
   var decodeMicros = 0;
@@ -118,22 +136,7 @@ Future<void> main(List<String> argv) async {
           continue;
         }
         for (var c = 0; c < expect.coords.length; c++) {
-          coordCount++;
-          final srcValue = expect.coords[c];
-          final quantized = (srcValue * 4).round() / 4;
-          if (actual.coords[c] != quantized) {
-            failures.add('$name: 第 $s 笔第 $o 个 op 坐标 $c：解码 ${actual.coords[c]} ≠ 量化预期 $quantized');
-            continue;
-          }
-          final deviation = (actual.coords[c] - srcValue).abs();
-          if (deviation > maxDeviation) maxDeviation = deviation;
-          if (deviation > 1e-9) {
-            rounded++;
-            if (deviation > 0.125) {
-              tolerances.add({'file': name, 'kind': 'stroke', 'src': srcValue, 'got': actual.coords[c]});
-            }
-          }
-          _recordProbe(probe, name, srcValue, actual.coords[c]);
+          checkCoord(actual.coords[c], expect.coords[c], '$name: 第 $s 笔第 $o 个 op 坐标 $c', 'stroke');
         }
       }
     }
@@ -147,23 +150,7 @@ Future<void> main(List<String> argv) async {
       }
       for (var p = 0; p < expectedPoints.length; p++) {
         for (var axis = 0; axis < 2; axis++) {
-          coordCount++;
-          final srcValue = expectedPoints[p][axis];
-          final quantized = (srcValue * 4).round() / 4;
-          final actual = actualPoints[p][axis];
-          if (actual != quantized) {
-            failures.add('$name: 第 $m 段第 $p 点 axis $axis：解码 $actual ≠ 量化预期 $quantized');
-            continue;
-          }
-          final deviation = (actual - srcValue).abs();
-          if (deviation > maxDeviation) maxDeviation = deviation;
-          if (deviation > 1e-9) {
-            rounded++;
-            if (deviation > 0.125) {
-              tolerances.add({'file': name, 'kind': 'median', 'src': srcValue, 'got': actual});
-            }
-          }
-          _recordProbe(probe, name, srcValue, actual);
+          checkCoord(actualPoints[p][axis], expectedPoints[p][axis], '$name: 第 $m 段第 $p 点 axis $axis', 'median');
         }
       }
     }
@@ -171,6 +158,22 @@ Future<void> main(List<String> argv) async {
   report['decodeMs'] = decodeMicros / 1000;
   report['sourceJsonMs'] = sourceMicros / 1000;
   report['decodeMsPerGlyph'] = expectedCount == 0 ? 0 : decodeMicros / 1000 / expectedCount;
+
+  // S2：二分正确性依赖索引严格递增且唯一，这里全量校验一遍（9,574 次，可忽略）。
+  var previous = -1;
+  var indexOrdered = true;
+  for (var i = 0; i < reader.glyphCount; i++) {
+    final codepoint = reader.codepointAtOrdinal(i);
+    if (codepoint <= previous) {
+      failures.add('索引第 $i 条 U+${codepoint.toRadixString(16)} 未严格递增（上一条 U+${previous.toRadixString(16)}）');
+      indexOrdered = false;
+      break;
+    }
+    previous = codepoint;
+  }
+  if (reader.glyphCount != expectedCount) {
+    failures.add('索引条目数 ${reader.glyphCount} ≠ 源文件数 $expectedCount');
+  }
 
   // 随机访问：分布均匀取 200 个码位，走「二分查序 + 定位读」，覆盖真实取字路径。
   final randomWatch = Stopwatch()..start();
@@ -192,7 +195,9 @@ Future<void> main(List<String> argv) async {
 
   await reader.close();
 
-  report['indexedGlyphs'] = expectedCount;
+  report['sourceGlyphs'] = expectedCount;
+  report['indexedGlyphs'] = reader.glyphCount;
+  report['indexStrictlyIncreasing'] = indexOrdered;
   report['decodedGlyphs'] = decodedCount;
   report['coordinates'] = coordCount;
   report['roundedCoordinates'] = rounded;
@@ -231,8 +236,9 @@ Future<void> main(List<String> argv) async {
 const _nonGlyph = {'manifest.json', 'checksums.json', 'ARPHICPL.TXT', 'SOURCE.txt'};
 
 /// 记录 斃(U+6583)、瀉(U+7009) 中需要取整的 4 个源值，供报告抽查。
-void _recordProbe(Map<String, Object?> probe, String file, double srcValue, double got) {
-  final key = file.substring(0, file.length - '.json'.length);
+void _recordProbe(Map<String, Object?> probe, String where, double srcValue, double got) {
+  final name = where.split(':').first; // 「斃.json」
+  final key = name.endsWith('.json') ? name.substring(0, name.length - '.json'.length) : name;
   if (key != '斃' && key != '瀉') return;
   final targets = <double>[367.22222222222223, 326.44444444444446, 509.8888888888889, 328.33333333333337];
   for (final target in targets) {

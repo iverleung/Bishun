@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:bishun/data/glyph.dart';
 import 'package:bishun/data/pack_reader.dart';
+import 'package:bishun/data/quantize.dart';
 
 /// `pack_reader.dart` 的负例自检：正例由 `tool/verify_pack.dart` 用全量 9,574 字覆盖，
 /// 这里专门触发异常分支——magic / 版本 / 长度不符、记录截断、deflate 损坏、
@@ -106,6 +107,87 @@ class _Harness {
 
     final truncatedStructure = _rewrite(good, (bytes) {}, truncate: 4);
     await _expectError('负例：记录结构被截断', truncatedStructure, (message) => message.contains('越界'));
+
+    // 索引码位必须严格递增，否则二分不成立。
+    final unordered = Uint8List.fromList(good.idx);
+    final unorderedData = unordered.buffer.asByteData();
+    final first = unorderedData.getUint32(10, Endian.little);
+    unorderedData.setUint32(10, unorderedData.getUint32(22, Endian.little), Endian.little);
+    unorderedData.setUint32(22, first, Endian.little);
+    await _expectOk('负例样本：索引无序仍可打开（顺序校验在 verify_pack 内）', _Record(idx: unordered, pack: good.pack, codepoints: const [_sampleCodepoint]), (reader) async {
+      // 打开层不校验顺序是既定设计（见评审 S2 的处置），这里只确认打乱后仍能读，不崩。
+      final glyph = await reader.glyphAtOrdinal(0);
+      if (glyph.strokeCount != 2) throw '打乱索引后首条读取异常';
+    });
+
+    // 量化 tie 规则必须与 Node 端 Math.floor(4v + 0.5) 一致。
+    _check('量化：半格向 +∞（与 JS 一致，不是 Dart round）', () {
+      if (Quantize.encode(-0.125) != 0) throw 'encode(-0.125) = ${Quantize.encode(-0.125)}，期望 0';
+      if (Quantize.encode(0.125) != 1) throw 'encode(0.125) = ${Quantize.encode(0.125)}，期望 1';
+      if (Quantize.encode(-0.375) != -1) throw 'encode(-0.375) = ${Quantize.encode(-0.375)}，期望 -1';
+      if (Quantize.encode(0.375) != 2) throw 'encode(0.375) = ${Quantize.encode(0.375)}，期望 2';
+      if (Quantize.decode(Quantize.encode(367.22222222222223)) != 367.25) throw '斃 值还原不符';
+    });
+
+    _check('容差：0.125 通过、0.1251 失败（门禁会变红）', () {
+      if (!Quantize.withinTolerance(1.125, 1.0)) throw '偏差恰好 0.125 应通过';
+      if (!Quantize.withinTolerance(0.875, 1.0)) throw '负向偏差 0.125 应通过';
+      if (Quantize.withinTolerance(1.1251, 1.0)) throw '偏差 0.1251 应判超差';
+      if (Quantize.withinTolerance(0.25, 0.0)) throw '偏差 0.25 应判超差';
+    });
+
+    // 故障注入：verify_pack 用的就是这个判定函数，它必须对超差返回原因。
+    _check('门禁：describeViolation 对超差/不等都必须报错', () {
+      if (Quantize.describeViolation(367.25, 367.22222222222223) != null) throw '合法取整被误判';
+      final overTolerance = Quantize.describeViolation(1.3, 1.0);
+      if (overTolerance == null) throw '偏差 0.3 未被判超差';
+      if (!overTolerance.contains('超过容差')) throw '超差原因文案不符：$overTolerance';
+      // 偏差 0.125 仍在容差内，但 0.875 不是 1.0 的量化预期，必须单独判错。
+      final mismatched = Quantize.describeViolation(0.875, 1.0);
+      if (mismatched == null) throw '容差内但量化预期不等未被判错';
+      if (!mismatched.contains('量化预期')) throw '不匹配原因文案不符：$mismatched';
+    });
+
+    await _concurrentReads();
+  }
+
+  /// 并发读：共享句柄若未串行化，「定位 + 读取」会交错，读到别的字的记录。
+  Future<void> _concurrentReads() async {
+    const count = 40;
+    final record = _buildDistinct(count);
+    final dir = _write(record, 'concurrent');
+    PackReader? reader;
+    try {
+      reader = await PackReader.open(idxPath: '${dir.path}/glyphs.idx', packPath: '${dir.path}/glyphs.pack');
+      final futures = <Future<void>>[];
+      for (var round = 0; round < 5; round++) {
+        for (var ordinal = 0; ordinal < count; ordinal++) {
+          futures.add(reader.glyphAtOrdinal(ordinal).then((glyph) {
+            final expectedX = ordinal * 10.0;
+            final actual = glyph.strokes[0][0].coords[0];
+            if (actual != expectedX) {
+              throw '并发串位：ordinal $ordinal 读到 x=$actual，期望 $expectedX';
+            }
+            if (glyph.codepoint != 0x4E00 + ordinal) throw '并发串位：codepoint ${glyph.codepoint}';
+          }));
+        }
+      }
+      await Future.wait(futures);
+      _pass();
+    } catch (error) {
+      _fail('并发读 5×$count：$error');
+    } finally {
+      await reader?.close();
+    }
+  }
+
+  void _check(String name, void Function() body) {
+    try {
+      body();
+      _pass();
+    } catch (error) {
+      _fail('$name：$error');
+    }
   }
 
   /// 打开 → 执行断言 → 必须无异常。
@@ -207,6 +289,46 @@ _Record _buildGood() {
     );
     final compressed = ZLibEncoder(raw: true, level: 9).convert(plain);
     entries.add((codepoints[i], pack.length, compressed.length));
+    pack.add(compressed);
+  }
+
+  final idx = Uint8List(10 + entries.length * 12);
+  final data = idx.buffer.asByteData();
+  idx.setRange(0, 4, ascii.encode('BIX2'));
+  data.setUint16(4, 1, Endian.little);
+  data.setUint32(6, entries.length, Endian.little);
+  for (var i = 0; i < entries.length; i++) {
+    final base = 10 + i * 12;
+    data.setUint32(base, entries[i].$1, Endian.little);
+    data.setUint32(base + 4, entries[i].$2, Endian.little);
+    data.setUint32(base + 8, entries[i].$3, Endian.little);
+  }
+  return _Record(idx: idx, pack: pack.toBytes(), codepoints: codepoints);
+}
+
+/// 40 条内容互不相同的记录：第 i 条首笔 M 的 x = 10i，码位 0x4E00 + i。
+_Record _buildDistinct(int count) {
+  final pack = BytesBuilder();
+  final entries = <(int, int, int)>[];
+  final codepoints = <int>[];
+  for (var i = 0; i < count; i++) {
+    final plain = _encodeGlyph(
+      strokes: [
+        [(GlyphOpcode.m, [i * 10.0, i * 10.0])],
+        [(GlyphOpcode.z, const [])],
+      ],
+      medians: [
+        [
+          [i * 10.0, i * 10.0],
+        ],
+        const <List<double>>[],
+      ],
+    );
+    // medians 段数必须与笔画数一致（2 笔 → 2 段），第二段空点列。
+    final compressed = ZLibEncoder(raw: true, level: 9).convert(plain);
+    final codepoint = 0x4E00 + i;
+    codepoints.add(codepoint);
+    entries.add((codepoint, pack.length, compressed.length));
     pack.add(compressed);
   }
 

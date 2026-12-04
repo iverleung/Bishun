@@ -66,9 +66,20 @@ const quantStats = {
   medianNonInteger: 0,
 };
 
+/**
+ * 定点化取整，tie 规则显式定为「半数向 +∞」（等价 Math.round，即 floor(x + 0.5)）。
+ *
+ * 必须与 Dart 端一致：Dart 的 `round()` 是「半数远离零」，对 -0.5 给 -1，
+ * 而这里给 0。两端若各用各的语义，源值出现 ±0.125 这类半格时编码与预期会差一格。
+ * 详见 docs/tasks/T-0027 的 S1 记录。
+ */
+function encodeFixed(value) {
+  return Math.floor(value * 4 + 0.5);
+}
+
 /** 把源坐标量化成 int16；超限或越界立即抛错，不静默截断。 */
 function quantize(value, kind) {
-  const enc = Math.round(value * 4);
+  const enc = encodeFixed(value);
   if (Math.abs(value) > MAX_SOURCE) {
     throw new Error(`${kind} 坐标 ${value} 超出 |v| ≤ ${MAX_SOURCE} 断言`);
   }
@@ -339,6 +350,7 @@ function main() {
       count: entries.length,
       pack: { bytes: report.packBytes, sha256: report.packSha256 },
       idx: { bytes: report.idxBytes, sha256: report.idxSha256 },
+      licenses: ['ARPHICPL.TXT', 'SOURCE.txt'],
       quantization: {
         coordinates: report.quantization.values,
         maxDeviation: report.quantization.maxDeviation,
@@ -349,13 +361,14 @@ function main() {
 
     const copied = [];
     for (const license of LICENSE_FILES) {
-      const from = path.join(GLYPHS_DIR, license);
-      if (!fs.existsSync(from)) {
-        if (path.resolve(GLYPHS_DIR) === path.resolve(path.dirname(from)) && fs.existsSync(path.join(REFS_DIR, license))) continue;
-        throw new Error(`许可文件缺失：${from}`);
+      const primary = path.join(GLYPHS_DIR, license);
+      const fallback = path.join(REFS_DIR, license);
+      const source = fs.existsSync(primary) ? primary : fs.existsSync(fallback) ? fallback : null;
+      if (!source) {
+        throw new Error(`许可文件缺失：${primary} 与 ${fallback} 都不存在`);
       }
-      fs.copyFileSync(from, path.join(OUT_DIR, license));
-      copied.push(license);
+      fs.copyFileSync(source, path.join(OUT_DIR, license));
+      copied.push({ file: license, from: path.relative(REPO, source) });
     }
     report.licenses = copied;
   }
@@ -368,12 +381,18 @@ function main() {
   console.log(
     args.quantizeOnly
       ? `✓ 量化报告：${report.glyphs} 字 / ${report.quantization.values} 个坐标`
-      : `✓ ${report.encoded} 字 → pack ${(report.packBytes / 1048576).toFixed(2)} MB、idx ${(report.idxBytes / 1024).toFixed(1)} KB`,
+      : `✓ ${report.encoded} 字 → pack ${(report.packBytes / 1048576).toFixed(2)} MiB、idx ${(report.idxBytes / 1024).toFixed(1)} KiB`,
   );
   if (!args.quantizeOnly) {
-    const limit = 10.6 * 1024 * 1024;
-    if (report.packBytes > limit) throw new Error(`pack ${report.packBytes} 字节超过 10.6 MB 上限`);
-    if (report.idxBytes > 120 * 1024) throw new Error(`idx ${report.idxBytes} 字节超过 120 KB 上限`);
+    // 验收口径按 MiB/KiB 记（方案第 5 节写的是「10.6 MB / 120 KB」，此处与任务卡一并写明）。
+    const PACK_LIMIT_MIB = 10.6;
+    const IDX_LIMIT_KIB = 120;
+    if (report.packBytes > PACK_LIMIT_MIB * 1048576) {
+      throw new Error(`pack ${report.packBytes} 字节超过 ${PACK_LIMIT_MIB} MiB 上限`);
+    }
+    if (report.idxBytes > IDX_LIMIT_KIB * 1024) {
+      throw new Error(`idx ${report.idxBytes} 字节超过 ${IDX_LIMIT_KIB} KiB 上限`);
+    }
   }
   console.error(`  坐标：${report.quantization.values} 个，精确 ${(report.quantization.exactRatio * 100).toFixed(4)}%，最大偏差 ${report.quantization.maxDeviation}`);
   if (args.report) console.error(`  报告：${path.resolve(args.report)}`);

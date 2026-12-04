@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -26,6 +27,13 @@ class PackReader {
   final RandomAccessFile _pack;
   final ByteData _idx;
   final int _count;
+
+  /// 串行化「定位 + 读取」的链尾。
+  ///
+  /// `setPosition` 与 `read` 是两个异步步骤，跨 await 期间另一个调用可能改掉文件位置
+  /// （方案 2.4 已指出该非原子性）。共享句柄下必须串行：并发读会短读、deflate 失败，
+  /// 甚至在字节恰好可解压时读到别的字。
+  Future<void> _tail = Future<void>.value();
 
   int get glyphCount => _count;
 
@@ -88,8 +96,8 @@ class PackReader {
     return glyphAtOrdinal(ordinal);
   }
 
-  /// 按索引序号取字（顺序遍历用）。
-  Future<Glyph> glyphAtOrdinal(int ordinal) async {
+  /// 按索引序号取字（顺序遍历用）。并发调用安全：内部排队执行。
+  Future<Glyph> glyphAtOrdinal(int ordinal) {
     if (ordinal < 0 || ordinal >= _count) {
       throw RangeError.range(ordinal, 0, _count - 1, 'ordinal');
     }
@@ -97,20 +105,33 @@ class PackReader {
     final codepoint = _idx.getUint32(base, Endian.little);
     final offset = _idx.getUint32(base + 4, Endian.little);
     final length = _idx.getUint32(base + 8, Endian.little);
+    return _serialized(() async {
+      await _pack.setPosition(offset);
+      final raw = await _pack.read(length);
+      if (raw.length != length) {
+        throw PackFormatException('U+${codepoint.toRadixString(16)} 记录读到 ${raw.length} 字节，索引声明 $length');
+      }
+      final Uint8List plain;
+      try {
+        plain = Uint8List.fromList(ZLibDecoder(raw: true).convert(raw));
+      } on FormatException catch (error) {
+        throw PackFormatException('U+${codepoint.toRadixString(16)} deflate 解压失败：$error');
+      }
+      return _decodeGlyph(codepoint, ByteData.sublistView(plain));
+    });
+  }
 
-    // 定位与读取非原子：共享句柄的并发读必须由调用方串行化（方案 2.4）。
-    await _pack.setPosition(offset);
-    final raw = await _pack.read(length);
-    if (raw.length != length) {
-      throw PackFormatException('U+${codepoint.toRadixString(16)} 记录读到 ${raw.length} 字节，索引声明 $length');
-    }
-    final Uint8List plain;
-    try {
-      plain = Uint8List.fromList(ZLibDecoder(raw: true).convert(raw));
-    } on FormatException catch (error) {
-      throw PackFormatException('U+${codepoint.toRadixString(16)} deflate 解压失败：$error');
-    }
-    return _decodeGlyph(codepoint, ByteData.sublistView(plain));
+  /// 把一次「定位 + 读取」排到链尾，保证同一时刻只有一个调用在动文件位置。
+  Future<T> _serialized<T>(Future<T> Function() action) {
+    final completer = Completer<T>();
+    _tail = _tail.then((_) async {
+      try {
+        completer.complete(await action());
+      } catch (error, stack) {
+        completer.completeError(error, stack);
+      }
+    });
+    return completer.future;
   }
 
   static Glyph _decodeGlyph(int codepoint, ByteData data) {
@@ -173,7 +194,11 @@ class PackReader {
     return Glyph(codepoint: codepoint, strokes: strokes, medians: medians);
   }
 
-  Future<void> close() => _pack.close();
+  /// 关闭句柄。已在排队的读取会先跑完（或失败），不会与关闭竞争。
+  Future<void> close() async {
+    await _tail;
+    await _pack.close();
+  }
 }
 
 class PackFormatException implements Exception {
