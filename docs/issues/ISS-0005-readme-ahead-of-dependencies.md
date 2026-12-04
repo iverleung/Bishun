@@ -1,7 +1,7 @@
 ---
 id: ISS-0005
 title: README 的 App 可选功能段落在 efdff51 中先于其依赖提交
-status: open
+status: fixed
 severity: minor
 affected:
   - README.md
@@ -9,7 +9,7 @@ affected:
   - docs/adr/ADR-0003-optional-app-reading-audio.md
   - docs/adr/ADR-0004-optional-app-saved-library.md
 introduced_in: efdff51
-resolved_in: ""
+resolved_in: 920e289
 regression_test: ""
 ---
 
@@ -38,6 +38,17 @@ T-0024 提交 `README.md` 时整文件暂存，把先前任务留在工作区、
 **保留现状，不回收**（2026-12-04 用户确认）。理由：删除需替 T-0022/T-0023 提前撤回成果说明，后续还要原样补回，制造无意义历史噪音；实际成本仅是该快照 README 超前。
 
 待 T-0022/T-0023 正式提交（含 `package.json` 脚本、ADR、实现与测试）后，本 issue 自动消解；提交时须核对 README 命令与 `package.json` 一致、ADR 链接可达，再关闭本 issue。
+
+## 关闭核销（2026-12-05）
+
+依赖已随 `920e289`（feat(app): make reading playback and saved library optional at build time）入库，逐项核对：
+
+- `package.json`（根与 `web/` 两层）的 `app:build:readings`、`app:audio:check:readings`、`app:build:saved`、`app:build:full` 四条命令齐备，与 README 第 101–104 行一致。
+- `docs/adr/ADR-0003-optional-app-reading-audio.md`、`docs/adr/ADR-0004-optional-app-saved-library.md` 均存在、链接可解析。
+- 实现已入库：`web/src/data/reading-audio.js`、`web/src/web/saved-library.js`；`web/vite.config.js` 第 33–34 行读取 `VITE_APP_READING_AUDIO` / `VITE_APP_SAVED_LIBRARY`。
+- `npm run docs:check` 通过（179 份 Markdown 的本地相对链接均可解析）。
+
+仅剩「单独检出 `efdff51` / `3a0ef0b` 时该快照自相矛盾」这一历史事实，按原决定不改写历史。
 
 ## 备注
 
