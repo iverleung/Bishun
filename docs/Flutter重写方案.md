@@ -101,7 +101,7 @@ app/                                   # 新 Flutter 工程（阶段 A 已划归
 ├── widget/                          # 每日一字：WidgetKit(Swift) + AppWidget(Kotlin) 原生实现
 ├── assets/pack/                     # 构建产物，忽略
 └── tool/verify_pack.dart
-tools/app-pack/                      # Node 打包脚本（唯一数据出口）
+web/tools/app-pack/                  # Node 打包脚本（唯一数据出口；阶段 B 前在 tools/）
 docs/spec/app-behavior.md            # 行为规范单源
 ```
 
@@ -162,7 +162,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 - 验收：① dist / iOS / Android 三处的 HTML、manifest、资源哈希一致性检查脚本可跑并输出差异清单；② `git check-ignore` 对 `app/.dart_tool`、`app/build`、`app/assets/pack`、`app/ios/Pods` 全部命中；③ 基线提交哈希与产物哈希记录在任务卡。
 
 ### M1（1 周）二进制 pack 管线
-- 产出：`tools/app-pack/build-pack.mjs` 生成 `glyphs.pack/.idx`；`app/` 骨架可读字；`app/tool/verify_pack.dart`。
+- 产出：`web/tools/app-pack/build-pack.mjs`（阶段 B 前为 `tools/app-pack/`）生成 `glyphs.pack/.idx`；`app/` 骨架可读字；`app/tool/verify_pack.dart`。
 - 验收（机器可判）：① 9,574 条全部入包，4 个非字形文件按 schema 跳过并**把许可文件 `ARPHICPL.TXT`/`SOURCE.txt` 随包保留**；② pack ≤ 10.6 MB、idx ≤ 120 KB；③ **全量 9,574 条逐字段往返等价**：解码值必须与“量化后的预期记录”逐字段完全相等（opcode、点数、每个坐标），不做抽样；原始 JSON 与解码值的比较另设容差 `|Δ| ≤ 0.125 源单位`，并输出偏差清单。④ 量化报告须含全库统计（值数、偏差为 0 的比例、最大偏差、被取整清单），`斃`/`瀉` 的 4 个值必须出现；**解码后的坐标值**若不等于 `round(4v)/4` 即失败（该断言针对量化预期，不要求原始 JSON 值本身等于量化值）。⑤ 性能在真机测（目标机 iPhone 12 级 + 中端 Android），报告冷读/热读/解压/对象构造四段耗时。
 
 ### M2（1.5–2 周）渲染核心
@@ -191,7 +191,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 4. **4.2 举证需要重新评估，不能沿用旧结论**：旧举证靠 Pencil 练习与 A4 打印，而本次两者都不做，**旧录屏与截图清单不可复用**。现有论据是小组件 + iPad 分栏 + 全量离线 + 原生加密音频——是否足够，要按新功能集单独过一遍并重录。
 5. **按 D3 只保留功能、不涉及数据迁移**：历史、偏好、上次教材位置、生字本四项功能在 Flutter 内重实现（要求见 7.1）。旧 Capacitor 壳**从未上架**（E1：仓库 0 个 tag、无发布记录），不存在外部用户的历史数据，因此既不需要导出桥，也没有升级体验问题；**不要**为此写迁移代码。
 6. **双轨漂移**：靠第 1 节三条原则压住；App 只做 Web 子集。
-7. **旧 Capacitor 工程**：原地保留到过审；“过审”只是最早可评估的时间点，移入 `mobile-legacy/` 需同时满足“旧壳度过迁移与回滚窗口”和“Web 是否继续维护已有结论”（见第 8 节）。
+7. **旧 Capacitor 工程**：随阶段 B 迁入顶层 `capacitor/`（不再叫 `mobile-legacy/`），作为对照与回滚手段保留到 Flutter 过审并稳定运行；是否最终删除属后续决策。旧壳从未上架（无外部用户），因此**不存在“迁移窗口”约束**，回滚只需退回一次 git 提交。
 
 ---
 
@@ -231,7 +231,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 
 1. **停跟踪三个生成目录：不做。** 评审给出硬证据——`prebuild` 的检查脚本直接读 `public/audio`、`public/textbooks`、`public/character-capabilities`，`git rm --cached` 会让干净克隆构建失败；且 v2 录音、教材 PDF 均无 Git 副本，不可当作可重建缓存；仓库也不会因此变轻（`.git/objects` 仍约 40 MB）。要真正源/产物分离，前置是先有“干净环境可生成或有不可变备份”的方案。
 2. `refs/`：**不搬目录**，给 `tools/proofread-textbooks.py` 与 `tools/prepare-textbook-pilot.py` 加 `--refs-dir` 指向外部备份，`sourceHashes` 的逻辑 ID 保持 `refs/...`，避免 corrections 哈希链连锁要求重生成 12 册。
-3. 阶段 B（`web/` 收拢）时机：不再受“用户数据/发版顺序”约束——旧壳从未上架，回滚只需退回一次 git 提交，不需要商店层面配合。因此阶段 B 可以排在 M0 基线冻结之后、M1 写业务代码之前，趁 `data/` 布局尚未被 Dart 侧依赖时一次做完。搬家前**必须先迁 `.gitignore` 并复测密钥材料忽略规则**——评审实测目标路径下 `NativeAudioKey.swift`、`secure-audio/`、`native_audio_key_material.cpp` 全部 `git check-ignore` 无命中。
+3. 阶段 B（`web/` 收拢）时机：不再受“用户数据/发版顺序”约束——旧壳从未上架，回滚只需退回一次 git 提交，不需要商店层面配合。因此阶段 B 可以排在 M0 基线冻结之后、M1 写业务代码之前，趁 `data/` 布局尚未被 Dart 侧依赖时一次做完。搬家前**必须先迁 `.gitignore` 并复测密钥材料忽略规则**——评审实测目标路径下 `NativeAudioKey.swift`、`secure-audio/`、`native_audio_key_material.cpp` 全部 `git check-ignore` 无命中。可执行清单（拓扑、181 处路径、ignore 映射、验收矩阵）见 [`阶段B迁移清单.md`](阶段B迁移清单.md)。
 
 ## 9. 评审采纳记录（Claude Code，2026-12-04）
 
@@ -264,5 +264,5 @@ docs/spec/app-behavior.md            # 行为规范单源
 
 0. 可选：先做性能基线（启动/翻字/AssetManifest 构建耗时）——用于回答“重写必要性”。
 1. 建任务卡 `T-00xx-flutter-m0`（基线冻结 + ignore + 结构 A）。
-2. `tools/app-pack/build-pack.mjs` + `app/tool/verify_pack.dart`，出 M1 实测报告。
+2. `web/tools/app-pack/build-pack.mjs` + `app/tool/verify_pack.dart`，出 M1 实测报告。
 3. 进入 M2 前先出 3 字渲染原型给你定方向。
