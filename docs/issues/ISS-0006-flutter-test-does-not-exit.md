@@ -50,3 +50,7 @@ regression_test: ""
 
 - 环境：`flutter doctor` 另报「iOS 27.2 Simulator not installed」，影响真机/模拟器运行验证，与本 issue 无关，另行跟踪。
 - 证据：`tmp/app-test.log`、`tmp/flutter-test-verbose.log`、`tmp/fs-sample.txt`（采样失败，未取得栈）。
+- 复测（2026-12-05，E1）：`app/test/` 新建最小用例（`expect(1 + 1, 2)`）后，
+  `flutter test > tmp/flutter-test2.log` 在 70 s 后仍无 `EXIT=` 行，日志尾为
+  `00:00 +1: All tests passed!`；残留 `flutter_tools.snapshot test` 进程（PID 42854）
+  需 `kill -9`。与上述结论一致，维持 open。
