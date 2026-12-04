@@ -43,9 +43,11 @@
 
 ## 下一步建议
 
-1. 等用户批准 `docs/product/flutter-app.md`（改 `status: approved`），
-   否则 M2 功能实现会同时受两套前提牵引。
+1. ~~等用户批准 `docs/product/flutter-app.md`~~ —— **已完成**（`259e5ed`）：用户 2026-12-05
+   批准，`capacitor-app.md` 同步转为 `superseded`。项目内现只有一份 approved 的 App 首版
+   范围文档，M2 可直接以 `flutter-app.md` 第 2–4 节为依据开工。
 2. 决定 `speed` 是否沿用旧版夹取到 `[2,4]`——D3 验收③ 要求这个行为有明确结论。
+   `flutter-app.md` 第 5 节已规定：未决定前按旧版行为实现并在测试中固化，不得引入第三种语义。
 3. M2 起补 `app/test/` 真实测试前，先按 ISS-0006 的候选方案二选一：`--machine` + 主动终止，
    或把断言放 `dart run tool/*.dart`（当前 T-0027 走的就是后者）。
 4. `flutter analyze` 剩 2 条 `material.dart` 弃用 info，迁移目标 `material_ui` 不在 SDK 内，

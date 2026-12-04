@@ -225,7 +225,7 @@ docs/spec/app-behavior.md            # 行为规范单源
 | D2 | **申报儿童向** | Play 端进入 Families 政策：隐私政策 URL、目标受众问卷（13 岁以下）、内容分级、无广告、无数据收集、无外链诱导；Apple 端按 5.1.4 处理，若进 Kids 分类则**外链必须家长门控、不得含第三方分析**。小组件本身不受限，但点击后必须仍在 App 内、不跳出浏览器。 |
 | D3 | **功能保留、无数据迁移**（2026-12-04 二次修正） | 旧 Capacitor 壳从未上架，无外部用户数据，故只重实现历史/偏好/上次教材位置/生字本四项**功能**，不写任何迁移路径。原“导出桥 + 1.0.1 发版”方案整体作废。7.1 已改写为功能对齐要求。 |
 | D4 | **公开 Web 可部署** | 4.2 举证策略必须换：不能再靠“网页版不存在”。同时深链可复用网站域名（AASA / `assetlinks.json` 有地方托管，M5 反而简化）。代价是**审核员可以直接拿网页版做比对**，所以 App 必须让“只有在 App 里才成立”的能力成为主线，且 App 内不得出现“网页版/在浏览器打开”字样。 |
-| D5 | **approved 产品文档对齐** | 本方案与 `docs/product/` 里已 approved 的 App 文档仍有冲突（例如 `capacitor-app.md` 仍以 Capacitor 壳为前提）。重写开工前必须新增或更新一份 approved 文档，写清“Flutter 为发布载体、Capacitor 壳为迁移期旧版本”，否则实现会被旧需求反向拉扯。 |
+| D5 | **approved 产品文档对齐**（**已完成 2026-12-05**） | 本方案与 `docs/product/` 里已 approved 的 App 文档仍有冲突（例如 `capacitor-app.md` 仍以 Capacitor 壳为前提）。重写开工前必须新增或更新一份 approved 文档，写清“Flutter 为发布载体、Capacitor 壳为迁移期旧版本”，否则实现会被旧需求反向拉扯。→ 已落成 [`product/flutter-app.md`](product/flutter-app.md)（`status: approved`，2026-12-05），`capacitor-app.md` 转 `superseded`。 |
 
 ### 7.1 功能保留与数据边界（D3，2026-12-04 二次修正）
 
