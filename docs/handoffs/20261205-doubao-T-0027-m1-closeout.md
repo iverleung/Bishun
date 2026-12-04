@@ -5,8 +5,9 @@
 1. **真机性能取证（验收⑤）**：给 `PackReader.open` 加可选 `onTiming` 回调，按
    `setPosition` / `read` / `inflate` / `_decodeGlyph` 四段回传微秒；自检页改为
    「冷读 1 次 + 热读 4 次取逐段中位数」。MI8 release 实测首启 521 ms、复用 45 ms、
-   冷读合计 360 µs、热读 217 µs；**解压是最大单项，IO 不是瓶颈**，据此放弃流式分块读
-   与原生哈希两个候选优化。
+   冷读合计 360 µs、热读 217 µs。冷读最大项是**读文件 140 µs**（解压 110 µs 次之），
+   热读最大项同样是读文件 86 µs——结论只到「单字随机读无单项独占瓶颈，流式分块读暂缓」，
+   不外推到「IO 不是瓶颈」，也不由取字耗时推断原生哈希（属安装路径，范畴不同）。
 2. **构建可靠性**：`app/assets/pack/` 是生成物不入库，缺目录时两侧构建**打印错误仍 EXIT=0**
    并产出少 10.4 MB 的坏包（ISS-0007）。新增 `ensure-pack.mjs`（幂等，比对 bytes + sha256）、
    `app:pack` / `app:pack:check` 命令、Android `preBuild` 守卫、iOS `Verify Glyph Pack` phase。
@@ -29,9 +30,12 @@
 
 ## 当前状态
 
-- 最后提交 `a67d086`，已推送：`77b6f6e..a67d086`（本轮共 5 个提交：
-  `1cb2910` ISS-0004、`79b071b` ISS-0005、`77b6f6e` ISS-0006 复测、`e437124` T-0027 回写、
-  `31e663c` README 纠错、`a67d086` 产品文档草案）。
+- 基线 `151af15` 之后共 8 个提交，均已推送：
+  `1cb2910` ISS-0004、`79b071b` ISS-0005、`77b6f6e` ISS-0006 复测、`31e663c` README 纠错、
+  `e437124` T-0027 回写、`a67d086` 产品文档草案、`7bb4ebc` R3 评审、
+  以及本交接自身（撰写时最后一条为 `a67d086`，之后是评审与交接两个文档提交）。
+- R3 冷评审结论：**有条件通过**，四种"超过证据"的表述已按
+  `docs/reviews/20261205-claude-m1-closeout-review.md` 修正。
 - 工作区干净，无未提交文件。
 - 构建可正常完成：Android release 5 s（增量）、iOS release 22 s，产物 26.1 MB。
 - `npm run docs:check` 180 份 Markdown 链接全部可解析。
@@ -57,8 +61,12 @@
 
 ## 修改的文件清单
 
+**口径说明**：以下为 M1 收尾的**累计**清单（相对 `9aa2fce`），不是 `151af15..` 这 8 个提交的
+diff——`ensure-pack.mjs`、ISS-0007 与多数 Dart/Android 代码已在基线 `151af15` 中。
+
 新增：`web/tools/app-pack/ensure-pack.mjs`、`docs/issues/ISS-0007-*.md`、
-`docs/product/flutter-app.md`、`tmp/device-perf-evidence.md`（证据，未入库）
+`docs/product/flutter-app.md`、`docs/reviews/20261205-claude-m1-closeout-review.md`、
+`tmp/device-perf-evidence.md`（证据，未入库）
 
 修改：`app/lib/data/pack_reader.dart`、`app/lib/data/pack_store.dart`、
 `app/lib/ui/pack_probe_page.dart`、`app/android/app/build.gradle.kts`、

@@ -46,9 +46,11 @@ Android 构建依赖 Maven 访问，如果所在网络拉 `dl.google.com` 很慢
 `lower than Flutter's minimum supported version of 9.1.1`）。
 
 `app/android/gradle.properties` 里的 `android.newDsl=false` 与
-`android.builtInKotlin=false` 是 Flutter migrator 写入的，**保持原样即可，不是挂起原因**
-（实测保留这两行，`assembleDebug` 15 s 成功）。此前记录的「配置阶段静默挂住」未能复现到
-确切机制，见 `docs/issues/` 与 handoff；遇到挂住先停 daemon 重试，而不是改这两行。
+`android.builtInKotlin=false` 是 Flutter migrator 写入的，**保持原样**。它们是排查中最早的
+怀疑对象，但在 Gradle 9.5.0 + AGP 9.3.1 + KGP 2.4.20 下保留这两行 `assembleDebug` 15 s 成功，
+因此**不能认定这两行是挂起原因**（也不能排除它与旧版本组合、daemon 状态或缓存的交互——
+根因始终未定位）。遇到挂住可以先停 daemon 重试，属低风险排查建议，**未验证必然有效**；
+若仍挂，保留 `--console=plain` 日志并按未定位问题处理，不要改这两行。
 
 ## 性能验收口径
 
@@ -67,4 +69,6 @@ cd app
 dart run tool/self_check_reader.dart    # 15 条读端分支自检
 ```
 
-`app/test/` 目前为空，`flutter test` 会提示没有测试文件。
+`app/test/` 目录当前不存在（模板的计数器测试随入口替换删除）。在补真实 widget 测试前，
+注意 `flutter test` 在本机通过后不退出（`docs/issues/ISS-0006-flutter-test-does-not-exit.md`），
+不能直接当 CI 门禁；本工程的可执行验收一律走上面的 `dart run tool/*.dart`。
