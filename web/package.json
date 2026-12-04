@@ -16,7 +16,7 @@
     "capabilities:readings:check": "node tools/character-capabilities/check-readings.mjs",
     "capabilities:package:check": "node tools/character-capabilities/check-package.mjs",
     "capabilities:queue": "node tools/character-capabilities/build-trad-queue.mjs",
-    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/native-audio.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js test/character-capability.test.js test/character-overlays.test.js test/character-readings.test.js test/trad-queue.test.js test/character-fixtures.test.js test/character-package.test.js test/i18n.test.js",
+    "test": "node test/run.js && node --test test/names.test.js test/resources.test.js test/base-path.test.js test/native-audio.test.js test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js test/recorder.test.js test/character-capability.test.js test/character-overlays.test.js test/character-readings.test.js test/trad-queue.test.js test/character-fixtures.test.js test/character-package.test.js test/i18n.test.js test/app-sync-parity.test.js",
     "test:fixtures": "node --test test/character-fixtures.test.js",
     "test:preview": "node --test test/playback.test.js test/audio.test.js test/preview.test.js test/practice.test.js test/retire-offline.test.js test/reading.test.js test/textbooks.test.js test/stroke-coverage.test.js",
     "predev": "npm run resources:prepare && npm run textbooks:check && npm run audio:strokes:check",
@@ -35,7 +35,8 @@
     "audio:readings:coverage": "node tools/check-reading-coverage.mjs",
     "audio:strokes:coverage": "node tools/check-stroke-coverage.mjs",
     "audio:strokes:check": "node tools/prepare-stroke-corrections.mjs --check && node tools/check-stroke-coverage.mjs --strict",
-    "strokes:prepare": "node tools/prepare-stroke-corrections.mjs"
+    "strokes:prepare": "node tools/prepare-stroke-corrections.mjs",
+    "app:parity": "node tools/check-app-sync-parity.mjs"
   },
   "devDependencies": {
     "cnchar-trad": "3.2.6",

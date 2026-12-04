@@ -43,6 +43,7 @@
     "app:audio:check": "npm run app:audio:check -w web",
     "app:audio:check:readings": "VITE_APP_READING_AUDIO=1 npm run app:audio:check -w web",
     "app:sync": "npm run app:build -w web && npm run sync -w capacitor",
+    "app:parity": "npm run app:parity -w web",
     "app:ios": "npm run ios -w capacitor",
     "app:android": "npm run android -w capacitor",
     "docs:check": "node web/tools/check-doc-links.mjs --root . && git diff --check"
