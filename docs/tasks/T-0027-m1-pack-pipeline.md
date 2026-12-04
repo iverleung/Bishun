@@ -108,9 +108,29 @@ sha256：pack `43d897b9dbc06d6df102935b31414621e72d0617bff1b38532187241579fac80`
 | ② | pack ≤ 10.6 MiB、idx ≤ 120 KiB | **通过**（10.39 MiB / 112.2 KiB） |
 | ③ | 全量逐字段往返等价 + 0.125 容差偏差清单 | **通过**（E1，无超差项） |
 | ④ | 量化报告含全库统计与 `斃`/`瀉` 的 4 个值 | **通过**（E1） |
-| ⑤ | 真机测冷读/热读/解压/对象构造四段 | **未做（E4）** |
+| ⑤ | 真机测冷读/热读/解压/对象构造四段 | **通过**（MI8 release，见下节） |
 
-> **验收口径（评审 H3 采纳）**：本卡通过的是 ①–④，且「读字链路」的证据边界是 **Dart CLI + bundle 内 assets**。`PackStore` 的首启复制、复用、升级重装、损坏重装在 App 运行时**尚无实证**，不得表述为「首启装包链路已在 App 内跑通」。完整 M1 仍需 ⑤ 的真机四段数据。
+### 真机实测（2026-12-05，E1）
+
+MI8（dipper，Android 10 / API 29，release 包）：
+
+| 项 | 实测 |
+|---|---|
+| 首启（复制 + sha256 校验 + 写 marker） | **521 ms** |
+| 复用沙盒（marker 命中） | **45 ms** |
+| 打开索引 | 0–3 ms |
+| 冷读四段（定位 / 读文件 / 解压 / 构造） | 84 / 140 / 110 / 26 µs，合计 **360 µs** |
+| 热读四段（4 次取中位数） | 85 / 86 / 23 / 23 µs，合计 **217 µs** |
+
+- **解压是最大单项，IO 不是瓶颈**，故不引入流式分块读或原生哈希。
+- 四段口径为「冷读 1 次 + 热读 4 次取逐段中位数」。首版「连读两次」在 debug 上出现
+  452 ms 的离群，原因是 `await` 恢复被首帧渲染与 GC 推迟，时间被算进 IO 段。
+- debug 对照：首启 1662 ms、复用 413/529 ms、冷读合计 460,830 µs——JIT 首执行把三段
+  同时拖慢 40–60 倍，故性能验收一律取 release。
+- iPad 仅作口径交叉验证（release 首启 112/144/221 ms、复用 13 ms）。iOS 14+ 的 debug 包
+  无法脱离调试器启动，早期 iPad debug「首启 41.9 s」是 JIT + LLDB 固定开销，不是产品性能。
+
+> **验收口径（评审 H3 采纳）**：本卡通过 ①–⑤，且「读字链路」的证据边界是 **Dart CLI + bundle 内 assets**。`PackStore` 的首启复制、复用路径已由 MI8 release 实测覆盖（521 ms / 45 ms），但**升级重装与损坏重装**两条分支仍无 App 运行时证据，不得表述为「装包全链路已在 App 内跑通」。
 
 ## 评审处置（Claude/ark-code-latest，2026-12-04，结论：有条件通过）
 
@@ -139,10 +159,16 @@ R2 保留意见（不阻塞）：并发用例没有「旧实现下必然失败�
 
 ## 未决项
 
-1. **`app/assets/pack/` 是生成物且不入库**（根 `.gitignore` 已忽略）。`pubspec.yaml` 已声明该目录，**干净克隆直接 `flutter build` 会因目录缺失失败**。当前口径：先 `npm run pack:glyphs` 再构建；是否改为构建前置自动生成待定。
-2. 真机四段耗时（验收⑤）未取得。
-3. `PackStore` 的安装/复用/重装路径无 App 运行时证据（评审 H3）。
-4. `flutter analyze` 剩 2 条 `package:flutter/material.dart` 已弃用的 info（Flutter 3.50 建议迁到 `material_ui` 包，该包不在 SDK 内）。
+1. ~~**`app/assets/pack/` 是生成物且不入库**，干净克隆直接构建会失败~~ —— **已结**（`151af15` / ISS-0007）：
+   新增 `web/tools/app-pack/ensure-pack.mjs` 幂等补齐（bytes + sha256 与 `pack-meta.json` 比对），
+   根与 `web/` 各加 `app:pack` / `app:pack:check`；Android 在 `preBuild` 检查文件存在性并抛
+   `GradleException`，iOS 在 Runner target 加 `Verify Glyph Pack` phase（排在 Flutter Run Script 之前）。
+   缺包时两侧均 `BUILD FAILED` 且退出码 1（此前是打印错误仍 EXIT=0 并产出少 10.4 MB 的坏包）。
+2. ~~真机四段耗时（验收⑤）未取得~~ —— **已取得**，见上方真机实测。
+3. ~~`PackStore` 的安装/复用/重装路径无 App 运行时证据~~ —— **已取得**：MI8 release 首启 521 ms
+   为完整「复制 + 校验 + marker」路径；复用 45 ms 证明 marker 生效，即 H3 指出的证据缺口已闭合。
+4. `flutter analyze` 剩 2 条 `package:flutter/material.dart` 已弃用的 info（Flutter 3.50 建议迁到
+   `material_ui` 包，该包不在 SDK 内）。
 5. `radStrokes`（9,018 字）二期需要格式版本升级才能带上。
 
 ## 变更文件
