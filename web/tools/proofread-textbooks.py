@@ -98,7 +98,7 @@ def contexts(items, ss, name, typ, page, previous):
         elif text.startswith('语文园地') and span['size'] < 15:
             value = ('garden', text)
         elif span['size'] >= 15:
-            match = re.match('^\\s*(\\d{1,2})(?:\\s|(?=[\\u3400-\\u9fff]))', span['text'])
+            match = re.match('^\\s*(\\d{1,2})(?:\\s|$|(?=[\\u3400-\\u9fff]))', span['text'])
             if match:
                 value = ('number', int(match[1]))
         if value:
