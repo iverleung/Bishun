@@ -1,6 +1,7 @@
-# 阶段 B 迁移清单（可执行版 v0.2）
+# 阶段 B 迁移清单（可执行版 v0.3）
 
 > 配套文档：`docs/仓库结构评估.md` 第五节（目标树与时机）、`docs/Flutter重写方案.md` 第 8 节。
+> v0.3 变更：按 `920e289`（T-0022/T-0023 已落地）补四条编译期开关脚本的委托写法；路径基数复核仍为 107/128/53。基线见 `tmp/baseline-before-stageb.txt`（`920e289` 上 build/test 253·pass/resources:check 全绿）。
 > 本清单由 2026-12-04 独立评审（`docs/reviews/20261204-claude-stageb-review.md`）的 R1 blocker/major 与 R2 复核意见逐条改写而来。
 > 证据口径：E1 已实测 / E2 官方文档或依赖源码 / E3 推断 / E4 未验证。
 
@@ -223,7 +224,13 @@ export const CAPACITOR = path.join(ROOT, 'capacitor');        // 原生侧
 "app:ios":     "npm run ios -w capacitor"
 "app:android": "npm run android -w capacitor"
 "docs:check":  "node web/tools/check-doc-links.mjs --root ."
+"app:build:readings": "VITE_APP_READING_AUDIO=1 npm run app:build -w web"
+"app:build:saved":    "VITE_APP_SAVED_LIBRARY=1 npm run app:build -w web"
+"app:build:full":     "VITE_APP_READING_AUDIO=1 VITE_APP_SAVED_LIBRARY=1 npm run app:build -w web"
+"app:audio:check:readings": "VITE_APP_READING_AUDIO=1 npm run app:audio:check -w web"
 ```
+
+后四条来自 `920e289`（T-0022/T-0023）新增的编译期开关（`VITE_APP_READING_AUDIO`、`VITE_APP_SAVED_LIBRARY`）。委托时**环境变量必须与 `-w web` 写在同一条命令里**，不能改写成“先设变量再单独委托”，否则开关丢失，构建会静默退回默认值（App 关、Web 开），产物体积与音频门禁都对不上。
 
 `capacitor/package.json` 的 `sync`/`ios`/`android` 分别执行 `cap sync`、`cap open ios`、`cap open android`（cwd 天然是 `capacitor/`）。
 
