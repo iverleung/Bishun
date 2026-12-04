@@ -7,7 +7,7 @@ affected:
   - web/tools/proofread-textbooks.py
   - data/resources/textbooks/proofread-corrections.json
 introduced_in: ""
-resolved_in: ""
+resolved_in: 1cb2910
 regression_test: ""
 ---
 

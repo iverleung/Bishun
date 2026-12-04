@@ -9,7 +9,7 @@ affected:
   - app/ios/Runner.xcodeproj/project.pbxproj
   - web/tools/app-pack/ensure-pack.mjs
 introduced_in: ""
-resolved_in: ""
+resolved_in: 151af15
 regression_test: npm run app:pack:check
 ---
 
