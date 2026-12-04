@@ -1,16 +1,16 @@
 ---
-status: draft
-approved_by: ""
-approved_at: ""
+status: approved
+approved_by: user
+approved_at: 2026-12-05
 updated_at: 2026-12-05
-supersedes_on_approval: capacitor-app.md 中「以 Capacitor 壳为发布载体」的前提
+supersedes: capacitor-app.md
 ---
 
 # Flutter App 首版范围
 
-> **状态：草案，不构成实施依据。** `docs/product/capacitor-app.md` 仍为 `approved`，在其被人类
-> 批准后显式更新之前，本文不改变它的任何条款。本文的作用是把「改用什么载体」这一决定写清，
-> 供人类一次性批准。
+> **状态：已批准（2026-12-05），是首版实现的依据。** 同次决策已将
+> [`capacitor-app.md`](capacitor-app.md) 标记为 `superseded`：其载体相关条款作废，
+> 仍有效的产品约束已并入本文第 2 节。
 
 ## 1. 发布载体
 
@@ -25,7 +25,8 @@ supersedes_on_approval: capacitor-app.md 中「以 Capacitor 壳为发布载体�
 - 完全离线，无账号、云同步、资源热更新。
 - App 不含录音功能，不接入 `record/`，不申请麦克风权限。
 - 内置拼音／笔画音频采用**原生加密资源、原生内存解密、原生播放**；不使用 JavaScript
-  解密，也不做 Web Audio 明文回退。具体解密与播放器实现属 ADR，不在本文。
+  解密，也不做 Web Audio 明文回退。全量规模沿用 2026-11-23 的批准：1468 条读音与
+  31 条笔画音。具体解密与播放器实现属 ADR，不在本文。
 - **单字读音点播默认关闭**：默认构建只打包 31 条笔画音，不打包任何拼音读音音频，
   界面拼音仅作文字显示；需要时用显式编译期开关构建。
 - **生字本默认不激活**：默认不显示「我的生字本」「收藏」入口，不加载生字本模块；
@@ -36,9 +37,9 @@ supersedes_on_approval: capacitor-app.md 中「以 Capacitor 壳为发布载体�
   专业逆向——完全离线意味着设备最终具备解密能力。
 - **不导入旧数据**：不读取、不导入、不展示旧 WebView 的存储，也不承诺其继续存在或可用。
 
-## 3. 需要人类确认的产品决策
+## 3. 已确认的产品决策
 
-**批准本文即同时确认本节四项**（不只是确认"改用 Flutter"）。四项的后果列在本文，
+**2026-12-05 批准本文时同时确认本节四项**（不只是确认「改用 Flutter」）。四项的后果列在本文，
 不以 `docs/Flutter重写方案.md` 的未批准章节作为依据。
 
 | # | 决策 | 后果 |
@@ -55,10 +56,10 @@ supersedes_on_approval: capacitor-app.md 中「以 Capacitor 壳为发布载体�
   本文暂按「iPhone 为主、iPad 保证可用不保证专属布局」执行，除非人类另有要求。
 - Android 最低 SDK 24，target 36（当前工程设定）。
 
-## 5. 待人类决定
+## 5. 批准后仍待决定
 
-1. **是否批准本文**（同时确认 P1–P4）。批准时须同一次决策内处置
-   `capacitor-app.md`：加 `superseded_by` 指向本文并标注失效条款，或直接改写它。
-   只留自由文本的 `supersedes` 字段不构成项目规则认可的取代关系。
-2. **`speed` 是否沿用旧版夹到 `[2,4]` 的行为**。
-3. 旧 Capacitor 壳：现在是否继续维护（不新增功能），以及 Flutter 稳定后是否删除。
+本文已于 2026-12-05 批准，P1–P4 同时确认。以下两项尚未决定，不阻塞 M2 开工：
+
+1. **`speed` 是否沿用旧版夹到 `[2,4]` 的行为**。未决定前按旧版行为实现并在测试中固化，
+   不得引入第三种边界语义。
+2. 旧 Capacitor 壳：现在是否继续维护（不新增功能），以及 Flutter 稳定后是否删除。
