@@ -41,55 +41,77 @@ bishun/
 2. `cap sync` 重新生成的 `capacitor/android/capacitor.settings.gradle` 里 `projectDir` 相对路径（`../node_modules/...` 还是 `../../node_modules/...`），**以生成结果为准，不手写**；
 3. `capacitor/` 作为 cwd 时 `webDir: "../web/dist-app"` 能正确复制产物。
 
-## 二、路径影响清单（E1，181 处 / 60 个文件）
+## 二、路径影响清单（E1，235 处 / 53 个文件）
 
-范围限定为 `tools/` 与 `test/` 中指向 `public/`、`resources/` 的**字符串字面量**（含模板字符串与 `'public' +` 拼接），共 **181 处 / 60 个文件**（`public` 86 处/31 文件，`resources` 95 处/43 文件）。原文档“9 个脚本 16 处”只统计单一 `readFile` 形态，已废。
+**统计口径（唯一口径，可复现）**：`tools/` 与 `test/` 中，**引号（单/双/反引号）内出现 `public/` 或 `resources/` 路径段**的字符串字面量，含 `../` 前缀与非斜杠裸目录名。含注释内的字符串，属保守上界。
 
-**复现口径**（结果必须可独立复核，实施时把命令与输出存到 `tmp/stageb-paths.txt`）：
-
+```bash
+PP="['\"\`][^'\"]*public['\"/]"
+RR="['\"\`][^'\"]*resources['\"/]"
+grep -roE "$PP" tools test | wc -l    # 107
+grep -roE "$RR" tools test | wc -l    # 128
+{ grep -rlE "$PP" tools test; grep -rlE "$RR" tools test; } | sort -u | wc -l   # 53
 ```
-grep -ro "'public[^']*'\|'public' +" tools test | wc -l   # 86
-grep -ro "'resources[^']*'\|'resources' +" tools test | wc -l  # 95
-grep -rl "public/\|resources/" tools test | wc -l        # 60（两类并集，去重后）
-```
 
-| 文件 | public | resources | 备注 |
-|---|---|---|---|
-| `test/character-overlays.test.js` | 17 | 14 | 最大单点 |
-| `test/stroke-coverage.test.js` | 3 | 7 | |
-| `test/names.test.js` | 2 | 3 | |
-| `test/app-audio-package.test.js` | 0 | 3 | |
-| `test/test_textbook_proofread.py` | 0 | 6 | |
-| `test/character-package.test.js` | 1 | 0 | |
-| `test/browser-stroke-speech.mjs` | 1 | 0 | |
-| `test/browser-system-strokes.mjs` | 0 | 1 | |
-| `test/base-path.test.js` | 0 | 1 | 另有 `../resources` 静态 import |
-| `test/textbooks.test.js` `native-audio.test.js` `reading.test.js` | — | — | 静态 import，见下 |
-| `tools/character-capabilities/generate-trad-*-overlays.mjs`（7 个） | 各 3 | 各 2 | 同构文件，可批量改 |
-| `tools/character-capabilities/lib.mjs` | 2 | 2 | 被其余脚本共用，优先改 |
-| `tools/character-capabilities/check-overlays.mjs` | 2 | 0 | |
-| `tools/character-capabilities/check-package.mjs` | 1 | 0 | 写产物 |
-| `tools/character-capabilities/review-trad-batch7-matches.mjs` | 2 | 0 | |
-| `tools/check-reading-audio.mjs` | 3 | 2 | 含 `'public' + item.url` |
-| `tools/check-stroke-coverage.mjs` | 1 | 2 | 含模板字符串 |
-| `tools/check-textbooks.mjs` | 1 | 1 | 含 `'public'` 拼接 |
-| `tools/check-reading-coverage.mjs` | 0 | 3 | |
-| `tools/check-user-audio.mjs` | 0 | 3 | 另有 `docs/`、`public/audio` |
-| `tools/check-audio.mjs` | 0 | 1 | |
-| `tools/prepare-stroke-corrections.mjs` | 0 | 3 | 写 corrections |
-| `tools/prepare-textbook-pilot.py` | 1 | 3 | |
-| `tools/prepare-reading-audio.py` | 1 | 2 | |
-| `tools/prepare-audio-review.py` | 1 | 0 | |
-| `tools/prepare-character-data.mjs` | 1 | 0 | 写 `public/characters` |
-| `tools/generate-stroke-audio.py` | 1 | 1 | |
-| `tools/import-user-audio.mjs` | 1 | 3 | |
-| `tools/update-user-reading-audio-20261201.mjs` | 1 | 3 | 一次性脚本，见下 |
-| `tools/app-audio/catalog.mjs` | 0 | 2 | |
-| `tools/app-audio/check-package.mjs` | 0 | 2 | root 与原生路径见下 |
-| `tools/audit-character-data.py` | 0 | 1 | |
-| `tools/proofread-textbooks.py` | 0 | 1 | 已有 `--refs-dir` |
-| `tools/render-grade1-stroke-review.py` | 0 | 1 | 一次性脚本，见下 |
-| `tools/render-textbook-stroke-review.py` | 0 | 1 | 一次性脚本，见下 |
+结果：`public` **107 处**、`resources` **128 处**，合计 **235 处 / 53 个文件**。实施时把命令与原始输出存到 `tmp/stageb-paths.txt`。
+
+> 口径演进说明：v0.1 的“181 处/60 文件”是三种正则混算＋估算文件数，不可复现；v0.2 的“208 处/53 文件”改用精确前缀正则，但其中的 `../` 字面量会被 `check-doc-links` 的 Markdown 链接正则（方括号紧跟圆括号）误判为链接。现口径改用“引号内包含路径段”的保守上界，数字以本节命令为准。
+
+| 文件 | public | resources |
+|---|---|---|
+| `test/app-audio-package.test.js` | 10 | 3 |
+| `test/base-path.test.js` | 0 | 1 |
+| `test/browser-print.mjs` | 0 | 1 |
+| `test/browser-reading.mjs` | 0 | 1 |
+| `test/browser-stroke-speech.mjs` | 1 | 0 |
+| `test/browser-system-strokes.mjs` | 0 | 1 |
+| `test/browser-textbook-all-volumes.mjs` | 0 | 1 |
+| `test/browser-textbook-volumes.mjs` | 0 | 1 |
+| `test/browser-textbook-words.mjs` | 0 | 1 |
+| `test/browser-touch-focus.mjs` | 1 | 0 |
+| `test/character-fixtures.test.js` | 0 | 2 |
+| `test/character-overlays.test.js` | 24 | 21 |
+| `test/character-package.test.js` | 5 | 0 |
+| `test/helpers/practice-input.mjs` | 1 | 0 |
+| `test/names.test.js` | 4 | 7 |
+| `test/native-audio.test.js` | 0 | 2 |
+| `test/reading.test.js` | 0 | 13 |
+| `test/stroke-coverage.test.js` | 3 | 7 |
+| `test/test_textbook_proofread.py` | 0 | 6 |
+| `test/textbooks.test.js` | 0 | 6 |
+| `tools/app-audio/catalog.mjs` | 0 | 2 |
+| `tools/app-audio/check-package.mjs` | 2 | 2 |
+| `tools/app-audio/prepare.mjs` | 1 | 0 |
+| `tools/audit-character-data.py` | 0 | 1 |
+| `tools/character-capabilities/check-overlays.mjs` | 2 | 0 |
+| `tools/character-capabilities/check-package.mjs` | 3 | 0 |
+| `tools/character-capabilities/generate-trad-batch2-overlays.mjs` | 3 | 2 |
+| `tools/character-capabilities/generate-trad-batch3-overlays.mjs` | 3 | 2 |
+| `tools/character-capabilities/generate-trad-batch4-overlays.mjs` | 3 | 2 |
+| `tools/character-capabilities/generate-trad-batch5-overlays.mjs` | 3 | 2 |
+| `tools/character-capabilities/generate-trad-batch6-overlays.mjs` | 5 | 2 |
+| `tools/character-capabilities/generate-trad-batch7-overlays.mjs` | 6 | 2 |
+| `tools/character-capabilities/generate-trad-overlays.mjs` | 4 | 2 |
+| `tools/character-capabilities/lib.mjs` | 2 | 2 |
+| `tools/character-capabilities/review-trad-batch7-matches.mjs` | 2 | 0 |
+| `tools/check-audio.mjs` | 1 | 1 |
+| `tools/check-reading-audio.mjs` | 3 | 2 |
+| `tools/check-reading-coverage.mjs` | 0 | 3 |
+| `tools/check-stroke-coverage.mjs` | 1 | 3 |
+| `tools/check-textbooks.mjs` | 1 | 2 |
+| `tools/check-user-audio.mjs` | 3 | 3 |
+| `tools/create-audio-catalog.mjs` | 1 | 1 |
+| `tools/generate-stroke-audio.py` | 1 | 1 |
+| `tools/import-user-audio.mjs` | 1 | 3 |
+| `tools/prepare-audio-review.py` | 1 | 0 |
+| `tools/prepare-character-data.mjs` | 1 | 0 |
+| `tools/prepare-reading-audio.py` | 1 | 2 |
+| `tools/prepare-stroke-corrections.mjs` | 1 | 3 |
+| `tools/prepare-textbook-pilot.py` | 1 | 3 |
+| `tools/proofread-textbooks.py` | 0 | 1 |
+| `tools/render-grade1-stroke-review.py` | 0 | 1 |
+| `tools/render-textbook-stroke-review.py` | 1 | 1 |
+| `tools/update-user-reading-audio-20261201.mjs` | 1 | 3 |
 
 ### 2.1 `src/` 静态 import：6 处 resources + 1 处 docs，深度不同，**不能统一改写**（E2）
 
@@ -130,7 +152,7 @@ grep -rl "public/\|resources/" tools test | wc -l        # 60（两类并集，�
 
 `tools/build.mjs`、`test/base-path.test.js`、`check-textbooks.mjs` 的 `../src/...` **不因三者同向搬进 `web/` 而改变**，相对层级不变；真正变化的是指向仓库根其他顶层目录（`resources/`、`docs/`、`pinyin-record/`、`tts/`、`refs/`）的引用。
 
-## 三、集中常量方案（降低 181 处改写的回归面）
+## 三、集中常量方案（降低 235 处改写的回归面）
 
 不要逐处手改字符串，先建 `web/tools/paths.mjs`：
 
@@ -205,7 +227,11 @@ export const CAPACITOR = path.join(ROOT, 'capacitor');        // 原生侧
 
 `capacitor/package.json` 的 `sync`/`ios`/`android` 分别执行 `cap sync`、`cap open ios`、`cap open android`（cwd 天然是 `capacitor/`）。
 
-2. **`tools/check-doc-links.mjs` 的扫描根**：现在以 `process.cwd()` 为根、只排除 `.git`/`node_modules`/`dist`。搬进 `web/` 后若在 `web/` 跑只会扫 `web/` 并**假绿**。必须先固定根（`--root` 参数或 `ROOT` 常量指向仓库根），并扩展排除集：`node_modules`、`web/dist`、`web/dist-app`、`app/build`、`app/.dart_tool`、`app/ios/Pods`、`app/android/**/build`。验收核对扫描数量与预期一致。
+2. **`tools/check-doc-links.mjs` 的扫描根与排除集**：现在以 `process.cwd()` 为根、只按目录名排除 `.git`/`node_modules`/`dist`。搬进 `web/` 后若在 `web/` 跑只会扫 `web/` 并**假绿**。
+
+   - 根：新增 `--root` 参数（默认由 `ROOT` 常量指向仓库根），所有扫描与相对链接校验都基于该根。
+   - 排除：现有实现是**按目录名命中即跳过**，因此不能用带 `/` 的相对路径直接塞进集合。两种写法二选一：① 统一按目录名扩展 `excluded`：`dist`、`dist-app`、`build`、`.dart_tool`、`Pods`、`DerivedData`、`.gradle`、`.symlinks`、`ephemeral`、`node_modules`；② 改为基于仓库相对路径的前缀匹配，逐一列 `web/dist`、`web/dist-app`、`app/build`、`app/.dart_tool`、`app/ios/Pods`、`app/android/**/build`、`capacitor/ios/App/Pods`、`capacitor/ios/DerivedData`、`capacitor/android/.gradle`、`capacitor/android/app/build`。推荐 ①，与现有实现一致。
+   - 验收：固定根后核对**扫描文件数量**与链接结果，不只退出码。
 
 3. **主动文档同步**：`README.md`、`AGENTS.md`（目录归属表与命令）、`docs/仓库结构说明.md`、相关任务卡。历史 handoff/review 不重写。
 
@@ -215,7 +241,11 @@ export const CAPACITOR = path.join(ROOT, 'capacitor');        // 原生侧
 
 6. **`vite.config.js`**：按实测需要加最小 `server.fs.allow`（`web/`、`data/resources`、`docs/`）。
 
-7. **`.venv` 与数据目录位置**（需要落定的一种）：建议 `.venv` 留在仓库根（12 条目录名规则已覆盖，`audio:aliyun` 类脚本用根相对路径调用），`tts/`、`pinyin-record/` 物理迁入 `data/`（仍被目录名规则忽略），`refs/` 迁入 `data/refs`（见第七节）。若选择 `.venv` 进 `web/`，必须同步改调用命令。
+7. **`.venv` 与数据目录位置（已定）**：
+   - `.venv` **留在仓库根**（12 条目录名规则已覆盖），从 `web/` 调用写成 `../.venv/bin/python`，或由根脚本统一 `exec`；
+   - `tts/`、`pinyin-record/` 物理迁入 `data/`（目录名规则仍命中，无需加前缀）；
+   - `refs/` 迁入 `data/refs/`（见第七节），逻辑 ID 不变；
+   - 外部备份路径不变：`/Users/iver/Backups/bishun-refs-20261204/`、`/Users/iver/Backups/bishun-pinyin-record-20261204/`。
 
 ## 六、验收矩阵（防假绿）
 
@@ -227,11 +257,11 @@ export const CAPACITOR = path.join(ROOT, 'capacitor');        // 原生侧
 | 4 | 仓库根 `npm test -w web` | 全绿（ISS-0004 既有失败单列） | |
 | 5 | 仓库根 `npm run resources:check -w web` | 退出 0 | |
 | 6 | 仓库根 `npm run app:build -w web` → `npm run app:audio:check -w web` | 产物最新、加密音频完整 | 只跑 `cap sync` 会复制旧产物 |
-| 7 | `cd capacitor && npx cap sync` | 退出 0；无 plugin 缺失 | CLI 必须从 `capacitor/` 跑 |
+| 7 | 仓库根 `npm run sync -w capacitor`（等价于在 `capacitor/` 内跑 `cap sync`） | 退出 0；无 plugin 缺失 | 不要从仓库根裸跑 `cap sync` |
 | 8 | 音频检查器 strict 模式：`node web/tools/app-audio/check-package.mjs --strict-sync` | 退出 0 | `--strict-sync` 是该脚本参数，**不是** `cap sync` 参数 |
 | 9 | 两侧 clean build（Xcode `-project`/`-scheme`/`-derivedDataPath`、Gradle `-p`） | 均成功 | 必须显式工程与缓存路径 |
 | 10 | 双端启动冒烟 + 音频播放 | iOS、Android 各一次 | 一次真机 ≠ 双端通过；未测的必须写明 |
-| 11 | `node web/tools/build.mjs /bishun/` + `test/browser-base-path.mjs` | 子路径请求正确 | 需 CDP，**不在 `npm test` 内** |
+| 11 | `cd web && node tools/build.mjs /bishun/`，再跑 `test/browser-base-path.mjs`（CDP 前置） | 子路径请求正确 | `build.mjs` 未显式设 Vite `root`/`configFile`，**cwd 必须是 `web/`**；不在 `npm test` 内 |
 | 12 | `npm run dev -w web` 页面冒烟 | 首页、教材 JSON、6 处 resources、`docs/拼音音节合成列表.json` 均无 fs deny | 生产构建不能替代 |
 | 13 | `npm run docs:check` | 退出 0 **且**扫描 Markdown 数量与预期一致 | 根未固定会假绿 |
 | 14 | `python3 -m unittest discover`（入口以实际测试目录为准） | 通过；ISS-0004 单列 | 覆盖 `--refs-dir` 与新根路径 |

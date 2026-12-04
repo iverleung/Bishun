@@ -35,13 +35,13 @@
 
 问题有三层：
 
-1. **Capacitor 只从 cwd 找 config，没有文档所称的 `--config` 退路。**  
+1. **Capacitor 只从 cwd 找 config，没有文档所称的 `--config` 退路。**
    `loadExtConfig(appRootDir)` 只依次查找 cwd 下的 `capacitor.config.ts/.js/.json`（`dist/config.js:120-136`）。CLI 在解析命令前就加载 config（`dist/index.js:19-23`），命令表中也没有全局 `--config` 选项（同文件 `:39-253`）。因此“显式 `--config`/工作目录策略”中的 `--config` 在当前版本不存在；只能显式设置 cwd，或换用受支持的其他入口。
 
-2. **cwd 为 `capacitor/` 时，还必须有本地 `package.json`。**  
+2. **cwd 为 `capacitor/` 时，还必须有本地 `package.json`。**
    `cap sync` 的前置 `checkPackage()` 直接检查相对路径 `package.json`；不存在时会报“需要在 npm package 或有效 NX monorepo 根运行”（`dist/common.js:44-56`，调用点见 `dist/tasks/sync.js:27-29`）。所以仅把 config、`ios/`、`android/` 搬进空的 `capacitor/` 不够。
 
-3. **`@capacitor/android`、`@capacitor/ios` 和插件从 app root 向上解析，不会找到兄弟 `web/node_modules`。**  
+3. **`@capacitor/android`、`@capacitor/ios` 和插件从 app root 向上解析，不会找到兄弟 `web/node_modules`。**
    `resolveNode(root, ...)` 使用 `require.resolve(..., { paths: [root] })`，失败后再尝试 `root/node_modules`（`dist/util/node.js:76-86`）。从 `capacitor/` 向上只会检查 `capacitor/node_modules`、仓库根 `node_modules` 等，不会检查 `web/node_modules`。Android 更新在找不到 `@capacitor/android` 时直接 fatal（`dist/android/update.js:93-99`）；平台检查同样使用该解析器。
 
    即使把 `android/capacitor.settings.gradle` 手工写成 `../../web/node_modules/...`，也不能修复 CLI 前的包解析和插件发现。相反，若使用 `capacitor/node_modules`，从 `capacitor/android` 到它的路径仍是 `../node_modules/...`；若 npm workspace 把依赖提升到仓库根，则重新生成的路径应是 `../../node_modules/...`。**具体 Gradle 相对路径由实际安装布局决定，不能预先写死为 `../../web/node_modules`。**
@@ -196,3 +196,110 @@ Flutter 打包脚本通过 `--glyphs-dir` 读取该目录也可行，但要明�
 ## 未验证事项
 
 本评审没有执行 `cap sync`、Gradle/Xcode 构建、`git check-ignore` 或任何测试，因此上述运行时结论中，凡标注 E3/E4 的部分必须由实施后的实测关闭。特别是：实际 npm 提升布局、Vite dev 是否拒绝具体 `/@fs/data` 请求、移动后 Xcode/Android 工程是否还有未发现的绝对路径，以及真机音频行为。
+
+## R2 复核
+
+- 对象：`bcef895` 的修复及当前可读源码；下列源码行号按当前工作树。
+- 方式：仅静态阅读 `tmp/stageb-fix-diff.txt`、迁移清单、结构评估、Flutter 方案和相关源码；**未运行 Bash、Git、构建或测试，也未复跑扫描**。
+- 证据：直接读到的源码/文档记 E2；Owner 的统计与实测保留为 E1-Owner；安装、同步、构建、dev、ignore 和真机结果仍为 E4。
+
+### 结论
+
+**有条件通过。**
+
+R1 的 **B1 blocker 已解除，没有发现新的拓扑 blocker**。workspaces、`capacitor/` 独立 cwd/package、`webDir`、依赖解析、Gradle 由 sync 生成和干净安装顺序已经形成可实施的正确方向；M2、m1–m4 基本闭合。
+
+但清单还不能被视为“完整且逐字可照抄”的路径方案：`src` 跨 root import 的新深度有明确错误，浏览器还引用了 `docs/` JSON，`refs` 的旧表述没有在所有主动文档中清干净，docs 检查与根脚本委托也未完全落到执行步骤。**批量移动前应先修正下面 3 项 Major 文档缺口**；其余安装、原生和运行时事项仍须由实施后的实测关门，不能据本文判定阶段 B 已验证通过。
+
+### 逐项闭合情况
+
+| 项目 | 状态 | 复核结果 |
+|---|---|---|
+| **B1** | 主体闭合，剩执行细节 | 根私有 workspaces、`web/` 与 `capacitor/` 两个 manifest、`webDir: "../web/dist-app"` 的 cwd 前提、`checkPackage()`、向上解析依赖、`@capacitor/core` 的 Web 构建需求及 Gradle 不手写均已写明（E2）。干净 clone 的根 `npm ci` 也已入验收。尚需明确各依赖归属及 `app:sync`／`app:ios`／`app:android` 的新委托命令，见 R2-Major-3、R2-Minor-2。 |
+| **M1** | 部分闭合 | 已把统计限定为 `tools/`＋`test/` 的 `public/`、`resources/` 字面量，补入静态 import、测试、10 个 Python、模板字符串/拼接及 `../src` 纠错。但 6 个 `src` import 的改写规则有误，并漏掉至少一个 `docs/` import 和 app-audio 根路径/原生路径改造，见 R2-Major-1。181/60 的可复现证据及历史脚本、`.venv` 处置仍不完整。 |
+| **M2** | 基本闭合，有数量笔误 | 旧→新分类、16 条原生规则、`web/public/characters`、`web/test/data`、正反例、`--no-index`、暂存区复查和原子顺序均已覆盖。实际 `app/...` 为 **22 条**，不是表中的 20 条；修正后 7＋9＋2＋22＝40，正好对应 40 条中间斜杠规则。 |
+| **M3** | 部分闭合 | App 最新构建/音频、Python、dev fs allow、docs 数量、双端 sync/strict-sync、双端 clean build 和分别做启动/音频冒烟均已进入矩阵。剩余问题是 docs 扫描根/排除规则和主动文档更新没有形成明确改动项；strict-sync 命令也应与 `cap sync` 分开写清。 |
+| **M4** | 部分闭合 | 清单第六节已正确区分“阶段 A 不动物理目录”和“阶段 B 迁至 `data/refs`”，并保留逻辑 ID `refs/<文件名>`、默认参数及外部备份。但结构评估和 Flutter 方案仍有未限定阶段的“不搬 refs”旧句，见 R2-Major-2。 |
+| **m1** | 已闭合 | 已改成 52 条含斜杠＝40 条中间斜杠锚定＋12 条通用目录名；最终仍以实施时 `git check-ignore --no-index` 为准。剩余的 app 条数笔误归入 M2/Minor-1。 |
+| **m2** | 已闭合 | 已明确 `tools/build.mjs`、`test/base-path.test.js`、`check-textbooks.mjs` 的 `../src` 同向搬迁后不变，真正变化的是指向其他顶层目录的路径。 |
+| **m3** | 已闭合 | 已限定 `tools/build.mjs` 的 URL 与 `web/dist*` 布局，并注明 cwd/workspace 要求；执行时统一使用 `npm run build -w web` 即可。 |
+| **m4** | 已闭合 | `docs/Flutter重写方案.md:194` 已改为顶层 `capacitor/`，删除“迁移窗口”和 `mobile-legacy/`，并说明无外部数据迁移前提及后续删除决策。 |
+| **m5** | 部分闭合 | `data/refs`、`data/tts`、`data/pinyin-record` 及 refs 外部备份的口径已基本一致；根 `.venv` 是否保留、`audio:aliyun` 如何调用仍未交代。 |
+
+### 仍存缺口
+
+#### Blocker
+
+无。现有 workspaces 方向不需要再次推翻；以下 Major 是实施前应修正的清单错误，不是已验证的运行结果。
+
+#### Major
+
+1. **`src` 相对路径不能统一改成 `../../../data/resources`。**（E2）
+   - `src/recorder/tasks.js:2`、`src/data/reading-audio.js:1`、`src/data/textbooks.js:1` 当前从 `src/<子目录>` 用 `../../resources/...`；搬到 `web/src/<子目录>` 后应为 **`../../../data/resources/...`**。
+   - `src/platform/audio/native-audio.js:2`、`src/engine/recognition/corrections.js:3-4` 当前从更深一级目录用 `../../../resources/...`；搬家后应为 **`../../../../data/resources/...`**。
+   - `src/recorder/tasks.js:1` 还静态导入 `../../docs/拼音音节合成列表.json`，搬家后应为 `../../../docs/...`。因此 dev 验收不能只提 6 个 resources 模块，也不能只允许 `web/` 与 `data/resources`；至少还要覆盖这个 `docs/` JSON 请求，并按 Vite 实测配置最小 `server.fs.allow`。
+   - `tools/app-audio/check-package.mjs:7-12` 以 `import.meta.dirname, '../..'` 为 root，并保存旧 `ios/...`／`android/...` 路径；`prepare.mjs` 也有同类 root/原生路径。搬到 `web/tools/app-audio` 后，`../..` 会指向 `web/`。清单应明确拆分 `WEB`／`ROOT`／`DATA`／`CAPACITOR` 并先改脚本，而不只是在验收第 14 项检查“是否误建旧目录”。
+
+2. **refs 旧结论仍未在所有主动文档中消除。**（E2）
+   - `docs/Flutter重写方案.md:233` 仍无条件写“`refs/`：不搬目录”。
+   - `docs/仓库结构评估.md:171` 仍把 A5 概括为“不动 `refs/` 物理目录”；同文件 `:93` 虽位于阶段 A 表内，也建议显式加“阶段 A”限定并链接第六节。
+   - 这些句子应统一为“阶段 A 不动；阶段 B 按迁移清单移至 `data/refs`；逻辑 source ID 始终为 `refs/<文件名>`”，否则实施者会在同一组文档中得到相反指令。
+
+3. **docs 检查和根命令委托还没有形成可执行改动项。**
+   - 当前 `tools/check-doc-links.mjs:4-5` 直接以 `process.cwd()` 为根，且只排除 `.git`、`node_modules`、`dist`。搬进 `web/` 或通过 workspace 执行时可能只扫 `web/`；在仓库根扫描时又需按新树确认 `dist-app`、`app/build`、`app/.dart_tool`、Pods/Gradle 等生成目录的排除和预期 Markdown 集合。验收不能只写“核对数量”，应先固定脚本 root、排除集和计数口径。
+   - README、`AGENTS.md`、`docs/仓库结构说明.md`、相关任务卡中的目录归属及构建/测试/app 命令必须列入同次主动文档更新；历史 handoff/review 可不重写。
+   - 根 `app:sync` 不能继续在仓库根执行旧的 `cap sync`。需明确类似“先构建 Web workspace，再从 `capacitor/` workspace/cwd sync”的唯一入口；`app:ios`、`app:android` 同样应委托到 `capacitor/`。具体实现可由 Owner 选择 npm workspace 命令或显式 `cd`，但应写进清单。
+
+#### Minor
+
+1. **ignore 数量笔误：** 清单第四节和目标说明中的“`app/...`（20 条）”应为 **22 条**；不要为凑 40 而漏改两条 Flutter 规则。
+2. **“workspaces 下只有一处版本声明”不严谨：** 单一 lockfile 不等于两个 manifest 自动只有一份 semver。应明确 `@capacitor/core` 在 Web 与 Capacitor workspace 的声明及一致版本，CLI/Android/iOS 归入 Capacitor 侧，并由 `npm install` 更新唯一 lockfile。
+3. **验收命令有歧义：** 第 6 项应写出 `npm run app:audio:check -w web`（及所需 feature 变体）；第 7 项应明确先 `cd capacitor && npx cap sync`，再从正确 cwd 运行音频检查器的 `--strict-sync`。`--strict-sync` 是 `tools/app-audio/check-package.mjs` 的选项，不是 `cap sync` 参数。第 3 项可直接统一为“在仓库根执行 `npm run build -w web`”，避免“必须在 `web/` cwd”与 `-w` 表述混用。
+4. **181/60 尚不可独立复核：** 本评审接受其为 E1-Owner 测量结果，但未看到扫描命令、原始输出及“同一文件去重/跨两类计数”的口径。建议保存可复现命令或逐文件机器清单；同时明确一次性 Python/更新脚本是迁移、改路径还是归档不验收，不能让“10 个全部”之后仍无处置状态。
+5. **`.venv` 与数据目录口径：** 若 `.venv` 留在仓库根，`audio:aliyun` 不能继续使用相对脚本 cwd 的 `.venv/bin/python`；若移入 `web/`，通用 `.venv/` ignore 虽可匹配，但需同步命令和文档。请在清单中选定一种，并说明 `tts/`、`pinyin-record/` 的实际仓库内位置及外部备份边界。
+
+## R3 复核
+
+- 对象：`6296fdf` 与 v0.2《阶段B迁移清单》；同时核对结构评估、Flutter 方案和相关当前源码。
+- 方式：仅静态阅读；**未运行 Bash、Git、grep、构建或测试，未复现 181 处计数**。以下直接源码结论为 E2，实际命令结果仍为 E4。
+
+### 结论
+
+**有条件通过。**
+
+三项 R2 Major 的实质内容均已落入清单，其中 R2-Major-1 可判定完全闭合；没有发现新的拓扑 blocker 或新的 Major 设计缺陷。剩余问题是一处错误章节指引、计数命令与口径不等价、两条验收命令的 cwd 仍不严谨、docs 排除规则需要可实现地表述，以及 `.venv`／数据目录仍保留备选措辞。这些不需要重新讨论拓扑，但应在按清单执行前修正，避免实施者照抄命令时得到假失败或误以为位置尚未拍板。
+
+因此本轮尚不写“全部闭合”。完成下列 5 项 Minor 文字/命令修正后，即可进入阶段 B 实施；安装、sync、dev、ignore、构建和真机等 E4 项仍须按清单第六节及实测结果关闭。
+
+### 逐项闭合情况
+
+| R2 项 | 状态 | 复核结果 |
+|---|---|---|
+| **Major-1：`src` 7 处 import** | **闭合** | 清单第 2.1 节逐文件深度正确：`recorder/tasks.js:2`、`data/reading-audio.js:1`、`data/textbooks.js:1` 为 `../../../data/resources/...`；`platform/audio/native-audio.js:2` 与 `engine/recognition/corrections.js:3-4` 为 `../../../../data/resources/...`；`tasks.js:1` 的 docs JSON 为 `../../../docs/...`。dev 最小 allow 也已包含 `web/`、`data/resources`、`docs/`，并覆盖该 JSON。 |
+| **Major-1：app-audio** | **闭合** | 第 2.2、三节明确要求把 `check-package.mjs`／`prepare.mjs` 的 root 拆成 `ROOT`、`CAPACITOR`，并修改旧 iOS/Android 与写入路径；`paths.mjs` 已增加 `CAPACITOR`，不再只依赖验收时发现误建目录。 |
+| **Major-2：refs 表述** | **基本闭合，剩一处指引** | `docs/Flutter重写方案.md:233`、`docs/仓库结构评估.md:171` 均已限定阶段 A 并指向第七节；清单第七节完整保留阶段 B 目标、逻辑 ID 和备份口径。但 `docs/仓库结构评估.md:93` 仍写“见迁移清单**第六节**”，实际 refs 内容在**第七节**。 |
+| **Major-3：docs 检查** | **基本闭合，剩实现精度** | 已要求 `--root .`／固定仓库根、扫描数量断言及主动文档同步；但当前 walker 按目录名排除，清单中的 `web/dist`、`app/android/**/build` 等相对路径不能直接加入现有 `Set` 就生效。Capacitor 的 Pods/Gradle/build 目录也应确认纳入排除，详见 Minor-3。 |
+| **Major-3：主动文档与命令委托** | **闭合** | 第五节已明确 README、`AGENTS.md`、`docs/仓库结构说明.md`、相关任务卡；根 `app:sync` 先构建 Web workspace，再运行 `capacitor` workspace 的 `sync`，`app:ios`／`app:android` 同样委托到 Capacitor cwd，入口可执行且不再从仓库根裸跑 `cap`。 |
+| **Minor：app/ 22 条** | **闭合** | 第四节已改为 `7 + 9 + 2 + 22 = 40`，与当前 `.gitignore` 静态条数一致。 |
+| **Minor：core 与 lockfile** | **闭合** | 第一节明确两个 manifest 各声明一次且版本相同，CLI/Android/iOS 归 Capacitor，同一 lockfile 不消除版本声明重复，并提出升级时校验。 |
+| **Minor：验收命令与 strict-sync** | **部分闭合** | 第 3–6 项已统一为仓库根 `-w` 形式，第 8 项也明确 `--strict-sync` 属于音频检查器而非 `cap sync`。但第 7 项又使用 `cd capacitor`，第 11 项从仓库根直接运行 `web/tools/build.mjs` 仍有 cwd 问题，见 Minor-2。 |
+| **Minor：181 处复现口径** | **部分闭合** | 已补范围和命令，但命令只匹配以 `'public...`／`'resources...` 开头的单引号字符串，与“含模板字符串、拼接及 `../resources`”的文字口径不一致，不能据此保证得到 86/95/60，见 Minor-1。 |
+| **Minor：`.venv`／tts／pinyin-record** | **未完全闭合** | 目标树和 ignore 已倾向 `data/tts`、`data/pinyin-record`，但第五节仍写“建议”并保留 `.venv` 备选；应把选定方案写成确定指令，而不是留两个可选状态。 |
+| **Minor：一次性脚本处置** | **闭合** | 第 2.4 节已明确常规脚本、三个一次性历史脚本、联网/凭据脚本分别为迁移验收、迁移但不常规验收、迁移改路径但不执行外网计费请求。 |
+
+### 仍存缺口（均为 Minor）
+
+1. **修正 181 处的复现命令或收窄统计定义。**（E2）
+   当前命令不会匹配 `` `resources/...` `` 模板字符串，例如 `tools/check-stroke-coverage.mjs:12`；也不会匹配 `import('../resources/...')`，例如 `test/reading.test.js:73`。第三个 `grep -rl "public/\|resources/"` 又是“含斜杠路径的文件并集”，不等于前两个出现次数的去重文件集合。应让扫描规则明确是否包含反引号/双引号、`../` 前缀、动态 import 和注释，并保证文件数 60 与 86＋95 的去重口径一致；或者把 181 明确收窄为“直接以 `public/`／`resources/` 开头的单引号字面量”，另列其余路径。输出仍按要求保存到 `tmp/stageb-paths.txt`。
+
+2. **统一验收矩阵每条命令的起始 cwd。**
+   第 7 项可直接改为仓库根 `npm run sync -w capacitor`，与第五节唯一入口一致；若保留 `cd capacitor && npx cap sync`，须注明该独立步骤从仓库根开始，下一行先回到仓库根。第 11 项不能默认在仓库根执行 `node web/tools/build.mjs /bishun/`：`tools/build.mjs:14-26` 未显式设置 Vite `root`／`configFile`，从根启动可能找不到 `web/index.html` 和 `web/vite.config.js`。应明确写成如 `cd web && node tools/build.mjs /bishun/`，或使用能确保 cwd 为 `web/` 的 workspace 命令，并保留 CDP 前置。
+
+3. **把 docs 排除规则写成 walker 可实现的形式。**
+   要么按仓库相对目录路径匹配 `web/dist`、`web/dist-app`、`app/build`、`app/.dart_tool`、`app/ios/Pods`、`app/android/**/build`，要么统一按目录名排除 `dist`、`dist-app`、`build`、`.dart_tool`、`Pods`、`.gradle` 等；不能只把带 `/` 的字符串加入当前 `excluded` 名称集合。建议同时覆盖 `capacitor/ios/App/Pods`、`capacitor/ios/DerivedData`、`capacitor/android/.gradle`、`capacitor/android/app/build`，再以固定根下“预期扫描文件数＋链接结果”验收。
+
+4. **修正 refs 章节链接。**
+   `docs/仓库结构评估.md:93` 的“第六节”改为“第七节”。这是文档交叉引用错误，不改变 refs 的迁移决策。
+
+5. **将 `.venv` 与数据目录由建议改为决定。**
+   可直接确定：`.venv` 留仓库根，`tts/`、`pinyin-record/` 迁至 `data/`；Web workspace 中的 `audio:aliyun` 用相对 `web/` cwd 的 `../.venv/bin/python`（或实施时验证后的等价明确入口），Python 根路径统一由 `paths.py` 推导。若 Owner 实际选择 `.venv` 进 `web/`，则删除另一方案并同步全部命令。外部备份边界也应随最终位置保持一致。
